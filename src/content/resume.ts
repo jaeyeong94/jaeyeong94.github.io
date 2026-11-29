@@ -1,4 +1,4 @@
-import { BUILD_DATE, BUILD_MONTH } from '@/lib/date';
+import { BUILD_MONTH } from '@/lib/date';
 
 export type DateString = `${number}-${number}`;
 
@@ -125,7 +125,7 @@ export const resume: ResumeData = {
         'PostgreSQL (pgvector)',
         'Redis',
         'Prisma',
-        'LINE Messaging API',
+        'LINE API',
         'Gemini',
         'React',
         'Express',
@@ -340,22 +340,6 @@ export const resume: ResumeData = {
   ],
   interests: ['infra', 'ai', 'blockchain', 'network'],
 };
-
-export function monthsBetween(start: DateString, end: DateString | 'present', now = BUILD_DATE) {
-  const [sy, sm] = start.split('-').map(Number);
-  const endDate =
-    end === 'present'
-      ? now
-      : (() => {
-          const [ey, em] = end.split('-').map(Number);
-          return new Date(ey, em - 1, 1);
-        })();
-  const startDate = new Date(sy, sm - 1, 1);
-  return (
-    (endDate.getFullYear() - startDate.getFullYear()) * 12 +
-    (endDate.getMonth() - startDate.getMonth())
-  );
-}
 
 // Total career length: a month counts once however many roles overlap it,
 // each role's end month counts, and gaps between roles do not. 'present' runs through `now`.

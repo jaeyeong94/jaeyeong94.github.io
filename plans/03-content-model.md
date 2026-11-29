@@ -78,14 +78,14 @@ export interface ResumeData {
 - 글: `src/content/writing/index.ts` 의 `writingPosts: Record<WritingId, { Component, meta: { slug, date }, listed? }>`. 본문은 `posts/{slug}.tsx` (ko 전용, [02](./02-i18n-strategy.md) 참조).
 - `listed: false` 인 글(현재 4편 모두)은 페이지와 OG 이미지를 생성하지 않고 목록 · 홈 JSON-LD · sitemap에서도 빠진다. 목록에 있는 글이 0편이면 홈의 Writing 섹션 · 내비게이션 · 커맨드 팔레트 항목도 숨기고, 글 라우트는 `_writing` private folder에 둔다 ([02](./02-i18n-strategy.md#글writing-본문-언어)). 본문 파일과 사전 항목은 남는다(사전은 모든 페이지의 RSC payload에 실리므로 제목 · 요약에 수치를 두지 않는다). 생성 · 목록 순서는 `listedWritingIds` (`resume.writingIds` 에서 unlisted를 빼고 `meta.date` 최신순)
 
-## 시간 기준 (BUILD_DATE / BUILD_MONTH)
+## 시간 기준 (BUILD_MONTH)
 
 "현재"는 방문 시점이 아니라 빌드 시점이다.
 
 - `next.config.ts` 의 `env.BUILD_TIME = new Date().toISOString()` 이 서버 · 클라이언트 번들에 같은 값으로 인라인된다
-- `src/lib/date.ts`: `BUILD_MONTH = (BUILD_TIME || 현재 ISO).slice(0, 7)` (UTC 연-월), `BUILD_DATE = parseDate(BUILD_MONTH)` (그 달 1일, 로컬 시간)
+- `src/lib/date.ts`: `BUILD_MONTH = (BUILD_TIME || 현재 ISO).slice(0, 7)` (UTC 연-월)
 - UTC 연-월만 읽으므로 SSR과 hydration 결과가 방문자 타임존과 관계없이 같다
-- 사용처: `monthsBetween` 의 기본 `now`, `careerMonths` 의 기본 `now`, `Experience` 의 `present` 종료 `<time dateTime>`
+- 사용처: `careerMonths` 의 기본 `now` (경력 행 기간과 Hero 연차 모두 끝 월 포함), `Experience` 의 `present` 종료 `<time dateTime>`
 - Footer `©` 연도는 서버 컴포넌트의 `new Date()`, 홈 2개 URL의 sitemap `lastModified` 는 `BUILD_TIME` 을 직접 읽는다. 둘 다 결국 빌드 시점 값이다
 - 그래서 재직 기간 · 경력 연차 · ©는 재빌드해야 바뀐다. 월 1회 schedule 빌드가 이를 갱신한다 ([07](./07-ci-cd.md))
 
@@ -188,7 +188,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 
 - [ ] `resume.ts` 타입 정의 및 데이터 입력
 - [ ] i18n 키 규칙: `experience.items.{id}.*`, `projects.items.{id}.{title,desc}`, `writing.items.{slug}.*`
-- [ ] 날짜 문자열 파서/포매터 유틸 + 경력별 개월 계산(`monthsBetween`, `BUILD_DATE` 시점)
+- [ ] 날짜 문자열 파서/포매터 유틸 + 경력별 개월 계산(`careerMonths`, 끝 월 포함, `BUILD_MONTH` 시점)
 - [ ] `present` 케이스 처리
 - [ ] 오래된 Experience 는 `legacy: true` (기본 숨김 + 토글). 비공개 항목은 저장소에 넣지 않음 (`docs/` 에만)
 - [ ] 경력/프로젝트 중복 노출 규칙 적용
