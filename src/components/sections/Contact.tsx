@@ -92,10 +92,6 @@ export function Contact({ dict }: Props) {
           <Linkedin className="size-4" aria-hidden />
         </IconLink>
       </div>
-
-      <p className="resume-print-hidden mt-8 text-xs text-fg-subtle">
-        ≀ {dict.contact.testimonials}
-      </p>
     </section>
   );
 }

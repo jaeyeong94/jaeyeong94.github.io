@@ -55,7 +55,7 @@ const dict = {
     ctaProjects: '주요 작업 보기',
     ctaContact: '연락하기',
     availability: {
-      open: '프리랜서 계약 가능 · 정규직 이직 오픈',
+      open: '프리랜서 계약 가능 · 원격 위주',
       limited: '한정 프로젝트만 가능',
       closed: '현재 신규 문의 비공개',
     },
@@ -380,8 +380,7 @@ const dict = {
     githubLabel: 'GitHub',
     githubValue: 'github.com/jaeyeong94',
     linkedinLabel: 'LinkedIn',
-    linkedinValue: 'linkedin.com/in/jae-yeong-you',
-    testimonials: '추천사 · 레퍼런스는 요청 시 제공합니다.',
+    linkedinValue: 'linkedin.com/in/ted-ryu',
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',

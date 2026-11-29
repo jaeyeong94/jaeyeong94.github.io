@@ -57,7 +57,7 @@ const dict: Dictionary = {
     ctaProjects: 'View selected work',
     ctaContact: 'Get in touch',
     availability: {
-      open: 'Freelance available · Open to full-time roles',
+      open: 'Freelance available · Mostly remote',
       limited: 'Selective engagements only',
       closed: 'Not taking new inquiries',
     },
@@ -389,8 +389,7 @@ const dict: Dictionary = {
     githubLabel: 'GitHub',
     githubValue: 'github.com/jaeyeong94',
     linkedinLabel: 'LinkedIn',
-    linkedinValue: 'linkedin.com/in/jae-yeong-you',
-    testimonials: 'References and testimonials available upon request.',
+    linkedinValue: 'linkedin.com/in/ted-ryu',
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',

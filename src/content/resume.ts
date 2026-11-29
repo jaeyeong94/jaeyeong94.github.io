@@ -91,7 +91,7 @@ export const resume: ResumeData = {
     emailUser: 'fksak80',
     emailDomain: 'gmail.com',
     github: 'https://github.com/jaeyeong94',
-    linkedin: 'https://linkedin.com/in/jae-yeong-you',
+    linkedin: 'https://linkedin.com/in/ted-ryu',
     dio: 'https://crew.dio.so',
     freelanceSite: 'https://heyted.dev',
   },

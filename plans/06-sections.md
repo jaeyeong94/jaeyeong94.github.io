@@ -10,7 +10,7 @@
 
 - 포지셔닝: **백엔드 중심**. 주 독자는 국내 프리랜서 의뢰처이고, ko가 기준이다 (en은 구조만 맞춘다)
 - H1: **유재영 · Ted Ryu** (`hero.name` · `hero.altName`)
-- availability 줄: 프리랜서 계약 가능 여부를 먼저 보여 준다 (`resume.availability`). 인쇄에도 나온다
+- availability 줄: 프리랜서 계약 가능 여부와 근무 방식을 먼저 보여 준다 (`resume.availability`, ko "프리랜서 계약 가능 · 원격 위주"). 정규직 이직 문구는 넣지 않는다. 인쇄에도 나온다
 - 역할 (ko): "FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자" (FLFI 역할 `Tech Lead · Backend` 가 근거)
 - 태그라인 (ko): "SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다."
 - CTA: `주요 작업 보기` → #projects, `연락하기` → #contact, 퀵링크 heyted.dev · GitHub · LinkedIn
@@ -111,7 +111,7 @@ live 제품 메모:
 
 - **위치**: Seoul, Korea (한/영/중/일 현지화)
 - **이메일**: `fksak80[at]gmail.com` — `<ObfuscatedEmail>` 로 렌더, 클릭 시 `mailto:` 실행
-- **LinkedIn**: linkedin.com/in/jae-yeong-you
+- **LinkedIn**: linkedin.com/in/ted-ryu
 - **GitHub**: github.com/jaeyeong94
 - **프리랜서 사이트**: heyted.dev
 - **dio.so**: Contact에는 표시하지 않음 (JSON-LD `sameAs` 에만)
@@ -119,6 +119,8 @@ live 제품 메모:
 **비노출**: 전화번호 (저장소에 두지 않음, `docs/` 에만)
 
 한 줄 CTA (ko): "새로운 기회나 협업을 환영합니다. 부담없이 연락주세요."
+
+추천사 · 레퍼런스 제공 문구는 넣지 않는다 (소유자 결정).
 
 ## 체크리스트
 
