@@ -40,7 +40,7 @@ jaeyeong94.github.io/
 │  ├─ components/
 │  │  ├─ layout/                    ← Nav · LocaleSwitcher · LocaleRedirect · Footer · ThemeToggle ·
 │  │  │                                ThemeScript · PrintButton · CommandPalette(+Dialog)
-│  │  ├─ sections/                  ← Hero · About · Experience · CareerTimeline · Projects · Skills ·
+│  │  ├─ sections/                  ← Hero · About · Experience · Projects · Skills ·
 │  │  │                                Writing · Manifesto · Reading · Interests · Contact
 │  │  ├─ ui/                        ← JsonLd · ObfuscatedEmail
 │  │  └─ writing/PostLayout.tsx

@@ -9,7 +9,6 @@ import {
   type Experience as ExpType,
   type EmploymentType,
 } from '@/content/resume';
-import { CareerTimeline } from './CareerTimeline';
 import { formatDuration, BUILD_MONTH } from '@/lib/date';
 import { ChevronDown } from 'lucide-react';
 
@@ -57,10 +56,6 @@ export function Experience({ locale, dict }: Props) {
         >
           {dict.experience.sectionTitle}
         </h2>
-      </div>
-
-      <div className="resume-print-hidden mt-10">
-        <CareerTimeline dict={dict} experiences={filtered} />
       </div>
 
       <div data-print-experience-list className="resume-print-only mt-10">
@@ -153,20 +148,9 @@ function PrintExperienceRow({
           <p className="text-sm font-semibold text-fg">{item.company}</p>
           <p className="text-[0.72rem] text-fg-muted">{exp.role}</p>
           <p className="mt-1 text-[0.82rem] leading-relaxed text-fg">{item.summary}</p>
-          <div data-print-experience-details={exp.id} className="mt-2">
-            {item.bullets.length > 0 && (
-              <ul className="space-y-1.5 text-[0.76rem] leading-relaxed text-fg-muted">
-                {item.bullets.map((bullet, index) => (
-                  <li key={index}>{bullet}</li>
-                ))}
-              </ul>
-            )}
-            {exp.stack.length > 0 && (
-              <p className="mt-2 font-mono text-[0.64rem] text-fg-subtle">
-                {exp.stack.join(' · ')}
-              </p>
-            )}
-          </div>
+          {exp.stack.length > 0 && (
+            <p className="mt-2 font-mono text-[0.64rem] text-fg-subtle">{exp.stack.join(' · ')}</p>
+          )}
         </div>
       </div>
     </li>
@@ -187,7 +171,7 @@ function ExperienceRow({
   return (
     <li>
       <article
-        className={`resume-experience-row resume-print-keep ${exp.id === 'miso' || exp.id === 'aligo' ? 'resume-print-trim' : ''} group grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-[9.5rem_1fr] lg:grid-cols-[9.5rem_1fr_minmax(0,32rem)]`}
+        className={`resume-experience-row resume-print-keep ${exp.id === 'miso' || exp.id === 'aligo' ? 'resume-print-trim' : ''} group grid max-w-4xl grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-[9.5rem_1fr]`}
       >
         {/* Left rail: period */}
         <div className="md:pt-1">
@@ -196,7 +180,7 @@ function ExperienceRow({
           </p>
         </div>
 
-        {/* Middle: company + role */}
+        {/* Company, role, summary, stack */}
         <div className="resume-experience-main border-l border-border pl-6 md:pl-8">
           <h4 className="text-lg font-semibold text-fg md:text-xl">
             {exp.url ? (
@@ -220,55 +204,11 @@ function ExperienceRow({
           <div className="resume-experience-summary mt-4 rounded-2xl border border-border bg-bg-subtle/40 px-4 py-4">
             <p className="text-sm font-medium leading-relaxed text-fg">{item.summary}</p>
           </div>
-          <div className="resume-print-hidden mt-4 lg:hidden">
-            <Bullets exp={exp} dict={dict} />
-          </div>
-        </div>
-
-        {/* Right: bullets + stack on large screens */}
-        <div className="resume-print-hidden hidden lg:block">
-          <Bullets exp={exp} dict={dict} />
+          {exp.stack.length > 0 && (
+            <p className="mt-3 font-mono text-xs text-fg-subtle">{exp.stack.join(' · ')}</p>
+          )}
         </div>
       </article>
-    </li>
-  );
-}
-
-// Screen shows the first bullet; the rest sit behind a native disclosure. Print lists them all.
-function Bullets({ exp, dict }: { exp: ExpType; dict: Dictionary }) {
-  const [first, ...rest] = dict.experience.items[exp.id].bullets;
-
-  return (
-    <>
-      {first && (
-        <ul className="space-y-2 text-sm leading-relaxed text-fg-muted">
-          <Bullet text={first} />
-        </ul>
-      )}
-      {rest.length > 0 && (
-        <details className="mt-2">
-          <summary className="cursor-pointer text-sm text-fg-subtle transition-colors hover:text-fg">
-            {dict.common.readMore}
-          </summary>
-          <ul className="mt-2 space-y-2 text-sm leading-relaxed text-fg-muted">
-            {rest.map((b, i) => (
-              <Bullet key={i} text={b} />
-            ))}
-          </ul>
-        </details>
-      )}
-      {exp.stack.length > 0 && (
-        <p className="mt-4 font-mono text-xs text-fg-subtle">{exp.stack.join(' · ')}</p>
-      )}
-    </>
-  );
-}
-
-function Bullet({ text }: { text: string }) {
-  return (
-    <li className="flex gap-3">
-      <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-accent-1/60" />
-      <span>{text}</span>
     </li>
   );
 }

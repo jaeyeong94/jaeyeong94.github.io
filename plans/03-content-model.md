@@ -70,7 +70,7 @@ export interface ResumeData {
 }
 ```
 
-- 회사명 · 요약 · 불릿 · 프로젝트 설명 같은 문장은 사전에 있다: `experience.items[id]` (`company` · `summary` · `bullets`), `projects.items[id]` (`title` · `desc`), `writing.items[slug]` (`title` · `summary` · `date`).
+- 회사명 · 요약 · 프로젝트 설명 같은 문장은 사전에 있다: `experience.items[id]` (`company` · `summary`. 불릿은 2026-11에 없앴다), `projects.items[id]` (`title` · `desc`), `writing.items[slug]` (`title` · `summary` · `date`).
 - 2026-11 stage 0에서 출처 없는 수치를 지우며 다음을 삭제했다: `profile.careerStart` · `domains` · `DomainId`, `totalCareerMonths` · `yearsFromMonths` · `formatYearMonth`, 사전의 `experience.items.*.metric` · `projects.items.*.proof` · `skills.signatures[].years`, `hero` 의 masthead · proof · Now · keywords 키, `about` 의 통계 · 도메인 연차 · 성과 키. 경력 불릿의 `(측정: …)` 도구 표기도 4개 언어에서 지웠다. 새 수치는 넣지 않았다
 - 같은 stage 0에서 경력 불릿과 케이스 스터디의 수치 절을 4개 언어에서 지웠다. 케이스 스터디의 `결과` 하이라이트와 수치 문단도 지웠고, 이어서 일부 성과 문장(fact-sheet E49–E54)과 `결과` 섹션을 세 케이스 스터디 모두에서 지웠다(섹션은 문제 · 구현 두 개). 같은 팀 관계(`teamKey` · `common.sameTeamLabel`)도 근거가 없어 지웠다. 지운 원문과 유입 커밋은 비공개 `docs/fact-sheet.md` E에 있고, 사실이 확인된 것만 되살린다
 - `skills.others` 는 `infra` 에 Terraform · RabbitMQ, `data` 에 Pinecone 이 추가됐다 (대표 스택 제목에서 내린 항목)
@@ -135,7 +135,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 
 ### SubProjects (비공개 / 경력 내부)
 
-> 원본 자료 메모. `SubProject` 타입은 없다. 이 중 일부는 `status: internal` 인 Project로, 나머지는 Experience 불릿(사전)으로만 들어가 있다.
+> 원본 자료 메모. `SubProject` 타입은 없다. 이 중 일부는 `status: internal` 인 Project로, 나머지는 DIO 행 요약의 프로젝트 목록에만 이름이 나온다.
 
 - 암호화폐 거래소 백엔드 (Node.js · PostgreSQL · Redis · WebSocket · AWS)
 - P2P 대출 플랫폼 (React · Spring Boot · MySQL · AWS)
@@ -182,7 +182,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 | **Projects 하단 그룹 카드** | `status: 'internal'` (공개 URL 없음). 서비스 종료 상태(`discontinued`)는 종료를 확인한 프로젝트가 없어 타입에서 뺐다 |
 | **케이스 스터디 링크** | `projectCaseStudies` 에 있으면 카드에서 `/{locale}/projects/{id}/` 로 연결 |
 | **Experience 내부에만 노출** | 위 Project 목록에 없는 하위 업무 |
-| Experience 불릿에서 언급되더라도 | Projects 카드로 이미 등장한 제품은 **제목 수준으로만 간단 언급** |
+| Experience 요약에서 언급되더라도 | Projects 카드로 이미 등장한 제품은 **제목 수준으로만 간단 언급** |
 
 ## 체크리스트
 
