@@ -37,13 +37,13 @@ export const projectCaseStudies = {
         highlights: [
           {
             label: '역할',
-            value: '백엔드 MVP 설계 · 구현',
+            value: '백엔드 MVP 설계 · 구현, 후속 개발',
             note: 'NestJS · PostgreSQL · 스크래핑 ETL',
           },
           {
             label: '기간',
-            value: '2024.02 — 2024.09',
-            note: 'DS Solve 프리랜서',
+            value: '2024.02 — 2024.04 · 2024.09 — 2024.12',
+            note: 'MVP는 DIO 프로젝트, 후속 개발은 DS Solve 직계약',
           },
           {
             label: '핵심 설계',
@@ -75,13 +75,13 @@ export const projectCaseStudies = {
         highlights: [
           {
             label: 'Role',
-            value: 'Backend MVP design & implementation',
+            value: 'Backend MVP design & implementation, follow-up development',
             note: 'NestJS · PostgreSQL · scraping ETL',
           },
           {
             label: 'Timeline',
-            value: '2024.02 — 2024.09',
-            note: 'Freelance at DS Solve',
+            value: '2024.02 — 2024.04 · 2024.09 — 2024.12',
+            note: 'MVP as a DIO project, follow-up on a direct DS Solve contract',
           },
           {
             label: 'Core design',
@@ -203,7 +203,7 @@ export const projectCaseStudies = {
           },
           {
             label: '기간',
-            value: '2021.04 — 2023.11',
+            value: '2021.04 — 2023.04',
             note: 'FLFI 정규직',
           },
           {
@@ -241,7 +241,7 @@ export const projectCaseStudies = {
           },
           {
             label: 'Timeline',
-            value: '2021.04 — 2023.11',
+            value: '2021.04 — 2023.04',
             note: 'Full-time at FLFI',
           },
           {

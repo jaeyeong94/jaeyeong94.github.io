@@ -5,12 +5,14 @@ export type DateString = `${number}-${number}`;
 export type EmploymentType = 'fulltime' | 'freelance' | 'contract';
 
 export type ExperienceId =
+  | 'kalron'
   | 'masblue'
   | 'onto'
   | 'rootstone'
   | 'dio'
   | 'dssolve'
   | 'miso'
+  | 'flfi-okx'
   | 'flfi'
   | 'aligo'
   | 'studio-bloom'
@@ -112,11 +114,30 @@ export const resume: ResumeData = {
   ],
   experiences: [
     {
+      id: 'kalron',
+      type: 'fulltime',
+      role: 'Tech Lead',
+      start: '2026-05',
+      end: 'present',
+      stack: [
+        'NestJS',
+        'Next.js',
+        'PostgreSQL (pgvector)',
+        'Redis',
+        'Prisma',
+        'LINE Messaging API',
+        'Gemini',
+        'React',
+        'Express',
+        'AWS S3',
+      ],
+    },
+    {
       id: 'dio',
       type: 'freelance',
       role: 'Full-stack Developer',
       start: '2023-11',
-      end: 'present',
+      end: '2025-09',
       stack: ['Node.js', 'NestJS', 'Next.js', 'PostgreSQL', 'Toss PG', 'LLM'],
       url: 'https://dio.so',
     },
@@ -134,7 +155,7 @@ export const resume: ResumeData = {
       type: 'freelance',
       role: 'Software Engineer',
       start: '2023-11',
-      end: 'present',
+      end: '2026-10',
       stack: ['Node.js', 'Electron', 'PostgreSQL', 'Redis', 'WebSocket'],
       url: 'https://rootstone.io',
     },
@@ -151,8 +172,8 @@ export const resume: ResumeData = {
       id: 'dssolve',
       type: 'freelance',
       role: 'Backend Engineer',
-      start: '2024-02',
-      end: '2024-09',
+      start: '2024-09',
+      end: '2024-12',
       stack: ['NestJS', 'PostgreSQL', 'Multi-tenancy', 'ETL'],
       url: 'https://randibot.com/',
     },
@@ -166,11 +187,19 @@ export const resume: ResumeData = {
       url: 'https://miso.kr/',
     },
     {
+      id: 'flfi-okx',
+      type: 'fulltime',
+      role: 'Tech Lead · Backend',
+      start: '2023-09',
+      end: '2023-11',
+      stack: ['OKX Broker API'],
+    },
+    {
       id: 'flfi',
       type: 'fulltime',
       role: 'Tech Lead · Backend',
       start: '2021-04',
-      end: '2023-11',
+      end: '2023-04',
       stack: [
         'Node.js',
         'NestJS',
@@ -181,7 +210,6 @@ export const resume: ResumeData = {
         'SvelteKit',
         'web3.js',
         'Ethers.js',
-        'OKX Broker API',
       ],
     },
     {

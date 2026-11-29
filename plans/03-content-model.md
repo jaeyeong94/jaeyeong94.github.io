@@ -15,8 +15,8 @@
 ```ts
 export type DateString = `${number}-${number}`;  // "2023-11"
 export type EmploymentType = 'fulltime' | 'freelance' | 'contract';
-export type ExperienceId = 'masblue' | 'onto' | 'rootstone' | 'dio' | 'dssolve' | 'miso'
-  | 'flfi' | 'aligo' | 'studio-bloom' | 'ninefive' | '4depth';
+export type ExperienceId = 'kalron' | 'masblue' | 'onto' | 'rootstone' | 'dio' | 'dssolve'
+  | 'miso' | 'flfi-okx' | 'flfi' | 'aligo' | 'studio-bloom' | 'ninefive' | '4depth';
 export type ProjectId = 'randibot' | 'momentir' | 'nursevillage' | 'flfi-exchange'
   | 'flfi-lending' | 'ontoh-vision' | 'rootstone-trading';
 export type ProjectStatus = 'live' | 'discontinued' | 'internal';
@@ -97,13 +97,15 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 
 | ID | 회사 (ko 사전) | 기간 | 타입 | 비고 |
 |----|------|------|------|------|
-| `dio` | DIO 플랫폼 프리랜서 | 2023-11 ~ present | freelance | |
+| `kalron` | Kalron | 2026-05 ~ present | fulltime | |
+| `dio` | DIO 플랫폼 프리랜서 | 2023-11 ~ 2025-09 | freelance | Randibot MVP(2024-02 ~ 04) 포함 |
 | `masblue` | Masblue (masblue.studio) | 2026-02 ~ present | freelance | |
-| `rootstone` | Rootstone | 2023-11 ~ present | freelance | |
+| `rootstone` | Rootstone | 2023-11 ~ 2026-10 | freelance | |
 | `onto` | 주식회사 온토 (Ontoh Vision) | 2026-01 ~ 2026-04 | freelance | |
-| `dssolve` | 주식회사 디에스솔브 | 2024-02 ~ 2024-09 | freelance | |
+| `dssolve` | 주식회사 디에스솔브 | 2024-09 ~ 2024-12 | freelance | Randibot 후속 개발 직계약 |
 | `miso` | Miso Inc. | 2023-06 ~ 2023-09 | fulltime | |
-| `flfi` | 주식회사 플피 (FLFI) | 2021-04 ~ 2023-11 | fulltime | |
+| `flfi-okx` | 주식회사 플피 (FLFI) | 2023-09 ~ 2023-11 | fulltime | 재입사. OKX Broker 거래소 |
+| `flfi` | 주식회사 플피 (FLFI) | 2021-04 ~ 2023-04 | fulltime | 플랫폼 · 배포 · CDN · Web3 |
 | `aligo` | (주)알리는사람들 (ALIGO) | 2019-08 ~ 2021-04 | fulltime | |
 | `studio-bloom` | 주식회사 스튜디오블룸 | 2017-02 ~ 2019-04 | fulltime | `legacy` |
 | `ninefive` | 나인파이브주식회사 | 2016-09 ~ 2016-11 | fulltime | `legacy` |

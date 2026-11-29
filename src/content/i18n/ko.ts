@@ -110,6 +110,15 @@ const dict = {
     eyebrow: 'Experience',
     timelineLabel: '커리어 타임라인',
     items: {
+      kalron: {
+        company: 'Kalron',
+        summary: '일본 스포츠 유니폼 주문용 LINE 챗봇과 사내 디자인 업무 시스템의 개발을 이끕니다.',
+        bullets: [
+          '운영 중이던 LINE 챗봇(야구·축구·농구 3개 봇, NestJS 단일 백엔드)을 이어받아 상담원 인계·부재 처리·상담 요약 등 CS 흐름과 LLM 응답 평가(eval) 모듈을 추가.',
+          'WooCommerce 주문 동기화, 유입 경로·UTM 추적, 재참여 메시지를 붙여 주문·마케팅 흐름을 확장.',
+          '사내 업무 시스템에 AI 이미지 리터치 작업과 로고를 SVG로 바꾸는 생성 파이프라인을 만들고, 팀별 디자인 통계 화면을 구현.',
+        ],
+      },
       masblue: {
         company: 'Masblue (masblue.studio)',
         summary: '보험 백오피스를 에이전트 오케스트레이션 흐름으로 재구성',
@@ -142,13 +151,14 @@ const dict = {
           '(링커) Toss PG · 카카오 알림톡을 Outbox 패턴으로 결합해 결제–알림 정합성을 확보.',
           '(Momentir) LLM 기반 고객 노트 요약 + 일정 자동 추출 파이프라인을 설계. 구조화된 결과를 설계사 승인 UI로 제공해 CRM 누락을 최소화.',
           '(히든젬) PostGIS + Redis 기반 위치·카테고리 피드 백엔드 설계.',
+          '(Randibot) 백엔드 MVP 개발 — RCMS · K-Startup 스크래핑 ETL + 멀티테넌트(tenancyId = workspaceId) 아키텍처로 신규 기관 온보딩을 설정 변경만으로 처리.',
         ],
       },
       dssolve: {
         company: '주식회사 디에스솔브',
-        summary: '설정 기반으로 확장되는 Randibot 멀티테넌트 백엔드 구축',
+        summary: 'Randibot 후속 개발을 직계약으로 진행',
         bullets: [
-          'Randibot 백엔드 MVP 개발 — RCMS · K-Startup 스크래핑 ETL + 멀티테넌트(tenancyId = workspaceId) 아키텍처로 신규 기관 온보딩을 설정 변경만으로 처리.',
+          'DIO 프로젝트로 개발한 Randibot 백엔드 MVP의 후속 개발을 디에스솔브와 직접 계약해 진행.',
         ],
       },
       miso: {
@@ -158,6 +168,11 @@ const dict = {
           'AWS Cognito 기반 인증 시스템 구축. OTP 인증 플로우를 CX CRM에 도입.',
         ],
       },
+      'flfi-okx': {
+        company: '주식회사 플피 (FLFI)',
+        summary: '재입사해 크립토 파생상품 거래소 구축',
+        bullets: ['OKX Broker API 기반 파생상품 크립토 거래소 시스템 구축.'],
+      },
       flfi: {
         company: '주식회사 플피 (FLFI)',
         summary: '핀테크 플랫폼 백엔드와 배포 체계를 팀 단위로 재설계',
@@ -166,7 +181,6 @@ const dict = {
           'EKS + Karpenter + ArgoCD + Helm 기반 무중단 Blue-Green 파이프라인 구축.',
           'Lambda@Edge + CloudFront 이미지 CDN 설계.',
           'ethers.js 기반 Blockchain DApp 통합 구축 — 메타마스크 로그인, 트랜잭션 서명, 토큰 잔액 조회.',
-          'OKX Broker API 기반 파생상품 크립토 거래소 시스템 구축.',
         ],
       },
       aligo: {

@@ -111,6 +111,16 @@ function claimText(markup: string) {
     .replace(/^ *(?:\d+ ?(?:년|yr) ?)?(?:\d+ ?(?:개월|mo))? *$/gm, '');
 }
 
+// Figures the owner has confirmed (private fact sheet, section F). Exact phrases, so any other
+// figure on the home page still fails.
+const confirmedHomeFigures = [
+  '3개 봇', // Kalron: the three LINE bots (F33)
+];
+
+function homeClaimText(markup: string) {
+  return confirmedHomeFigures.reduce((text, phrase) => text.replaceAll(phrase, ''), claimText(markup));
+}
+
 // Posts also carry numbered headings ("2. i18n"), and a few figures that
 // describe this repository or are idiom rather than career claims. Exact phrases, so any other
 // figure in a post still fails.
@@ -223,7 +233,7 @@ describe('static export smoke', () => {
         '',
       );
       const pages = [
-        [`${locale} home`, claimText(home)],
+        [`${locale} home`, homeClaimText(home)],
         ...Object.keys(projectCaseStudies).map((slug) => [
           `${locale} ${slug}`,
           claimText(mainOf(`${locale}/projects/${slug}/index.html`)),

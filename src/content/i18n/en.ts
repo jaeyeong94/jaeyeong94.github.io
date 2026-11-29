@@ -112,6 +112,16 @@ const dict: Dictionary = {
     eyebrow: 'Experience',
     timelineLabel: 'Career Timeline',
     items: {
+      kalron: {
+        company: 'Kalron',
+        summary:
+          'Leading development of a LINE chatbot for sports-uniform orders in Japan and an in-house design-work system.',
+        bullets: [
+          'Took over a LINE chatbot already in production (three bots for baseball, soccer, and basketball on a single NestJS backend) and added CS flows such as handover to human agents, absence handling, and conversation summaries, plus an LLM response evaluation (eval) module.',
+          'Extended the order and marketing flows with WooCommerce order sync, acquisition-source and UTM tracking, and re-engagement messages.',
+          'Built AI image-retouching jobs and a generation pipeline that turns logos into SVG for the in-house work system, and implemented per-team design statistics screens.',
+        ],
+      },
       masblue: {
         company: 'Masblue (masblue.studio)',
         summary: 'Reframed insurance back-office work into an agent orchestration flow',
@@ -144,13 +154,14 @@ const dict: Dictionary = {
           '(Linker) Combined Toss PG and Kakao AlimTalk via an outbox pattern.',
           '(Momentir) Designed an LLM pipeline that summarizes client notes and extracts follow-up schedules. Structured outputs flow through an agent-approval UI so nothing slips past CRM.',
           '(Hidden Gem) Built a PostGIS + Redis location / category feed backend.',
+          '(Randibot) Built the backend MVP — RCMS / K-Startup scraping ETL + multi-tenant (tenancyId = workspaceId) architecture so onboarding a new agency is a config change.',
         ],
       },
       dssolve: {
         company: 'DS Solve, Inc.',
-        summary: "Built Randibot's multi-tenant backend around configuration-driven onboarding",
+        summary: 'Continued Randibot development on a direct contract',
         bullets: [
-          'Shipped the Randibot backend MVP — RCMS / K-Startup scraping ETL + multi-tenant (tenancyId = workspaceId) architecture so onboarding a new agency is a config change.',
+          'Continued development of the Randibot backend MVP, built as a DIO project, under a direct contract with DS Solve.',
         ],
       },
       miso: {
@@ -160,6 +171,11 @@ const dict: Dictionary = {
           'Built an AWS Cognito authentication system. OTP flows were introduced to the CX CRM.',
         ],
       },
+      'flfi-okx': {
+        company: 'FLFI',
+        summary: 'Rejoined to build a crypto derivatives exchange',
+        bullets: ['Built a crypto derivatives exchange on OKX Broker API.'],
+      },
       flfi: {
         company: 'FLFI',
         summary: 'Led the backend and deployment redesign of a fintech platform',
@@ -168,7 +184,6 @@ const dict: Dictionary = {
           'Built a zero-downtime blue-green pipeline on EKS with Karpenter, ArgoCD, and Helm.',
           'Designed a Lambda@Edge + CloudFront image CDN.',
           'Delivered an end-to-end Blockchain DApp in ethers.js — MetaMask login, tx signing, token balance lookups.',
-          'Built a crypto derivatives exchange on OKX Broker API.',
         ],
       },
       aligo: {
