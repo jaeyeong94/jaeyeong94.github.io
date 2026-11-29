@@ -1,4 +1,5 @@
-import { Github, Linkedin, Globe, ArrowUpRight } from 'lucide-react';
+import { Globe, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin } from '@/components/ui/BrandIcons';
 import type { Dictionary } from '@/content/i18n';
 import { resume } from '@/content/resume';
 import { ObfuscatedEmail } from '@/components/ui/ObfuscatedEmail';
