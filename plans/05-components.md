@@ -9,12 +9,12 @@
 - 웹폰트 로딩 없음 (시스템 폰트, [04](./04-design-system.md))
 
 ### `RedirectLayout` + `<LocaleRedirect>` (`src/app/(redirect)/`)
-- `/` 전용 루트 레이아웃 (`lang="ko"`). 페이지는 브라우저 언어로 `/{locale}/` 에 `location.replace` ([02](./02-i18n-strategy.md))
+- `/` 전용 루트 레이아웃 (`lang="ko"`). 페이지는 브라우저 언어로 `/{locale}/` 에 `location.replace`, ko · en 이 목록에 없으면 `/en/` ([02](./02-i18n-strategy.md))
 
 ### `<Nav>`
-- Props: `locale`, `dict`
+- Props: `locale`, `dict`, `showWriting` (레이아웃이 `listedWritingIds.length > 0` 으로 넘김)
 - 상단 sticky, `scrollY > 8` 이면 하단 border + 배경 blur
-- 앵커: #about, #experience, #projects, #skills, #writing, #manifesto, #contact
+- 앵커: #about, #experience, #projects, #skills, (#writing: `showWriting` 일 때만), #manifesto, #contact
 - 인라인 메뉴는 `xl`(1280px)부터 (`hidden xl:block`). 그 아래는 햄버거 버튼(`xl:hidden`)
 - JS가 없으면 햄버거가 동작하지 않으므로, `@media (scripting: none) and (max-width: 1279.98px)` 에서 모바일 nav(`header > nav[hidden]`)를 펼쳐 보여 준다 (`globals.css`)
 - 햄버거: `aria-expanded` · `aria-controls`. 모바일 메뉴는 헤더 아래 목록으로 항상 DOM에 있고 `hidden` 속성으로 토글. Escape로 닫고 버튼에 포커스, 링크 클릭 시 닫힘
@@ -29,6 +29,7 @@
 
 ### `<CommandPalette>` / `<CommandPaletteDialog>`
 - ⌘K / Ctrl+K (버튼은 `md` 이상에서 표시) 로 여는 섹션 이동 팔레트. Dialog(`@radix-ui/react-dialog` + `cmdk`)는 `next/dynamic` 으로 지연 로드하고 hover/focus 때 미리 불러온다
+- 항목은 Nav와 같다. `showWriting` 이 false면 글 항목이 없다
 
 ### `<ThemeToggle>` / `<ThemeScript>`
 - light / dark / system. `localStorage['ted-ryu-theme']`, 읽기 · 쓰기 모두 try/catch (storage가 막혀도 system으로 동작)
@@ -44,8 +45,9 @@
 
 ### `<Hero>`
 - H1 이름(+ altName) · availability(프리랜서 우선) · 역할/태그라인 · CTA · 퀵링크(heyted.dev · GitHub · LinkedIn)
+- 역할 줄 끝에 경력 연차(`hero.careerYears` 의 `{years}` 를 `careerMonths` 로 계산한 내림 연수로 채움, ko "경력 11년+" · en "11+ years of experience"). 화면 · 인쇄 모두 나온다 ([03](./03-content-model.md#경력-연차-careermonths))
 - 인쇄 전용 연락처 줄(`.resume-print-only`)
-- 2026-11 stage 0에서 마스트헤드 · proof 통계(경력 연차 · 0→1 건수 · 인프라) · Now 블록 · 키워드 줄을 삭제했다. 이 블록들의 수치는 화면 · 인쇄 · 메타(OG 이미지 포함) 어디에도 남지 않는다
+- 2026-11 stage 0에서 마스트헤드 · proof 통계(경력 연차 · 0→1 건수 · 인프라) · Now 블록 · 키워드 줄을 삭제했다. 이 블록들의 수치는 화면 · 인쇄 · 메타(OG 이미지 포함) 어디에도 남지 않는다. 경력 연차는 이후 계산값으로 역할 줄에만 다시 넣었다
 
 ### `<About>` (#about)
 - impact 문장(인쇄에도 나옴) · "일에 대한 태도" 문단 3개(화면 전용)
@@ -61,9 +63,9 @@
 - `legacy: true` 경력은 "이전 경력 보기" 토글(`aria-expanded`)로 표시. 인쇄 시에는 전체 경력을 시작일 역순으로 출력
 
 ### `<Projects>` (#projects)
-- 제목 계층: `h2` 섹션 > `h3` 그룹(en 기준 "Live products" · "Closed & internal work", 장식 글리프 ❖/✕는 `aria-hidden`) > `h4` 카드 제목
+- 제목 계층: `h2` 섹션 > `h3` 그룹(en 기준 "Live products" · "Private work", 장식 글리프 ❖/✕는 `aria-hidden`) > `h4` 카드 제목
 - live 그룹: 3열 그리드 카드(status 배지 · 호스트 · 설명 · 스택 · 케이스 스터디/사이트 링크). proof 박스는 stage 0에서 삭제
-- internal 그룹: 점선 카드(`status: internal | discontinued`)
+- internal 그룹: 점선 카드(`status: internal`, 배지 ko "비공개" · en "Private")
 - 케이스 스터디가 있으면 `h4` 안의 `<Link>` 와 버튼으로 `/{locale}/projects/{id}/` 연결
 - `featured` 는 쓰지 않는다
 
@@ -74,7 +76,8 @@
 
 ### `<Writing>` (#writing)
 - 글 목록(`<ol>`, `<time>` · `h3` 제목 · 요약) → `/{locale}/writing/{slug}/`
-- `listedWritingIds` 를 쓴다: `listed: false` 글(blue-green)은 빠지고(페이지도 생성하지 않음) `meta.date` 최신순
+- `listedWritingIds` 를 쓴다: `listed: false` 글은 빠지고(페이지도 생성하지 않음) `meta.date` 최신순
+- 목록에 있는 글이 0편이면(2026-11 현재) 홈 페이지가 섹션을 렌더링하지 않는다. 섹션 번호(`05`)가 비지 않도록 뒤 섹션(Manifesto · Reading · Interests · Contact)은 `number` prop으로 한 칸씩 당겨진 번호를 받는다
 
 ### `<Manifesto>` (#manifesto)
 - "작업 방식" 원칙 목록(`h3` 항목)
@@ -91,7 +94,8 @@
 ## 상세 페이지
 
 - 프로젝트 케이스 스터디 (`projects/[slug]/page.tsx`): 헤더(eyebrow · h1 · 요약 · 스택) + highlights `<dl>`(note가 없으면 생략, sm 이상 2열이고 홀수 개면 마지막 칸이 두 열을 차지) + 섹션(`h2`, 문제 · 구현). 수치 `결과` 하이라이트와 `결과` 섹션은 stage 0에서 삭제했다. JSON-LD Article · BreadcrumbList
-- 글 (`writing/[slug]/page.tsx` → `posts/{slug}.tsx` → `<PostLayout>`): 헤더는 페이지 locale, 본문 `lang="ko"`, 비 ko 페이지에 "한국어로 작성됨" 안내. JSON-LD BlogPosting(ko 페이지만) · BreadcrumbList
+- 글 (`writing/[slug]/page.tsx` → `posts/{slug}.tsx` → `<PostLayout>`): 헤더는 페이지 locale, 본문 `lang="ko"`, 비 ko 페이지에 "한국어로 작성됨" 안내. JSON-LD BlogPosting(ko 페이지만) · BreadcrumbList. 목록에 있는 글이 0편인 동안은 폴더가 `_writing` 이라 생성되지 않는다 ([02](./02-i18n-strategy.md#글writing-본문-언어))
+- 404 (`global-not-found.tsx`): ko 사전의 안내 + 홈 링크. 본문 앞 인라인 스크립트가 옛 `/zh/…` · `/ja/…` 주소를 `/en/…` 으로 `location.replace` 한다 ([02](./02-i18n-strategy.md#지운-locale-zh--ja))
 
 ## UI · 유틸
 

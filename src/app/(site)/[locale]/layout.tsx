@@ -7,6 +7,7 @@ import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import { ThemeScript } from '@/components/layout/ThemeScript';
 import { resume } from '@/content/resume';
+import { listedWritingIds } from '@/content/writing';
 import { JsonLdPerson, JsonLdWebsite } from '@/components/ui/JsonLd';
 import {
   absoluteUrl,
@@ -53,8 +54,6 @@ export async function generateMetadata({
       languages: {
         ko: absoluteUrl('/ko/'),
         en: absoluteUrl('/en/'),
-        zh: absoluteUrl('/zh/'),
-        ja: absoluteUrl('/ja/'),
         'x-default': absoluteUrl('/ko/'),
       },
     },
@@ -104,7 +103,7 @@ export default async function LocaleLayout({
         <a href="#main-content" className="skip-link">
           {dict.common.skipToContent}
         </a>
-        <Nav locale={locale} dict={dict} />
+        <Nav locale={locale} dict={dict} showWriting={listedWritingIds.length > 0} />
         {children}
         <Footer dict={dict} />
       </body>

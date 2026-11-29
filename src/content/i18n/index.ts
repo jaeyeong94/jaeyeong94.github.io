@@ -1,10 +1,8 @@
 import type { Locale } from '@/lib/i18n';
 import ko from './ko';
 import en from './en';
-import zh from './zh';
-import ja from './ja';
 
-const dicts = { ko, en, zh, ja } as const;
+const dicts = { ko, en } as const;
 
 export function getDictionary(locale: Locale) {
   return dicts[locale];

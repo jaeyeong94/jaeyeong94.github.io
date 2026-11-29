@@ -7,8 +7,8 @@ export function GET() {
     eyebrow: 'Jaeyeong You · Ted Ryu',
     title: 'Backend engineer',
     summary:
-      'Former tech lead on the FLFI fintech platform. I have built SaaS and AI orchestration backends.',
-    meta: 'AWS · Kubernetes · Next.js · NestJS',
+      'Tech lead at Kalron. I have built SaaS and AI orchestration backends.',
+    meta: 'AWS · Next.js · NestJS',
     siteName: 'jaeyeong.me',
   });
 }

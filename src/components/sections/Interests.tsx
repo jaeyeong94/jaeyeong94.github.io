@@ -3,9 +3,10 @@ import { resume } from '@/content/resume';
 
 interface Props {
   dict: Dictionary;
+  number: string;
 }
 
-export function Interests({ dict }: Props) {
+export function Interests({ dict, number }: Props) {
   return (
     <section
       id="interests"
@@ -13,7 +14,7 @@ export function Interests({ dict }: Props) {
       className="resume-print-hidden section-frame section-pad relative scroll-mt-24"
     >
       <div className="flex items-center gap-4">
-        <span className="font-mono text-sm text-fg-subtle">08</span>
+        <span className="font-mono text-sm text-fg-subtle">{number}</span>
         <span className="h-px flex-1 bg-border" />
         <span className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
           {dict.interests.eyebrow}

@@ -14,9 +14,10 @@ import { Menu, X } from 'lucide-react';
 interface Props {
   locale: Locale;
   dict: Dictionary;
+  showWriting: boolean;
 }
 
-export function Nav({ locale, dict }: Props) {
+export function Nav({ locale, dict, showWriting }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -27,7 +28,7 @@ export function Nav({ locale, dict }: Props) {
     { href: `${base}#experience`, label: dict.nav.experience },
     { href: `${base}#projects`, label: dict.nav.projects },
     { href: `${base}#skills`, label: dict.nav.skills },
-    { href: `${base}#writing`, label: dict.nav.writing },
+    ...(showWriting ? [{ href: `${base}#writing`, label: dict.nav.writing }] : []),
     { href: `${base}#manifesto`, label: dict.nav.manifesto },
     { href: `${base}#contact`, label: dict.nav.contact },
   ];
@@ -84,7 +85,7 @@ export function Nav({ locale, dict }: Props) {
         <div className="flex items-center gap-2">
           <PrintButton label={dict.common.printPage} />
           <LocaleSwitcher currentLocale={locale} />
-          <CommandPalette locale={locale} dict={dict} />
+          <CommandPalette locale={locale} dict={dict} showWriting={showWriting} />
           <ThemeToggle
             labels={{
               theme: dict.common.theme,

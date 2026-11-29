@@ -2,9 +2,10 @@ import type { Dictionary } from '@/content/i18n';
 
 interface Props {
   dict: Dictionary;
+  number: string;
 }
 
-export function Manifesto({ dict }: Props) {
+export function Manifesto({ dict, number }: Props) {
   const m = dict.manifesto;
   return (
     <section
@@ -14,7 +15,7 @@ export function Manifesto({ dict }: Props) {
     >
       <div className="section-frame py-16 md:py-20">
         <div className="flex items-center gap-4">
-          <span className="font-mono text-sm text-fg-subtle">06</span>
+          <span className="font-mono text-sm text-fg-subtle">{number}</span>
           <span className="h-px flex-1 bg-border" />
           <span className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
             {m.eyebrow}

@@ -14,9 +14,10 @@ const CommandPaletteDialog = dynamic(
 interface Props {
   locale: Locale;
   dict: Dictionary;
+  showWriting: boolean;
 }
 
-export function CommandPalette({ locale, dict }: Props) {
+export function CommandPalette({ locale, dict, showWriting }: Props) {
   const [open, setOpen] = useState(false);
 
   const preloadDialog = () => {
@@ -42,7 +43,7 @@ export function CommandPalette({ locale, dict }: Props) {
     { href: `${base}#experience`, label: dict.nav.experience },
     { href: `${base}#projects`, label: dict.nav.projects },
     { href: `${base}#skills`, label: dict.nav.skills },
-    { href: `${base}#writing`, label: dict.nav.writing },
+    ...(showWriting ? [{ href: `${base}#writing`, label: dict.nav.writing }] : []),
     { href: `${base}#manifesto`, label: dict.nav.manifesto },
     { href: `${base}#contact`, label: dict.nav.contact },
   ];

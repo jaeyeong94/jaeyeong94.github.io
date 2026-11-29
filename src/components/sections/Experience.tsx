@@ -5,7 +5,7 @@ import type { Dictionary } from '@/content/i18n';
 import type { Locale } from '@/lib/i18n';
 import {
   resume,
-  monthsBetween,
+  careerMonths,
   type Experience as ExpType,
   type EmploymentType,
 } from '@/content/resume';
@@ -113,7 +113,7 @@ export function Experience({ locale, dict }: Props) {
 
 function Period({ exp, locale, dict }: { exp: ExpType; locale: Locale; dict: Dictionary }) {
   const endIso = exp.end === 'present' ? BUILD_MONTH : exp.end;
-  const months = monthsBetween(exp.start, exp.end);
+  const months = careerMonths([exp]);
   const dotted = (value: string) => value.replace('-', '.');
 
   return (

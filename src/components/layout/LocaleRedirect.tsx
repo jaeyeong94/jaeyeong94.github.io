@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { defaultLocale, isLocale, type Locale } from '@/lib/i18n';
 
+// The first ko or en entry in the browser's language list wins; any other list gets en.
 function detectLocale(): Locale {
   if (typeof navigator === 'undefined') return defaultLocale;
   const candidates = navigator.languages ?? [navigator.language];
@@ -10,7 +11,7 @@ function detectLocale(): Locale {
     const base = lang.toLowerCase().split('-')[0];
     if (isLocale(base)) return base;
   }
-  return defaultLocale;
+  return 'en';
 }
 
 export function LocaleRedirect() {

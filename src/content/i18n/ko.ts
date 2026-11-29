@@ -4,7 +4,7 @@ const dict = {
     title: '유재영 · Ted Ryu — 백엔드 개발자',
     siteName: 'Ted Ryu · 포트폴리오',
     description:
-      'FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자. SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
+      'Kalron에서 테크리드를 맡고 있는 백엔드 개발자. SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
   },
   nav: {
     about: '소개',
@@ -50,12 +50,13 @@ const dict = {
   hero: {
     name: '유재영',
     altName: 'Ted Ryu',
-    role: 'FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자',
+    role: 'Kalron에서 테크리드를 맡고 있는 백엔드 개발자',
+    careerYears: '경력 {years}년+',
     tagline: 'SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
     ctaProjects: '주요 작업 보기',
     ctaContact: '연락하기',
     availability: {
-      open: '프리랜서 계약 가능 · 정규직 이직 오픈',
+      open: '프리랜서 계약 가능 · 원격 위주',
       limited: '한정 프로젝트만 가능',
       closed: '현재 신규 문의 비공개',
     },
@@ -110,6 +111,15 @@ const dict = {
     eyebrow: 'Experience',
     timelineLabel: '커리어 타임라인',
     items: {
+      kalron: {
+        company: 'Kalron',
+        summary: '일본 스포츠 유니폼 주문용 LINE 챗봇과 사내 디자인 업무 시스템의 개발을 이끕니다.',
+        bullets: [
+          '운영 중이던 LINE 챗봇(야구·축구·농구 3개 봇, NestJS 단일 백엔드)을 이어받아 상담원 인계·부재 처리·상담 요약 등 CS 흐름과 LLM 응답 평가(eval) 모듈을 추가.',
+          'WooCommerce 주문 동기화, 유입 경로·UTM 추적, 재참여 메시지를 붙여 주문·마케팅 흐름을 확장.',
+          '사내 업무 시스템에 AI 이미지 리터치 작업과 로고를 SVG로 바꾸는 생성 파이프라인을 만들고, 팀별 디자인 통계 화면을 구현.',
+        ],
+      },
       masblue: {
         company: 'Masblue (masblue.studio)',
         summary: '보험 백오피스를 에이전트 오케스트레이션 흐름으로 재구성',
@@ -140,15 +150,16 @@ const dict = {
         bullets: [
           '(우연히) 지역 매칭 앱의 매칭 · 체크아웃 · 자동 정산 로직을 상태머신 + 이벤트 소싱으로 모델링.',
           '(링커) Toss PG · 카카오 알림톡을 Outbox 패턴으로 결합해 결제–알림 정합성을 확보.',
-          '(Momentir) LLM 기반 고객 노트 요약 + 일정 자동 추출 파이프라인을 설계. 구조화된 결과를 설계사 승인 UI로 제공해 CRM 누락을 최소화.',
+          '(Momentir) LLM이 고객 노트를 요약하고 고객 일정을 정리해 일정 스케줄러에 자동 등록하는 파이프라인을 설계.',
           '(히든젬) PostGIS + Redis 기반 위치·카테고리 피드 백엔드 설계.',
+          '(Randibot) 백엔드 MVP 개발 — RCMS · K-Startup 스크래핑 ETL + 멀티테넌트(tenancyId = workspaceId) 아키텍처로 신규 기관 온보딩을 설정 변경만으로 처리.',
         ],
       },
       dssolve: {
         company: '주식회사 디에스솔브',
-        summary: '설정 기반으로 확장되는 Randibot 멀티테넌트 백엔드 구축',
+        summary: 'Randibot 후속 개발을 직계약으로 진행',
         bullets: [
-          'Randibot 백엔드 MVP 개발 — RCMS · K-Startup 스크래핑 ETL + 멀티테넌트(tenancyId = workspaceId) 아키텍처로 신규 기관 온보딩을 설정 변경만으로 처리.',
+          'DIO 프로젝트로 개발한 Randibot 백엔드 MVP의 후속 개발을 디에스솔브와 직접 계약해 진행.',
         ],
       },
       miso: {
@@ -158,15 +169,19 @@ const dict = {
           'AWS Cognito 기반 인증 시스템 구축. OTP 인증 플로우를 CX CRM에 도입.',
         ],
       },
+      'flfi-okx': {
+        company: '주식회사 플피 (FLFI)',
+        summary: '재입사해 크립토 파생상품 거래소 구축',
+        bullets: ['OKX Broker API 기반 파생상품 크립토 거래소 시스템 구축.'],
+      },
       flfi: {
         company: '주식회사 플피 (FLFI)',
         summary: '핀테크 플랫폼 백엔드와 배포 체계를 팀 단위로 재설계',
         bullets: [
-          'Backend Tech Lead — NestJS 백엔드 + Vue 3 프론트엔드 + AWS 인프라를 일관된 도메인 경계로 재설계하고 스프린트 속도와 배포 빈도 개선을 주도하며 코드리뷰 문화를 정착.',
-          'EKS + Karpenter + ArgoCD + Helm 기반 무중단 Blue-Green 파이프라인 구축.',
+          'Backend Tech Lead — NestJS 백엔드 + Vue 3 프론트엔드 + AWS 인프라를 일관된 도메인 경계로 재설계하고 코드리뷰 문화를 정착.',
+          'EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포를 설계 · 구축 · 운영.',
           'Lambda@Edge + CloudFront 이미지 CDN 설계.',
           'ethers.js 기반 Blockchain DApp 통합 구축 — 메타마스크 로그인, 트랜잭션 서명, 토큰 잔액 조회.',
-          'OKX Broker API 기반 파생상품 크립토 거래소 시스템 구축.',
         ],
       },
       aligo: {
@@ -174,7 +189,7 @@ const dict = {
         summary: '비즈메시징 API와 발송 큐 인프라 운영',
         bullets: [
           'Vanilla PHP 7 기반 비즈메시징 발송 API · 서버 개발·운영. 고객별 큐 분리와 가중 라운드 로빈으로 공정성을 개선하고, 재시도 지수 백오프로 큐 부담을 분산.',
-          '카카오 알림톡 · 친구톡 Open API를 제품화. 공통 템플릿 · 승인 상태 통합 대시보드로 외부 벤더 연동 공수와 CS 운영 부담을 절감.',
+          '카카오 알림톡 · 친구톡 Open API를 제품화. 공통 템플릿 · 승인 상태 통합 대시보드를 구축.',
         ],
       },
       'studio-bloom': {
@@ -203,16 +218,15 @@ const dict = {
   projects: {
     sectionTitle: '프로젝트',
     eyebrow: 'Selected Work',
-    description: '공개된 제품과, 비공개/종료된 주요 작업을 함께 정리.',
+    description: '공개된 제품과 비공개 주요 작업을 함께 정리.',
     viewSite: '사이트 열기',
     viewCaseStudy: '상세 보기',
     backToProjects: '프로젝트로 돌아가기',
     publicGroup: '공개 제품',
     publicGroupDesc: '프리랜서 포지션으로 작업한 서비스',
-    internalGroup: '비공개 · 종료 프로젝트',
+    internalGroup: '비공개 프로젝트',
     status: {
       live: '운영 중',
-      discontinued: '서비스 종료',
       internal: '비공개',
     },
     items: {
@@ -224,12 +238,12 @@ const dict = {
       momentir: {
         title: 'Momentir',
         desc:
-          'AI 기반 보험 GA 고객관리 SaaS. LLM으로 고객 노트를 요약하고 일정을 자동 등록하여 설계사의 운영 공수를 절감.',
+          'AI 기반 보험 GA 고객관리 SaaS. LLM으로 고객 노트를 요약하고 일정을 자동 등록.',
       },
       nursevillage: {
         title: 'Nursevillage',
         desc:
-          '간호사 커뮤니티 iOS/Android 앱. 위치 기반 소셜 피드와 컬렉션 통계 대시보드.',
+          '간호사 커뮤니티 iOS/Android 앱. DIO 프로젝트로 개발.',
       },
       'flfi-exchange': {
         title: 'FLFI 파생 거래소',
@@ -238,7 +252,7 @@ const dict = {
       'flfi-lending': {
         title: 'FLFI 핀테크 플랫폼',
         desc:
-          'NestJS + Vue 3 + EKS 기반 서비스 아키텍처 전체 설계 · 무중단 Blue-Green · 이미지 CDN · Web3 DApp.',
+          'NestJS + Vue 3 + AWS 기반 서비스 아키텍처 전체 설계 · 무중단 Blue-Green · 이미지 CDN · Web3 DApp.',
       },
       'ontoh-vision': {
         title: 'Ontoh Vision',
@@ -265,8 +279,8 @@ const dict = {
       },
       {
         key: 'cloud',
-        title: 'AWS · Kubernetes',
-        note: 'EKS + Karpenter + ArgoCD 무중단 배포.',
+        title: 'AWS',
+        note: 'EC2 + ALB + Auto Scaling 무중단 Blue-Green 배포.',
       },
       {
         key: 'data',
@@ -305,7 +319,7 @@ const dict = {
     items: {
       'this-site': {
         title: '이 사이트를 만든 이야기',
-        summary: 'Next.js · 4개 언어 i18n · GitHub Pages로 만든 이력서 사이트의 설계 회고.',
+        summary: 'Next.js · i18n · GitHub Pages로 만든 이력서 사이트의 설계 회고.',
         date: '2026-04',
       },
       'multi-tenant-saas': {
@@ -320,7 +334,7 @@ const dict = {
       },
       'blue-green': {
         title: '무중단 Blue-Green',
-        summary: 'EKS + Karpenter + ArgoCD + Helm 조합에서 배포 단계와 회귀 안전망 설계.',
+        summary: 'Auto Scaling 그룹 두 벌과 ALB 전환으로 하는 Blue-Green 배포와 롤백.',
         date: '2026-07',
       },
     },
@@ -366,8 +380,7 @@ const dict = {
     githubLabel: 'GitHub',
     githubValue: 'github.com/jaeyeong94',
     linkedinLabel: 'LinkedIn',
-    linkedinValue: 'linkedin.com/in/jae-yeong-you',
-    testimonials: '추천사 · 레퍼런스는 요청 시 제공합니다.',
+    linkedinValue: 'linkedin.com/in/ted-ryu',
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',

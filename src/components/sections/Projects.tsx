@@ -59,7 +59,7 @@ export function Projects({ dict, locale }: Props) {
         </ul>
       </div>
 
-      {/* Internal / discontinued */}
+      {/* Internal */}
       {others.length > 0 && (
         <div className="mt-16">
           <h3 className="mb-5 text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">

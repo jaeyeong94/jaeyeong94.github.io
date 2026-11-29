@@ -6,7 +6,7 @@ const dict: Dictionary = {
     title: 'Ted Ryu — Backend Engineer',
     siteName: 'Ted Ryu · Portfolio',
     description:
-      'Backend engineer and former tech lead on the FLFI fintech platform. I have built SaaS and AI orchestration backends.',
+      'Backend engineer and tech lead at Kalron. I have built SaaS and AI orchestration backends.',
   },
   nav: {
     about: 'About',
@@ -52,12 +52,13 @@ const dict: Dictionary = {
   hero: {
     name: 'Ted Ryu',
     altName: 'Jaeyeong You',
-    role: 'Backend engineer and former tech lead on the FLFI fintech platform',
+    role: 'Backend engineer and tech lead at Kalron',
+    careerYears: '{years}+ years of experience',
     tagline: 'I have built SaaS and AI orchestration backends.',
     ctaProjects: 'View selected work',
     ctaContact: 'Get in touch',
     availability: {
-      open: 'Freelance available · Open to full-time roles',
+      open: 'Freelance available · Mostly remote',
       limited: 'Selective engagements only',
       closed: 'Not taking new inquiries',
     },
@@ -71,7 +72,7 @@ const dict: Dictionary = {
     sectionTitle: 'About',
     eyebrow: 'About',
     impact:
-      'I have spent most of my career turning rough product ideas into systems people can actually use and teams can keep operating. Across fintech, blockchain, SaaS, and AI, the pattern has been the same: reduce complexity, shorten the distance from prototype to production, and leave the system steadier than I found it.',
+      'I have spent most of my career turning rough product ideas into systems people can actually use and teams can keep operating. Across fintech, blockchain, SaaS, and AI, the pattern has been the same: reduce complexity and shorten the distance from prototype to production.',
     philosophyTitle: 'What I care about',
     philosophy1:
       'The resume carries the numbers, but I care more about the structure underneath them. I keep returning to release pipelines that can be rolled back without panic, payment and settlement flows that stay consistent under failure, and operator-facing tools that still leave room for human judgment when the stakes are real.',
@@ -112,6 +113,16 @@ const dict: Dictionary = {
     eyebrow: 'Experience',
     timelineLabel: 'Career Timeline',
     items: {
+      kalron: {
+        company: 'Kalron',
+        summary:
+          'Leading development of a LINE chatbot for sports-uniform orders in Japan and an in-house design-work system.',
+        bullets: [
+          'Took over a LINE chatbot already in production (three bots for baseball, soccer, and basketball on a single NestJS backend) and added CS flows such as handover to human agents, absence handling, and conversation summaries, plus an LLM response evaluation (eval) module.',
+          'Extended the order and marketing flows with WooCommerce order sync, acquisition-source and UTM tracking, and re-engagement messages.',
+          'Built AI image-retouching jobs and a generation pipeline that turns logos into SVG for the in-house work system, and implemented per-team design statistics screens.',
+        ],
+      },
       masblue: {
         company: 'Masblue (masblue.studio)',
         summary: 'Reframed insurance back-office work into an agent orchestration flow',
@@ -142,15 +153,16 @@ const dict: Dictionary = {
         bullets: [
           '(Woo-Yeon-Hee) Modeled the matching, checkout, and auto-settlement flow as a state machine with event sourcing.',
           '(Linker) Combined Toss PG and Kakao AlimTalk via an outbox pattern.',
-          '(Momentir) Designed an LLM pipeline that summarizes client notes and extracts follow-up schedules. Structured outputs flow through an agent-approval UI so nothing slips past CRM.',
+          '(Momentir) Designed a pipeline where an LLM summarizes client notes, organizes client schedules, and registers them in the scheduler automatically.',
           '(Hidden Gem) Built a PostGIS + Redis location / category feed backend.',
+          '(Randibot) Built the backend MVP — RCMS / K-Startup scraping ETL + multi-tenant (tenancyId = workspaceId) architecture so onboarding a new agency is a config change.',
         ],
       },
       dssolve: {
         company: 'DS Solve, Inc.',
-        summary: "Built Randibot's multi-tenant backend around configuration-driven onboarding",
+        summary: 'Continued Randibot development on a direct contract',
         bullets: [
-          'Shipped the Randibot backend MVP — RCMS / K-Startup scraping ETL + multi-tenant (tenancyId = workspaceId) architecture so onboarding a new agency is a config change.',
+          'Continued development of the Randibot backend MVP, built as a DIO project, under a direct contract with DS Solve.',
         ],
       },
       miso: {
@@ -160,15 +172,19 @@ const dict: Dictionary = {
           'Built an AWS Cognito authentication system. OTP flows were introduced to the CX CRM.',
         ],
       },
+      'flfi-okx': {
+        company: 'FLFI',
+        summary: 'Rejoined to build a crypto derivatives exchange',
+        bullets: ['Built a crypto derivatives exchange on OKX Broker API.'],
+      },
       flfi: {
         company: 'FLFI',
         summary: 'Led the backend and deployment redesign of a fintech platform',
         bullets: [
-          'Backend Tech Lead — re-cut the NestJS backend, Vue 3 frontend, and AWS infra along coherent domain boundaries. Drove sprint-velocity and deploy-frequency improvements alongside code-review culture.',
-          'Built a zero-downtime blue-green pipeline on EKS with Karpenter, ArgoCD, and Helm.',
+          'Backend Tech Lead — re-cut the NestJS backend, Vue 3 frontend, and AWS infra along coherent domain boundaries and established a code-review culture.',
+          'Designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling.',
           'Designed a Lambda@Edge + CloudFront image CDN.',
           'Delivered an end-to-end Blockchain DApp in ethers.js — MetaMask login, tx signing, token balance lookups.',
-          'Built a crypto derivatives exchange on OKX Broker API.',
         ],
       },
       aligo: {
@@ -176,7 +192,7 @@ const dict: Dictionary = {
         summary: 'Operated business messaging APIs and queue infrastructure',
         bullets: [
           'Operated a Vanilla PHP 7 business-messaging dispatch API and server. Per-customer queues + weighted round-robin improved fairness; retries use exponential backoff on isolated queues to spread load.',
-          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. A shared template and approval-status dashboard reduced integration effort for downstream vendors and cut CX back-office workload.',
+          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. Built a single dashboard for shared templates and whether each is approved.',
         ],
       },
       'studio-bloom': {
@@ -205,17 +221,16 @@ const dict: Dictionary = {
   projects: {
     sectionTitle: 'Projects',
     eyebrow: 'Selected Work',
-    description: 'A curated mix of shipped public products and closed or internal work.',
+    description: 'Public products alongside key private work.',
     viewSite: 'Open site',
     viewCaseStudy: 'Case study',
     backToProjects: 'Back to projects',
     publicGroup: 'Live products',
     publicGroupDesc: 'Services delivered through freelance engagements',
-    internalGroup: 'Closed & internal work',
+    internalGroup: 'Private work',
     status: {
       live: 'Live',
-      discontinued: 'Shut down',
-      internal: 'Internal',
+      internal: 'Private',
     },
     items: {
       randibot: {
@@ -226,12 +241,12 @@ const dict: Dictionary = {
       momentir: {
         title: 'Momentir',
         desc:
-          'AI-powered CRM for insurance agents. Uses LLMs to summarize client notes and auto-schedule follow-ups, saving operational effort.',
+          'AI-powered CRM for insurance agents. Uses LLMs to summarize client notes and auto-schedule follow-ups.',
       },
       nursevillage: {
         title: 'Nursevillage',
         desc:
-          'iOS/Android community app for nurses — location-based social feed with collection analytics dashboards.',
+          'iOS/Android community app for nurses. Built as a DIO project.',
       },
       'flfi-exchange': {
         title: 'FLFI Derivatives Exchange',
@@ -241,7 +256,7 @@ const dict: Dictionary = {
       'flfi-lending': {
         title: 'FLFI Fintech Platform',
         desc:
-          'NestJS + Vue 3 + EKS end-to-end architecture, blue-green delivery, image CDN, and Web3 DApp.',
+          'NestJS + Vue 3 + AWS end-to-end architecture, blue-green delivery, image CDN, and Web3 DApp.',
       },
       'ontoh-vision': {
         title: 'Ontoh Vision',
@@ -269,8 +284,8 @@ const dict: Dictionary = {
       },
       {
         key: 'cloud',
-        title: 'AWS · Kubernetes',
-        note: 'EKS + Karpenter + ArgoCD zero-downtime delivery.',
+        title: 'AWS',
+        note: 'Zero-downtime blue-green deploys on EC2 + ALB + Auto Scaling.',
       },
       {
         key: 'data',
@@ -310,7 +325,7 @@ const dict: Dictionary = {
       'this-site': {
         title: 'Building this site',
         summary:
-          'A retrospective on designing a Next.js · 4-locale · GitHub Pages résumé from scratch.',
+          'A retrospective on designing a résumé site built with Next.js · i18n · GitHub Pages.',
         date: '2026-04',
       },
       'multi-tenant-saas': {
@@ -328,7 +343,7 @@ const dict: Dictionary = {
       'blue-green': {
         title: 'Zero-Downtime Blue-Green',
         summary:
-          'Deployment staging and regression safety nets on EKS + Karpenter + ArgoCD + Helm.',
+          'Blue-green deploys and rollback with two Auto Scaling groups and an ALB switch.',
         date: '2026-07',
       },
     },
@@ -374,8 +389,7 @@ const dict: Dictionary = {
     githubLabel: 'GitHub',
     githubValue: 'github.com/jaeyeong94',
     linkedinLabel: 'LinkedIn',
-    linkedinValue: 'linkedin.com/in/jae-yeong-you',
-    testimonials: 'References and testimonials available upon request.',
+    linkedinValue: 'linkedin.com/in/ted-ryu',
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',

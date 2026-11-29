@@ -5,6 +5,9 @@ import { getDictionary } from '@/content/i18n';
 import { defaultLocale } from '@/lib/i18n';
 
 const dict = getDictionary(defaultLocale);
+// The zh and ja pages were removed. GitHub Pages answers their old URLs with this page (status 404),
+// so send shared links on to the English page at the same path.
+const legacyLocaleRedirect = String.raw`(function(){var p=location.pathname.replace(/^\/(?:zh|ja)(?:\/|$)/,'/en/');if(p!==location.pathname)location.replace(p+location.search+location.hash)})();`;
 
 export const metadata: Metadata = {
   title: dict.common.notFoundTitle,
@@ -15,6 +18,7 @@ export default function GlobalNotFound() {
   return (
     <html lang={defaultLocale}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: legacyLocaleRedirect }} />
         <main className="section-frame flex min-h-screen flex-col items-center justify-center gap-4 py-24 text-center">
           <p className="text-sm uppercase tracking-widest text-fg-subtle">404</p>
           <h1 className="text-3xl font-bold text-fg">{dict.common.notFoundTitle}</h1>

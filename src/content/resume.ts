@@ -1,16 +1,18 @@
-import { BUILD_DATE } from '@/lib/date';
+import { BUILD_MONTH } from '@/lib/date';
 
 export type DateString = `${number}-${number}`;
 
 export type EmploymentType = 'fulltime' | 'freelance' | 'contract';
 
 export type ExperienceId =
+  | 'kalron'
   | 'masblue'
   | 'onto'
   | 'rootstone'
   | 'dio'
   | 'dssolve'
   | 'miso'
+  | 'flfi-okx'
   | 'flfi'
   | 'aligo'
   | 'studio-bloom'
@@ -26,7 +28,7 @@ export type ProjectId =
   | 'ontoh-vision'
   | 'rootstone-trading';
 
-export type ProjectStatus = 'live' | 'discontinued' | 'internal';
+export type ProjectStatus = 'live' | 'internal';
 
 export type SkillCategoryId = 'backend' | 'frontend' | 'db' | 'infra' | 'ai' | 'blockchain';
 
@@ -89,12 +91,12 @@ export const resume: ResumeData = {
     emailUser: 'fksak80',
     emailDomain: 'gmail.com',
     github: 'https://github.com/jaeyeong94',
-    linkedin: 'https://linkedin.com/in/jae-yeong-you',
+    linkedin: 'https://linkedin.com/in/ted-ryu',
     dio: 'https://crew.dio.so',
     freelanceSite: 'https://heyted.dev',
   },
   availability: 'open',
-  keywords: ['RAG', 'Multi-tenancy', 'Kubernetes', 'Web3', 'NestJS', 'Event-driven'],
+  keywords: ['RAG', 'Multi-tenancy', 'Web3', 'NestJS', 'Event-driven'],
   writingIds: ['this-site', 'multi-tenant-saas', 'agent-orchestration', 'blue-green'],
   books: [
     { title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann' },
@@ -112,11 +114,30 @@ export const resume: ResumeData = {
   ],
   experiences: [
     {
+      id: 'kalron',
+      type: 'fulltime',
+      role: 'Tech Lead',
+      start: '2026-05',
+      end: 'present',
+      stack: [
+        'NestJS',
+        'Next.js',
+        'PostgreSQL (pgvector)',
+        'Redis',
+        'Prisma',
+        'LINE API',
+        'Gemini',
+        'React',
+        'Express',
+        'AWS S3',
+      ],
+    },
+    {
       id: 'dio',
       type: 'freelance',
       role: 'Full-stack Developer',
       start: '2023-11',
-      end: 'present',
+      end: '2025-09',
       stack: ['Node.js', 'NestJS', 'Next.js', 'PostgreSQL', 'Toss PG', 'LLM'],
       url: 'https://dio.so',
     },
@@ -134,7 +155,7 @@ export const resume: ResumeData = {
       type: 'freelance',
       role: 'Software Engineer',
       start: '2023-11',
-      end: 'present',
+      end: '2026-10',
       stack: ['Node.js', 'Electron', 'PostgreSQL', 'Redis', 'WebSocket'],
       url: 'https://rootstone.io',
     },
@@ -151,8 +172,8 @@ export const resume: ResumeData = {
       id: 'dssolve',
       type: 'freelance',
       role: 'Backend Engineer',
-      start: '2024-02',
-      end: '2024-09',
+      start: '2024-09',
+      end: '2024-12',
       stack: ['NestJS', 'PostgreSQL', 'Multi-tenancy', 'ETL'],
       url: 'https://randibot.com/',
     },
@@ -166,22 +187,28 @@ export const resume: ResumeData = {
       url: 'https://miso.kr/',
     },
     {
+      id: 'flfi-okx',
+      type: 'fulltime',
+      role: 'Tech Lead · Backend',
+      start: '2023-09',
+      end: '2023-11',
+      stack: ['OKX Broker API'],
+    },
+    {
       id: 'flfi',
       type: 'fulltime',
       role: 'Tech Lead · Backend',
       start: '2021-04',
-      end: '2023-11',
+      end: '2023-04',
       stack: [
         'Node.js',
         'NestJS',
         'TypeScript',
         'AWS',
-        'Kubernetes',
         'Vue 3',
         'SvelteKit',
         'web3.js',
         'Ethers.js',
-        'OKX Broker API',
       ],
     },
     {
@@ -190,7 +217,7 @@ export const resume: ResumeData = {
       role: 'Backend Engineer',
       start: '2019-08',
       end: '2021-04',
-      stack: ['PHP 7', 'Node.js', 'MySQL', 'CodeIgniter'],
+      stack: ['PHP 7', 'MySQL', 'CodeIgniter'],
       url: 'https://smartsms.aligo.in/',
     },
     {
@@ -247,11 +274,11 @@ export const resume: ResumeData = {
     {
       id: 'flfi-exchange',
       stack: ['Node.js', 'PostgreSQL', 'Redis', 'WebSocket', 'OKX Broker API'],
-      status: 'discontinued',
+      status: 'internal',
     },
     {
       id: 'flfi-lending',
-      stack: ['NestJS', 'Vue 3', 'AWS', 'Kubernetes', 'web3.js'],
+      stack: ['NestJS', 'Vue 3', 'AWS', 'web3.js'],
       status: 'internal',
     },
     {
@@ -300,7 +327,7 @@ export const resume: ResumeData = {
     },
     {
       id: 'infra',
-      items: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'Nginx', 'RabbitMQ'],
+      items: ['AWS', 'Docker', 'Terraform', 'GitHub Actions', 'Nginx', 'RabbitMQ'],
     },
     {
       id: 'ai',
@@ -314,18 +341,17 @@ export const resume: ResumeData = {
   interests: ['infra', 'ai', 'blockchain', 'network'],
 };
 
-export function monthsBetween(start: DateString, end: DateString | 'present', now = BUILD_DATE) {
-  const [sy, sm] = start.split('-').map(Number);
-  const endDate =
-    end === 'present'
-      ? now
-      : (() => {
-          const [ey, em] = end.split('-').map(Number);
-          return new Date(ey, em - 1, 1);
-        })();
-  const startDate = new Date(sy, sm - 1, 1);
-  return (
-    (endDate.getFullYear() - startDate.getFullYear()) * 12 +
-    (endDate.getMonth() - startDate.getMonth())
-  );
+// Total career length: a month counts once however many roles overlap it,
+// each role's end month counts, and gaps between roles do not. 'present' runs through `now`.
+export function careerMonths(
+  experiences: ReadonlyArray<Pick<Experience, 'start' | 'end'>>,
+  now: DateString = BUILD_MONTH,
+) {
+  const months = new Set<number>();
+  for (const { start, end } of experiences) {
+    const [sy, sm] = start.split('-').map(Number);
+    const [ey, em] = (end === 'present' ? now : end).split('-').map(Number);
+    for (let month = sy * 12 + sm; month <= ey * 12 + em; month++) months.add(month);
+  }
+  return months.size;
 }

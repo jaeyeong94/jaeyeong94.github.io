@@ -6,9 +6,10 @@ import { ObfuscatedEmail } from '@/components/ui/ObfuscatedEmail';
 
 interface Props {
   dict: Dictionary;
+  number: string;
 }
 
-export function Contact({ dict }: Props) {
+export function Contact({ dict, number }: Props) {
   return (
     <section
       id="contact"
@@ -16,7 +17,7 @@ export function Contact({ dict }: Props) {
       className="resume-print-hidden section-frame section-pad relative scroll-mt-24"
     >
       <div className="flex items-center gap-4">
-        <span className="font-mono text-sm text-fg-subtle">09</span>
+        <span className="font-mono text-sm text-fg-subtle">{number}</span>
         <span className="h-px flex-1 bg-border" />
         <span className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
           {dict.contact.eyebrow}
@@ -92,10 +93,6 @@ export function Contact({ dict }: Props) {
           <Linkedin className="size-4" aria-hidden />
         </IconLink>
       </div>
-
-      <p className="resume-print-hidden mt-8 text-xs text-fg-subtle">
-        ≀ {dict.contact.testimonials}
-      </p>
     </section>
   );
 }

@@ -49,11 +49,7 @@
 
 - `sans` (`globals.css` `@theme` 의 `--font-sans`): Pretendard → Inter → -apple-system → BlinkMacSystemFont → Apple SD Gothic Neo → Noto Sans KR → Noto Sans SC → Noto Sans JP → sans-serif
 - `mono`: JetBrains Mono → ui-monospace → SFMono-Regular → monospace
-- ja · zh 덮어쓰기 (`globals.css`, `body:lang(ja), [lang]:lang(ja)` / `zh`): 기본 스택은 한국어 폰트가 먼저라 가나 · 한자가 한국어 글리프로 나온다. 그래서 라틴 부분(Pretendard · Inter · -apple-system · BlinkMacSystemFont)은 그대로 두고 CJK 폰트를 Apple SD Gothic Neo 앞에 넣는다
-  - ja: Hiragino Sans → Hiragino Kaku Gothic ProN → Noto Sans JP → Yu Gothic → Apple SD Gothic Neo → Noto Sans KR
-  - zh: PingFang SC → Noto Sans SC → Microsoft YaHei → Apple SD Gothic Neo → Noto Sans KR
-  - `[lang]` 셀렉터라 다른 locale 페이지의 `日本語` · `简体中文` 항목(LocaleSwitcher)에도 적용된다
-  - 라틴 부분은 `@theme` 의 `--font-sans` 를 복사한 것이다. 그쪽을 바꾸면 여기도 바꾼다
+- zh · ja 페이지를 지우면서 `:lang(ja)` · `:lang(zh)` 폰트 덮어쓰기도 지웠다 (2026-11, [02](./02-i18n-strategy.md))
 
 ## 스페이싱
 
@@ -83,7 +79,7 @@
 
 Tailwind 기본값 사용 (sm 640, md 768, lg 1024, xl 1280).
 
-- Nav: `< 1280` (xl 미만) 햄버거, `≥ 1280` 인라인 메뉴. en 라벨이 768 · 1024px에서 헤더 콘텐츠 폭을 넘쳤기 때문 (ko · zh · ja도 같은 기준)
+- Nav: `< 1280` (xl 미만) 햄버거, `≥ 1280` 인라인 메뉴. en 라벨이 768 · 1024px에서 헤더 콘텐츠 폭을 넘쳤기 때문 (ko도 같은 기준)
 - `< 768`: 경력 행 단일 컬럼
 - `768 ~ 1024`: 경력 행 2열 (기간 레일 + 본문, 불릿은 본문 아래)
 - `> 1024`: 최대 레이아웃, 여백 확장
@@ -137,7 +133,7 @@ Tailwind 기본값 사용 (sm 640, md 768, lg 1024, xl 1280).
 
 ## 체크리스트
 
-- [ ] sans / mono 시스템 폰트 스택 + ja · zh `:lang()` 덮어쓰기
+- [ ] sans / mono 시스템 폰트 스택
 - [ ] CSS variables 정의
 - [ ] Tailwind `@theme` (색 토큰 · 폰트 · max-w · v3 line-height)
 - [ ] prefers-reduced-motion 대응

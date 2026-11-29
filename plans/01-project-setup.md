@@ -24,7 +24,7 @@ jaeyeong94.github.io/
 │  │  │  ├─ layout.tsx              ← <html lang="ko">, 기본 메타 + /og.png
 │  │  │  ├─ page.tsx                ← 브라우저 언어 감지 후 /{locale}/ 로 replace (noindex)
 │  │  │  └─ og.png/route.ts         ← out/og.png
-│  │  ├─ (site)/[locale]/           ← 루트 레이아웃 2: 4개 locale
+│  │  ├─ (site)/[locale]/           ← 루트 레이아웃 2: ko · en
 │  │  │  ├─ layout.tsx              ← <html lang={locale}>, 메타 · hreflang · Nav · Footer
 │  │  │  ├─ page.tsx                ← 홈 (전체 섹션)
 │  │  │  ├─ projects/[slug]/
@@ -33,7 +33,7 @@ jaeyeong94.github.io/
 │  │  │  └─ writing/[slug]/
 │  │  │     ├─ page.tsx             ← 글 (본문 ko 전용)
 │  │  │     └─ og.png/route.ts
-│  │  ├─ global-not-found.tsx       ← out/404.html (experimental.globalNotFound)
+│  │  ├─ global-not-found.tsx       ← out/404.html (experimental.globalNotFound), 옛 /zh/ · /ja/ → /en/
 │  │  ├─ manifest.ts
 │  │  ├─ robots.ts
 │  │  └─ sitemap.ts
@@ -46,7 +46,7 @@ jaeyeong94.github.io/
 │  │  └─ writing/PostLayout.tsx
 │  ├─ content/
 │  │  ├─ resume.ts                  ← 언어 중립 구조 데이터 (ID 기반)
-│  │  ├─ i18n/{index,ko,en,zh,ja}.ts
+│  │  ├─ i18n/{index,ko,en}.ts
 │  │  ├─ projects/index.ts          ← 케이스 스터디 본문 (locale별)
 │  │  └─ writing/{index.ts,posts/*.tsx}
 │  ├─ lib/                          ← date · i18n · og-image · seo · utils

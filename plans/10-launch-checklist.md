@@ -6,10 +6,11 @@
 - [ ] `pnpm typecheck` pass
 - [ ] `pnpm lint` pass
 - [ ] `pnpm build` 성공 → `out/` 생성
-- [ ] `out/ko/index.html`, `out/en/index.html`, `out/zh/index.html`, `out/ja/index.html` 생성
+- [ ] `out/ko/index.html`, `out/en/index.html` 생성, `out/zh` · `out/ja` 없음
 - [ ] `out/404.html` 생성 (`app/global-not-found.tsx` → 정적 export)
+- [ ] 옛 `/zh/…` · `/ja/…` 주소가 같은 경로의 `/en/…` 으로 이동
 - [ ] GitHub Actions 워크플로우 실행 성공
-- [ ] https://jaeyeong.me 접속 시 브라우저 언어에 따라 `/{ko|en|zh|ja}/` 로 리디렉트 동작 (`jaeyeong94.github.io` 는 `jaeyeong.me` 로 301)
+- [ ] https://jaeyeong.me 접속 시 브라우저 언어에 따라 `/{ko|en}/` 로 리디렉트 동작 (ko 외 브라우저 언어는 `/en/`) (`jaeyeong94.github.io` 는 `jaeyeong.me` 로 301)
 - [ ] Footer에 Last Updated (빌드 시점 `process.env.BUILD_TIME` 주입) 표시
 
 ## 콘텐츠
@@ -17,7 +18,7 @@
 - [ ] 모든 경력 기간 정확 (Wanted/dio 자료와 대조)
 - [ ] 모든 프로젝트 URL 유효
 - [ ] PAR 구조로 재작성된 핵심 불릿 4~5개 이상
-- [ ] 4개 언어 번역 완료 및 검수
+- [ ] ko · en 번역 완료 및 검수
 - [ ] **이력서 PDF: 브라우저 인쇄(Cmd+P)만 지원** — 별도 파일 업로드 없음
 - [ ] `@media print` 스타일로 인쇄 시 깔끔한 이력서 레이아웃 확인
 
@@ -30,7 +31,7 @@
 
 ## UX
 
-- [ ] LocaleSwitcher 동작 (4개 언어 왕복)
+- [ ] LocaleSwitcher 동작 (ko · en 왕복)
 - [ ] Nav 앵커 스크롤 offset 정상
 - [ ] 모바일 햄버거 메뉴 동작
 - [ ] 모든 외부 링크 `target="_blank" rel="noopener noreferrer"`
@@ -63,7 +64,7 @@
 
 ## SEO
 
-- [ ] 4개 locale에 대한 `<title>`, `<meta description>` 차등화
+- [ ] ko · en `<title>`, `<meta description>` 차등화
 - [ ] hreflang alternates
 - [ ] JSON-LD Person
 - [ ] sitemap.xml 접근 가능
