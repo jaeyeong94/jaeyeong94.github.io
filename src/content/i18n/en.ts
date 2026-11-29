@@ -182,7 +182,7 @@ const dict: Dictionary = {
         summary: 'Led the backend and deployment redesign of a fintech platform',
         bullets: [
           'Backend Tech Lead — re-cut the NestJS backend, Vue 3 frontend, and AWS infra along coherent domain boundaries and established a code-review culture.',
-          'Designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling, and used GitHub Actions for CI/CD.',
+          'Designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling.',
           'Designed a Lambda@Edge + CloudFront image CDN.',
           'Delivered an end-to-end Blockchain DApp in ethers.js — MetaMask login, tx signing, token balance lookups.',
         ],
@@ -285,7 +285,7 @@ const dict: Dictionary = {
       {
         key: 'cloud',
         title: 'AWS',
-        note: 'Zero-downtime blue-green deploys on EC2 + ALB + Auto Scaling, with GitHub Actions CI/CD.',
+        note: 'Zero-downtime blue-green deploys on EC2 + ALB + Auto Scaling.',
       },
       {
         key: 'data',

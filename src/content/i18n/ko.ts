@@ -179,7 +179,7 @@ const dict = {
         summary: '핀테크 플랫폼 백엔드와 배포 체계를 팀 단위로 재설계',
         bullets: [
           'Backend Tech Lead — NestJS 백엔드 + Vue 3 프론트엔드 + AWS 인프라를 일관된 도메인 경계로 재설계하고 코드리뷰 문화를 정착.',
-          'EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포를 설계 · 구축 · 운영하고, CI/CD에 GitHub Actions를 활용.',
+          'EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포를 설계 · 구축 · 운영.',
           'Lambda@Edge + CloudFront 이미지 CDN 설계.',
           'ethers.js 기반 Blockchain DApp 통합 구축 — 메타마스크 로그인, 트랜잭션 서명, 토큰 잔액 조회.',
         ],
@@ -280,7 +280,7 @@ const dict = {
       {
         key: 'cloud',
         title: 'AWS',
-        note: 'EC2 + ALB + Auto Scaling 무중단 Blue-Green 배포 · GitHub Actions CI/CD.',
+        note: 'EC2 + ALB + Auto Scaling 무중단 Blue-Green 배포.',
       },
       {
         key: 'data',
