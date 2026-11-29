@@ -19,7 +19,7 @@ export function formatDuration(
 ): string {
   const years = Math.floor(months / 12);
   const m = months % 12;
-  if (locale === 'ko' || locale === 'zh' || locale === 'ja') {
+  if (locale === 'ko') {
     const parts: string[] = [];
     if (years > 0) parts.push(`${years}${yearLabel}`);
     if (m > 0 || years === 0) parts.push(`${m}${monthLabel}`);

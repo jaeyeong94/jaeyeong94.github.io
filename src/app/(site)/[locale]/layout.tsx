@@ -53,8 +53,6 @@ export async function generateMetadata({
       languages: {
         ko: absoluteUrl('/ko/'),
         en: absoluteUrl('/en/'),
-        zh: absoluteUrl('/zh/'),
-        ja: absoluteUrl('/ja/'),
         'x-default': absoluteUrl('/ko/'),
       },
     },

@@ -86,7 +86,7 @@ export interface ResumeData {
 - `src/lib/date.ts`: `BUILD_MONTH = (BUILD_TIME || 현재 ISO).slice(0, 7)` (UTC 연-월), `BUILD_DATE = parseDate(BUILD_MONTH)` (그 달 1일, 로컬 시간)
 - UTC 연-월만 읽으므로 SSR과 hydration 결과가 방문자 타임존과 관계없이 같다
 - 사용처: `monthsBetween` 의 기본 `now`, `Experience` 의 `present` 종료 `<time dateTime>`
-- Footer `©` 연도는 서버 컴포넌트의 `new Date()`, 홈 4개 URL의 sitemap `lastModified` 는 `BUILD_TIME` 을 직접 읽는다. 둘 다 결국 빌드 시점 값이다
+- Footer `©` 연도는 서버 컴포넌트의 `new Date()`, 홈 2개 URL의 sitemap `lastModified` 는 `BUILD_TIME` 을 직접 읽는다. 둘 다 결국 빌드 시점 값이다
 - 그래서 재직 기간 · ©는 재빌드해야 바뀐다. 월 1회 schedule 빌드가 이를 갱신한다 ([07](./07-ci-cd.md))
 
 ## 실제 데이터 매핑 (원본 → ID)

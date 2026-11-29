@@ -14,8 +14,6 @@ export const writingLocale = 'ko' satisfies Locale;
 export const openGraphLocaleMap: Record<Locale, string> = {
   ko: 'ko_KR',
   en: 'en_US',
-  zh: 'zh_CN',
-  ja: 'ja_JP',
 };
 
 export const personProfiles = [resume.profile.github, resume.profile.linkedin, resume.profile.dio];

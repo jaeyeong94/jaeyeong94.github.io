@@ -2,14 +2,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import en from '../src/content/i18n/en';
-import ja from '../src/content/i18n/ja';
 import ko from '../src/content/i18n/ko';
-import zh from '../src/content/i18n/zh';
 import { projectCaseStudies } from '../src/content/projects';
 import { locales } from '../src/lib/i18n';
 
 const outDir = resolve(process.cwd(), 'out');
-const dictionaries = { ko, en, zh, ja };
+const dictionaries = { ko, en };
 // Same fallback as src/lib/seo.ts.
 const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://jaeyeong.me';
 // Route suffixes that exist in every locale: the home page and each project case study.
@@ -72,9 +70,9 @@ function renderedMarkup(html: string) {
   return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
 }
 
-// Career totals such as "13년+", "11+ years" or "10年以上" were unsourced and are gone; per-role
+// Career totals such as "13년+" or "11+ years" were unsourced and are gone; per-role
 // durations ("2년 7개월") carry no "+" and stay.
-const careerYearsClaim = /\d+\s*(?:년|年|years?|yrs?)\s*(?:\+|以上)|\d+\+\s*(?:년|年|years?|yrs?)/i;
+const careerYearsClaim = /\d+\s*(?:년|years?|yrs?)\s*\+|\d+\+\s*(?:년|years?|yrs?)/i;
 
 // Stage 0 removed every unverified figure from experience bullets and case studies; a number may
 // come back only once the fact sheet confirms it. Each alternative is one kind of figure.
@@ -85,11 +83,11 @@ const quantitativeClaim = new RegExp(
     String.raw`\bp(?:50|75|9\d)\b`, // p95 latency
     String.raw`\d[^\n→]{0,8}→[ ]?[^\n\d]{0,3}\d`, // 20분 → 4분, 주 1회 → 일 3회
     String.raw`~[ ]?\d|\bn[ ]?=[ ]?\d`, // ~30%, (n=12)
-    String.raw`\bzero\b(?![ -]downtime)|零(?!停机)`, // zero code changes, 零代码 (not "zero-downtime")
+    String.raw`\bzero\b(?![ -]downtime)`, // zero code changes (not "zero-downtime")
     String.raw`[$₩€¥][ ]?\d`, // money
-    // ko / zh / ja units, optionally after 만/万 and 多/余: 50건, 12만명, 50万张, 500多次, 5つ
-    String.raw`(?<![\w.])\d[\d,.]*[ ]?(?:만|천|万|千)?[ ]?(?:多|余)?(?:개월|년간|시간|건|명|회|개|대|곳|배|초|분|일|주|원|만|个月|ヶ月|か月|年間|年间|小时|時間|分钟|件|名|人|台|家|个|条|次|单|笔|张|社|回|秒|分|週|周|天|日|つ|倍|万|円|元)`,
-    String.raw`(?<![\w.])\d[\d,.]*[\p{sc=Hangul}\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]`, // 5ワークスペース
+    // ko units, optionally after 만/천: 50건, 12만명
+    String.raw`(?<![\w.])\d[\d,.]*[ ]?(?:만|천)?[ ]?(?:개월|년간|시간|건|명|회|개|대|곳|배|초|분|일|주|원|만)`,
+    String.raw`(?<![\w.])\d[\d,.]*\p{sc=Hangul}`, // 5워크스페이스
     // en units and counted nouns: 24h, 0s, 8 weeks, 6-person, 50 pilot cases, 1,200 ETL runs
     String.raw`(?<![\w.])\d[\d,.]*[ -]?(?:s|secs?|seconds?|mins?|minutes?|h|hrs?|hours?|days?|weeks?|months?|years?)\b`,
     String.raw`(?<![\w.])\d[\d,.]*[ -][a-z]`,
@@ -110,18 +108,16 @@ function claimText(markup: string) {
     .replace(/\b\d{4}[.-]\d{2}(?:[.-]\d{2})?\b|\b\d{2}-\d{2} — (?:\d{2}-\d{2}\b)?/g, '')
     .replace(/\b(?:Vue|PHP|Next\.js|Node\.js|OAuth|React|Tailwind|Python|Java) ?v?\d+(?:\.\d+)*/gi, '')
     .replace(/0→1/g, '')
-    .replace(/^ *(?:\d+ ?(?:년|年|yr) ?)?(?:\d+ ?(?:개월|个月|ヶ月|mo))? *$/gm, '');
+    .replace(/^ *(?:\d+ ?(?:년|yr) ?)?(?:\d+ ?(?:개월|mo))? *$/gm, '');
 }
 
 // Posts also carry numbered headings ("2. i18n"), and a few figures that
 // describe this repository or are idiom rather than career claims. Exact phrases, so any other
 // figure in a post still fails.
 const postFigureExemptions = [
-  '4개 언어', // ko/en/zh/ja, the site's own locales (summary and body)
+  '4개 언어', // the site's locales when the post was written (summary and body)
   '4-locale',
-  '4语言',
-  '4言語',
-  '4개의 TypeScript', // src/content/i18n/{ko,en,zh,ja}.ts
+  '4개의 TypeScript', // the dictionary files when the post was written
   '나머지 3개 locale',
   '0에서 구축', // "from scratch"
 ];
@@ -162,6 +158,14 @@ describe('static export smoke', () => {
     const html = readExportedHtml('en/index.html');
 
     expect(extractHtmlLang(html)).toBe('en');
+  });
+
+  it('exports only the ko and en locales', () => {
+    expect(locales).toEqual(['ko', 'en']);
+    for (const removed of ['zh', 'ja']) {
+      expect(existsSync(resolve(outDir, removed)), removed).toBe(false);
+      expect(readExportedHtml('sitemap.xml'), removed).not.toContain(`/${removed}/`);
+    }
   });
 
   it('marks the redirect root page as noindex', () => {
@@ -329,7 +333,7 @@ describe('static export smoke', () => {
     const sitemap = readExportedHtml('sitemap.xml');
 
     expect(sitemap).toContain(`<loc>${site}/ko/writing/this-site/</loc>`);
-    expect(sitemap).not.toMatch(/\/(en|zh|ja)\/writing\//);
+    expect(sitemap).not.toMatch(/\/en\/writing\//);
   });
 
   it('exports the Momentir case study page', () => {

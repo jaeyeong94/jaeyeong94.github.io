@@ -9,7 +9,7 @@
 - 웹폰트 로딩 없음 (시스템 폰트, [04](./04-design-system.md))
 
 ### `RedirectLayout` + `<LocaleRedirect>` (`src/app/(redirect)/`)
-- `/` 전용 루트 레이아웃 (`lang="ko"`). 페이지는 브라우저 언어로 `/{locale}/` 에 `location.replace` ([02](./02-i18n-strategy.md))
+- `/` 전용 루트 레이아웃 (`lang="ko"`). 페이지는 브라우저 언어로 `/{locale}/` 에 `location.replace`, ko · en 이 목록에 없으면 `/en/` ([02](./02-i18n-strategy.md))
 
 ### `<Nav>`
 - Props: `locale`, `dict`
@@ -92,6 +92,7 @@
 
 - 프로젝트 케이스 스터디 (`projects/[slug]/page.tsx`): 헤더(eyebrow · h1 · 요약 · 스택) + highlights `<dl>`(note가 없으면 생략, sm 이상 2열이고 홀수 개면 마지막 칸이 두 열을 차지) + 섹션(`h2`, 문제 · 구현). 수치 `결과` 하이라이트와 `결과` 섹션은 stage 0에서 삭제했다. JSON-LD Article · BreadcrumbList
 - 글 (`writing/[slug]/page.tsx` → `posts/{slug}.tsx` → `<PostLayout>`): 헤더는 페이지 locale, 본문 `lang="ko"`, 비 ko 페이지에 "한국어로 작성됨" 안내. JSON-LD BlogPosting(ko 페이지만) · BreadcrumbList
+- 404 (`global-not-found.tsx`): ko 사전의 안내 + 홈 링크. 본문 앞 인라인 스크립트가 옛 `/zh/…` · `/ja/…` 주소를 `/en/…` 으로 `location.replace` 한다 ([02](./02-i18n-strategy.md#지운-locale-zh--ja))
 
 ## UI · 유틸
 

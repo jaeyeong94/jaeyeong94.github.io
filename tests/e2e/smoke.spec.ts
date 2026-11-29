@@ -9,9 +9,9 @@ import { locales } from '../../src/lib/i18n';
 // Same fallback as src/lib/seo.ts.
 const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://jaeyeong.me';
 
-// Career totals such as "13년+", "11+ years" or "10年以上" were unsourced and are gone; per-role
+// Career totals such as "13년+" or "11+ years" were unsourced and are gone; per-role
 // durations stay.
-const careerYearsClaim = /\d+\s*(?:년|年|years?|yrs?)\s*(?:\+|以上)|\d+\+\s*(?:년|年|years?|yrs?)/i;
+const careerYearsClaim = /\d+\s*(?:년|years?|yrs?)\s*\+|\d+\+\s*(?:년|years?|yrs?)/i;
 
 function stackOf(id: ExperienceId) {
   const experience = resume.experiences.find((item) => item.id === id);
@@ -51,6 +51,17 @@ test('redirects root requests using the browser locale', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('link', { name: en.meta.brandName })).toBeVisible();
   await expect(page.getByRole('button', { name: en.common.commandPaletteOpen })).toBeVisible();
+});
+
+test.describe('with a Japanese-only browser', () => {
+  test.use({ locale: 'ja-JP' });
+
+  test('redirects root requests to the English page', async ({ page }) => {
+    await page.goto('/');
+
+    await page.waitForURL('**/en/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
 });
 
 test('renders localized navigation affordances on the Korean homepage', async ({ page }) => {
@@ -212,4 +223,24 @@ test('serves the exported not-found page', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: ko.common.notFoundTitle })).toBeVisible();
   await expect(page.getByRole('link', { name: ko.common.backHome })).toBeVisible();
+});
+
+test('sends old zh and ja links to the English page at the same path', async ({ page }) => {
+  // `serve` answers missing paths with out/404.html and status 404, as GitHub Pages does.
+  // 'commit': the 404 page redirects while it is still loading.
+  const response = await page.goto('/zh/', { waitUntil: 'commit' });
+  expect(response?.status()).toBe(404);
+  await page.waitForURL('**/en/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+  await page.goto('/ja/projects/momentir/?ref=share#main-content', { waitUntil: 'commit' });
+  await page.waitForURL(
+    (url) =>
+      url.pathname === '/en/projects/momentir/' &&
+      url.search === '?ref=share' &&
+      url.hash === '#main-content',
+  );
+  await expect(
+    page.getByRole('heading', { name: en.projects.items.momentir.title, exact: true }),
+  ).toBeVisible();
 });

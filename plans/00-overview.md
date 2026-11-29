@@ -7,7 +7,7 @@ Ted Ryu(유재영)의 공개용 온라인 이력서 · 포트폴리오 사이트
 ## 성공 기준
 
 - [ ] `https://jaeyeong.me` 에서 사이트가 정상 렌더링됨 (`jaeyeong94.github.io` 는 301 리디렉트)
-- [ ] 한국어 · 영어 · 중국어 · 일본어 4개 언어 전환 동작
+- [ ] 한국어 · 영어 2개 언어 전환 동작
 - [ ] LinkedIn · dio.so · Wanted 자료의 핵심 경력/프로젝트가 반영됨
 - [ ] 모바일/태블릿/데스크톱 반응형 동작
 - [ ] Lighthouse 성능 90+ · 접근성 95+ · SEO 95+
@@ -30,7 +30,7 @@ Ted Ryu(유재영)의 공개용 온라인 이력서 · 포트폴리오 사이트
 5. [05-components.md](./05-components.md) — 컴포넌트 트리
 6. [06-sections.md](./06-sections.md) — 각 섹션의 콘텐츠 전략
 7. [07-ci-cd.md](./07-ci-cd.md) — GitHub Actions + Pages
-8. [08-translations.md](./08-translations.md) — 4개 언어 번역 작업 플로우
+8. [08-translations.md](./08-translations.md) — ko · en 번역 작업 플로우
 9. [09-seo-analytics.md](./09-seo-analytics.md) — 메타/OG/sitemap/robots/GA
 10. [10-launch-checklist.md](./10-launch-checklist.md) — 출시 전 최종 점검
 

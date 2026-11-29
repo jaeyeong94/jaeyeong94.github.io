@@ -7,13 +7,14 @@
 | 페이지 | canonical | hreflang | OG/Twitter 이미지 |
 |------|------|------|------|
 | `/` (redirect) | 없음, `robots: noindex, follow` | 없음 | `/og.png` |
-| `/{locale}/` | 자기 자신 | ko · en · zh · ja + `x-default` = `/ko/` | `/og.png` |
-| `/{locale}/projects/{slug}/` | 자기 자신 | 4개 locale + `x-default` = `/ko/projects/{slug}/` | `/{locale}/projects/{slug}/og.png` |
-| `/{locale}/writing/{slug}/` | 4개 변형 모두 `/ko/writing/{slug}/` | 없음 (canonical만) | `/{locale}/writing/{slug}/og.png` |
+| `/{locale}/` | 자기 자신 | ko · en + `x-default` = `/ko/` | `/og.png` |
+| `/{locale}/projects/{slug}/` | 자기 자신 | ko · en + `x-default` = `/ko/projects/{slug}/` | `/{locale}/projects/{slug}/og.png` |
+| `/{locale}/writing/{slug}/` | 두 변형 모두 `/ko/writing/{slug}/` | 없음 (canonical만) | `/{locale}/writing/{slug}/og.png` |
 | unlisted 글 (`listed: false`, 현재 `blue-green`) | 페이지 없음 (생성하지 않음) | 없음 | 없음 |
+| 옛 `/zh/…` · `/ja/…` (2026-11 삭제) | 페이지 없음. 404 페이지가 `/en/…` 으로 보낸다 ([02](./02-i18n-strategy.md)) | 없음 | 없음 |
 
-- `og:locale` 은 페이지 locale (`ko_KR` · `en_US` · `zh_CN` · `ja_JP`). 홈과 프로젝트 상세에는 `og:locale:alternate` 가 있고 글 상세에는 없다
-- 글 상세의 `og:url` 은 canonical(`/ko/`)과 같다. 그래서 og:url을 따라가는 스크레이퍼(예: Facebook)는 `/ja/` 링크를 공유해도 한국어 페이지 미리보기를 보여줄 수 있다
+- `og:locale` 은 페이지 locale (`ko_KR` · `en_US`). 홈과 프로젝트 상세에는 `og:locale:alternate` 가 있고 글 상세에는 없다
+- 글 상세의 `og:url` 은 canonical(`/ko/`)과 같다. 그래서 og:url을 따라가는 스크레이퍼(예: Facebook)는 `/en/` 링크를 공유해도 한국어 페이지 미리보기를 보여줄 수 있다
 - Next는 하위 세그먼트의 `openGraph` · `twitter` 객체를 병합하지 않고 통째로 바꾼다. 그래서 이미지를 4곳(locale 레이아웃 · redirect 레이아웃 · 프로젝트 상세 · 글 상세)에서 각각 지정한다
 - 이미지 메타는 `getOgImage(alt, path)` → `{ url, width: 1200, height: 630, type: 'image/png', alt }`. 같은 객체를 `openGraph.images` 와 `twitter.images` 에 넣는다 (`twitter:card = summary_large_image`)
 
@@ -31,13 +32,13 @@
 `src/app/robots.ts` · `src/app/sitemap.ts` (둘 다 `force-static`).
 
 - robots: `allow: /`, `host` = siteUrl, `sitemap` = `/sitemap.xml` 절대 URL
-- sitemap 19개 URL:
+- sitemap 11개 URL:
 
 | 대상 | URL | priority | changeFrequency | lastModified |
 |------|------|------|------|------|
-| 홈 4개 | `/{locale}/` | ko 1.0, 나머지 0.8 | monthly | `BUILD_TIME` |
+| 홈 2개 | `/{locale}/` | ko 1.0, en 0.8 | monthly | `BUILD_TIME` |
 | 글 3개 | `/ko/writing/{slug}/` 만, unlisted 제외 (`listedWritingIds`) | 0.7 | yearly | 글 `meta.date` |
-| 케이스 스터디 12개 | `/{locale}/projects/{slug}/` (3개 × 4 locale) | 0.75 | monthly | `updatedAt` |
+| 케이스 스터디 6개 | `/{locale}/projects/{slug}/` (3개 × 2 locale) | 0.75 | monthly | `updatedAt` |
 
 - ko 이외 글 URL은 생성은 되지만(404 아님) sitemap에서 뺀다. canonical이 `/ko/` 라서다
 - unlisted 글(blue-green)은 페이지 · OG 이미지를 생성하지 않고 sitemap · 홈 글 목록 · JSON-LD에서도 빠진다. canary/Argo Rollouts 서술을 바로잡으면 `listed: false` 를 지운다
