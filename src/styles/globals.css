@@ -201,38 +201,8 @@
   }
 }
 
-@utility timeline-dot {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  .group:hover & {
-    transform: scale(1.35);
-    box-shadow: 0 0 0 8px oklch(var(--accent-1) / 0.14);
-  }
-}
-
-@utility tick-rule {
-  background-image: repeating-linear-gradient(
-    90deg,
-    oklch(var(--border)) 0 1px,
-    transparent 1px 12px
-  );
-}
-
 @utility resume-print-only {
   display: none;
-}
-
-@utility grain {
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
-  }
 }
 
 /* Radix Dialog (CommandPalette) — fade + compositor pop */

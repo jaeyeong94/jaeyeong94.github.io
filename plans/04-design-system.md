@@ -119,6 +119,8 @@ Tailwind 기본값 사용 (sm 640, md 768, lg 1024, xl 1280).
 
 ## Tailwind v4 호환 메모
 
+브라우저 최소 버전: v4가 `@layer`·`@property`·`color-mix()`를 쓰므로 Safari 16.4 · Chrome 111 · Firefox 128 이상이다.
+
 2026-11 v3.4 → v4.3 이전에서 화면이 바뀌지 않게 맞춘 것들. 4개 locale × 1440/390 × light/dark, 인쇄, 케이스스터디, 글, 404, 모바일 메뉴 · 커맨드 팔레트 · 언어 선택을 찍은 38장이 v3 빌드와 픽셀 단위로 같다.
 
 - **line-height**: v3 `text-*` 는 길이(`1.25rem`), v4는 비율(`calc(1.25 / 0.875)`)을 준다. 비율은 상속되며 자식 글자 크기에 맞춰 줄어서 `text-sm` 안의 `text-[0.65rem]` 줄 높이가 20px에서 14.9px가 된다. `@theme` 의 `--text-{xs…4xl}--line-height` 를 v3 길이로 고정했다
