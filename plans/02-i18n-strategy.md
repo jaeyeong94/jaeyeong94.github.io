@@ -37,7 +37,7 @@ export default {
   nav: { about: '소개', experience: '경력', projects: '프로젝트', skills: '기술', contact: '연락처' },
   hero: {
     name: '유재영',
-    role: 'FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자',
+    role: 'Kalron에서 테크리드를 맡고 있는 백엔드 개발자',
     tagline: 'SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
     ctaContact: '연락하기',
   },

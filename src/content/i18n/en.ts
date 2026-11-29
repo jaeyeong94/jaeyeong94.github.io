@@ -6,7 +6,7 @@ const dict: Dictionary = {
     title: 'Ted Ryu — Backend Engineer',
     siteName: 'Ted Ryu · Portfolio',
     description:
-      'Backend engineer and former tech lead on the FLFI fintech platform. I have built SaaS and AI orchestration backends.',
+      'Backend engineer and tech lead at Kalron. I have built SaaS and AI orchestration backends.',
   },
   nav: {
     about: 'About',
@@ -52,7 +52,7 @@ const dict: Dictionary = {
   hero: {
     name: 'Ted Ryu',
     altName: 'Jaeyeong You',
-    role: 'Backend engineer and former tech lead on the FLFI fintech platform',
+    role: 'Backend engineer and tech lead at Kalron',
     careerYears: '{years}+ years of experience',
     tagline: 'I have built SaaS and AI orchestration backends.',
     ctaProjects: 'View selected work',

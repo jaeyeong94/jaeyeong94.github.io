@@ -11,7 +11,7 @@
 - 포지셔닝: **백엔드 중심**. 주 독자는 국내 프리랜서 의뢰처이고, ko가 기준이다 (en은 구조만 맞춘다)
 - H1: **유재영 · Ted Ryu** (`hero.name` · `hero.altName`)
 - availability 줄: 프리랜서 계약 가능 여부와 근무 방식을 먼저 보여 준다 (`resume.availability`, ko "프리랜서 계약 가능 · 원격 위주"). 정규직 이직 문구는 넣지 않는다. 인쇄에도 나온다
-- 역할 (ko): "FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자" (FLFI 역할 `Tech Lead · Backend` 가 근거)
+- 역할 (ko): "Kalron에서 테크리드를 맡고 있는 백엔드 개발자" (현재 Kalron 역할 `Tech Lead` 가 근거)
 - 태그라인 (ko): "SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다."
 - CTA: `주요 작업 보기` → #projects, `연락하기` → #contact, 퀵링크 heyted.dev · GitHub · LinkedIn
 - 경력 연차: 역할 줄 끝에 "경력 11년+" (en "11+ years of experience"). 빌드할 때 경력 원장에서 계산한다 (겹치는 달은 한 번, 끝 월 포함, 공백 제외, [03](./03-content-model.md#경력-연차-careermonths)). 그 밖의 건수 · 수치는 넣지 않는다. 마스트헤드 · proof 통계 · Now · 키워드 줄은 stage 0에서 삭제했다

@@ -4,7 +4,7 @@ const dict = {
     title: '유재영 · Ted Ryu — 백엔드 개발자',
     siteName: 'Ted Ryu · 포트폴리오',
     description:
-      'FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자. SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
+      'Kalron에서 테크리드를 맡고 있는 백엔드 개발자. SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
   },
   nav: {
     about: '소개',
@@ -50,7 +50,7 @@ const dict = {
   hero: {
     name: '유재영',
     altName: 'Ted Ryu',
-    role: 'FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자',
+    role: 'Kalron에서 테크리드를 맡고 있는 백엔드 개발자',
     careerYears: '경력 {years}년+',
     tagline: 'SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
     ctaProjects: '주요 작업 보기',
