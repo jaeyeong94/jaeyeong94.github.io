@@ -15,7 +15,7 @@
   - PR은 `refs/pull/N/merge` 별 그룹이라 새 push가 이전 PR 실행을 취소한다
   - main의 push · schedule · dispatch는 한 그룹을 공유한다. 실행 중인 배포는 취소하지 않고 직렬로 돈다 (대기 중인 실행은 GitHub 기본 동작대로 더 새 실행으로 교체된다)
 - **제거한 것**: `actions/configure-pages` (출력값을 쓰는 곳이 없음), `touch out/.nojekyll` step (아래 3번)
-- **Dependabot**: npm 월 1회 (minor + patch는 `minor-and-patch` 그룹 PR 하나, major는 개별 PR) · github-actions 월 1회. 이 PR들도 품질 게이트만 돌고 배포하지 않는다
+- **Dependabot**: npm 월 1회 (minor + patch는 `minor-and-patch` 그룹 PR 하나, major는 개별 PR, `@types/node` major는 무시하고 `node-version`과 함께 올린다) · github-actions 월 1회. 이 PR들도 품질 게이트만 돌고 배포하지 않는다
 - **주의**: `pnpm/action-setup@v6` 은 내장 pnpm으로 시작해 `packageManager` 버전으로 self-update 한다. 문제가 생기면 `@v5` 로 되돌린다
 
 ## 초기 계획: 당시 워크플로우 문제점
