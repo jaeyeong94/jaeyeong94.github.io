@@ -57,8 +57,7 @@
 - `next/dynamic` 으로 로드하는 client 컴포넌트
 - 경력은 한 번만 시작일 역순으로 정렬하고, 요약 목록 · 그룹 행 · 인쇄 목록이 모두 그 순서를 쓴다
 - 상단 `<CareerTimeline>`: 모든 폭에서 같은 요약 목록(회사 · `YYYY.MM – YYYY.MM` 또는 `YYYY.MM – 현재`, 줄바꿈 없음) + 범례. md 이상에서는 루트 폭을 `max-w-2xl` 로 묶어 범례도 함께 움직인다. 연도 축 가로 막대(gantt) · 툴팁 · `TimelineScroller` 는 삭제했다
-- 고용형태 그룹(`h3`) > `<ol reversed>` 경력 행: 왼쪽 기간(`<time>` `YYYY.MM – YYYY.MM`, 각 `<time>` 은 줄바꿈 없음, 아래 블록 줄에 `N년 N개월`), `h4` 회사 · 역할 · 요약, 오른쪽 불릿
-- 화면은 첫 불릿만 보이고 나머지는 네이티브 `<details>`("자세히 보기", `common.readMore`) 안에 둔다. 인쇄 목록은 불릿 전체를 출력
+- 고용형태 그룹(`h3`) > `<ol reversed>` 경력 행: 왼쪽 기간(`<time>` `YYYY.MM – YYYY.MM`, 각 `<time>` 은 줄바꿈 없음, 아래 블록 줄에 `N년 N개월`), `h4` 회사 · 역할 · 요약 한 줄 · 스택. 불릿과 `<details>` 접기는 없다(2026-11, 프리랜서 이력서 형식). 인쇄 목록도 같은 내용
 - 같은 팀 표시(FLFI ↔ Rootstone)는 근거가 없어 stage 0에서 삭제했다 (`teamKey` · `sameTeamLabel` 없음)
 - `legacy: true` 경력은 "이전 경력 보기" 토글(`aria-expanded`)로 표시. 인쇄 시에는 전체 경력을 시작일 역순으로 출력
 

@@ -23,7 +23,6 @@ const dict: Dictionary = {
     months: 'mo',
     showOlder: 'Show earlier experience',
     hideOlder: 'Hide',
-    readMore: 'Read more',
     theme: 'Theme',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -116,105 +115,56 @@ const dict: Dictionary = {
       kalron: {
         company: 'Kalron',
         summary:
-          'Leading development of a LINE chatbot for sports-uniform orders in Japan and an in-house design-work system.',
-        bullets: [
-          'Took over a LINE chatbot already in production (three bots for baseball, soccer, and basketball on a single NestJS backend) and added CS flows such as handover to human agents, absence handling, and conversation summaries, plus an LLM response evaluation (eval) module.',
-          'Extended the order and marketing flows with WooCommerce order sync, acquisition-source and UTM tracking, and re-engagement messages.',
-          'Built AI image-retouching jobs and a generation pipeline that turns logos into SVG for the in-house work system, and implemented per-team design statistics screens.',
-        ],
+          'Leading development of a LINE chatbot for sports-uniform orders in Japan and an in-house design-work system',
       },
       masblue: {
         company: 'Masblue (masblue.studio)',
         summary: 'Reframed insurance back-office work into an agent orchestration flow',
-        bullets: [
-          "Designing the backend that decomposes a US insurance carrier's back-office workflows into LLM agents. Each step carries domain guardrails, human-in-the-loop checkpoints, and audit logs so automation and regulatory fit advance together.",
-          'Every agent call — input, output, intermediate state, cost, latency — is persisted as a structured event traced through OpenTelemetry, so failures can be audited, reproduced, and rolled back to satisfy compliance review.',
-        ],
       },
       onto: {
         company: 'Ontoh Vision',
         summary: 'Designed the vision pipeline from on-site inference to cloud delivery',
-        bullets: [
-          'Designed an end-to-end CCTV (RTSP) → on-site GPU inference → Cloudflare R2 pipeline.',
-          'Camera nodes extend horizontally with secret-based auth alone.',
-        ],
       },
       rootstone: {
         company: 'Rootstone',
         summary: 'Ran trading reporting and market-making infrastructure',
-        bullets: [
-          'Designed and operated a B2B trading performance reporting system.',
-          'Built a crypto arbitrage / market-making engine on Electron + Node.js + PostgreSQL + Redis + WebSocket.',
-        ],
       },
       dio: {
         company: 'DIO Freelance Platform',
-        summary: 'Built payment, settlement, and LLM workflows across several 0→1 products',
-        bullets: [
-          '(Woo-Yeon-Hee) Modeled the matching, checkout, and auto-settlement flow as a state machine with event sourcing.',
-          '(Linker) Combined Toss PG and Kakao AlimTalk via an outbox pattern.',
-          '(Momentir) Designed a pipeline where an LLM summarizes client notes, organizes client schedules, and registers them in the scheduler automatically.',
-          '(Hidden Gem) Built a PostGIS + Redis location / category feed backend.',
-          '(Randibot) Built the backend MVP — RCMS / K-Startup scraping ETL + multi-tenant (tenancyId = workspaceId) architecture so onboarding a new agency is a config change.',
-        ],
+        summary:
+          'Woo-Yeon-Hee (matching app) · Linker (meeting web) · Momentir (AI CRM) · Hidden Gem (collector community app) · Nursevillage (nurse community app) · Randibot (SaaS MVP)',
       },
       dssolve: {
         company: 'DS Solve, Inc.',
         summary: 'Continued Randibot development on a direct contract',
-        bullets: [
-          'Continued development of the Randibot backend MVP, built as a DIO project, under a direct contract with DS Solve.',
-        ],
       },
       miso: {
         company: 'Miso Inc.',
         summary: 'Built Cognito auth with legacy-user migration',
-        bullets: [
-          'Built an AWS Cognito authentication system. OTP flows were introduced to the CX CRM.',
-        ],
       },
       'flfi-okx': {
         company: 'FLFI',
         summary: 'Rejoined to build a crypto derivatives exchange',
-        bullets: ['Built a crypto derivatives exchange on OKX Broker API.'],
       },
       flfi: {
         company: 'FLFI',
-        summary: 'Led the backend and deployment redesign of a fintech platform',
-        bullets: [
-          'Backend Tech Lead — re-cut the NestJS backend, Vue 3 frontend, and AWS infra along coherent domain boundaries and established a code-review culture.',
-          'Designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling.',
-          'Designed a Lambda@Edge + CloudFront image CDN.',
-          'Delivered an end-to-end Blockchain DApp in ethers.js — MetaMask login, tx signing, token balance lookups.',
-        ],
+        summary: 'Backend lead on a fintech platform · zero-downtime Blue-Green deploys · image CDN · Web3 DApp',
       },
       aligo: {
         company: 'ALIGO',
         summary: 'Operated business messaging APIs and queue infrastructure',
-        bullets: [
-          'Operated a Vanilla PHP 7 business-messaging dispatch API and server. Per-customer queues + weighted round-robin improved fairness; retries use exponential backoff on isolated queues to spread load.',
-          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. Built a single dashboard for shared templates and whether each is approved.',
-        ],
       },
       'studio-bloom': {
         company: 'Studio Bloom',
         summary: 'Built a P2P lending product and fintech reconciliation flow',
-        bullets: [
-          'Built a P2P lending solution as a WordPress plugin, integrated with the Paygate Seyfert fintech API (virtual accounts, investing, repayment, status).',
-        ],
       },
       ninefive: {
         company: 'Ninefive',
         summary: 'Delivered promo interactions without dropping accessibility quality',
-        bullets: [
-          'Shipped product promo-page interactions, paired with a KWAH accessibility checklist.',
-        ],
       },
       '4depth': {
         company: '4depth',
         summary: 'Built public-sector sites with accessibility-first frontends',
-        bullets: [
-          'Delivered public-sector websites with WCAG accessibility and responsive markup.',
-        ],
       },
     },
   },

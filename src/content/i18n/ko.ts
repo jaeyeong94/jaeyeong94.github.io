@@ -21,7 +21,6 @@ const dict = {
     months: '개월',
     showOlder: '이전 경력 보기',
     hideOlder: '접기',
-    readMore: '자세히 보기',
     theme: '테마',
     themeLight: '라이트',
     themeDark: '다크',
@@ -113,105 +112,56 @@ const dict = {
     items: {
       kalron: {
         company: 'Kalron',
-        summary: '일본 스포츠 유니폼 주문용 LINE 챗봇과 사내 디자인 업무 시스템의 개발을 이끕니다.',
-        bullets: [
-          '운영 중이던 LINE 챗봇(야구·축구·농구 3개 봇, NestJS 단일 백엔드)을 이어받아 상담원 인계·부재 처리·상담 요약 등 CS 흐름과 LLM 응답 평가(eval) 모듈을 추가.',
-          'WooCommerce 주문 동기화, 유입 경로·UTM 추적, 재참여 메시지를 붙여 주문·마케팅 흐름을 확장.',
-          '사내 업무 시스템에 AI 이미지 리터치 작업과 로고를 SVG로 바꾸는 생성 파이프라인을 만들고, 팀별 디자인 통계 화면을 구현.',
-        ],
+        summary: '일본 스포츠 유니폼 주문용 LINE 챗봇과 사내 디자인 업무 시스템 개발 리드',
       },
       masblue: {
         company: 'Masblue (masblue.studio)',
         summary: '보험 백오피스를 에이전트 오케스트레이션 흐름으로 재구성',
-        bullets: [
-          '미국 보험사의 백오피스 워크플로우를 LLM 에이전트로 분해·오케스트레이션하는 백엔드 설계. 각 스텝에 도메인 가드레일과 Human-in-the-loop 체크포인트, 감사 로그를 삽입해 자동화와 규제 대응을 동시에 충족.',
-          'LLM 에이전트 호출 전과정(입력·출력·중간 상태·비용·레이턴시)을 구조화 이벤트로 저장하고 OpenTelemetry로 추적. 실패 케이스의 감사·재현·롤백을 가능케 하여 규제 요구에 대응.',
-        ],
       },
       onto: {
         company: '주식회사 온토 (Ontoh Vision)',
         summary: '온사이트 추론과 R2 업로드를 잇는 비전 파이프라인 설계',
-        bullets: [
-          'CCTV(RTSP) → 온사이트 GPU AI 추론 → Cloudflare R2 업로드 엔드투엔드 파이프라인 설계.',
-          '카메라 노드는 시크릿 기반 인증만으로 수평 확장 가능.',
-        ],
       },
       rootstone: {
         company: 'Rootstone',
         summary: '트레이딩 리포트와 차익거래 엔진 운영',
-        bullets: [
-          'B2B 트레이딩 성과 리포트 시스템 설계·운영.',
-          'Electron + Node.js + PostgreSQL + Redis + WebSocket 기반 크립토 차익거래 · 마켓 메이킹 엔진 구축.',
-        ],
       },
       dio: {
         company: 'DIO 플랫폼 프리랜서',
-        summary: '여러 0→1 서비스에서 결제·정산·LLM 워크플로우 구현',
-        bullets: [
-          '(우연히) 지역 매칭 앱의 매칭 · 체크아웃 · 자동 정산 로직을 상태머신 + 이벤트 소싱으로 모델링.',
-          '(링커) Toss PG · 카카오 알림톡을 Outbox 패턴으로 결합해 결제–알림 정합성을 확보.',
-          '(Momentir) LLM이 고객 노트를 요약하고 고객 일정을 정리해 일정 스케줄러에 자동 등록하는 파이프라인을 설계.',
-          '(히든젬) PostGIS + Redis 기반 위치·카테고리 피드 백엔드 설계.',
-          '(Randibot) 백엔드 MVP 개발 — RCMS · K-Startup 스크래핑 ETL + 멀티테넌트(tenancyId = workspaceId) 아키텍처로 신규 기관 온보딩을 설정 변경만으로 처리.',
-        ],
+        summary:
+          '우연히(매칭 앱) · 링커(미팅 웹) · Momentir(AI CRM) · 히든젬(수집가 커뮤니티 앱) · 널스빌리지(간호사 커뮤니티 앱) · Randibot(SaaS MVP)',
       },
       dssolve: {
         company: '주식회사 디에스솔브',
         summary: 'Randibot 후속 개발을 직계약으로 진행',
-        bullets: [
-          'DIO 프로젝트로 개발한 Randibot 백엔드 MVP의 후속 개발을 디에스솔브와 직접 계약해 진행.',
-        ],
       },
       miso: {
         company: 'Miso Inc.',
         summary: '레거시 이전을 포함한 Cognito 인증 체계 구축',
-        bullets: [
-          'AWS Cognito 기반 인증 시스템 구축. OTP 인증 플로우를 CX CRM에 도입.',
-        ],
       },
       'flfi-okx': {
         company: '주식회사 플피 (FLFI)',
         summary: '재입사해 크립토 파생상품 거래소 구축',
-        bullets: ['OKX Broker API 기반 파생상품 크립토 거래소 시스템 구축.'],
       },
       flfi: {
         company: '주식회사 플피 (FLFI)',
-        summary: '핀테크 플랫폼 백엔드와 배포 체계를 팀 단위로 재설계',
-        bullets: [
-          'Backend Tech Lead — NestJS 백엔드 + Vue 3 프론트엔드 + AWS 인프라를 일관된 도메인 경계로 재설계하고 코드리뷰 문화를 정착.',
-          'EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포를 설계 · 구축 · 운영.',
-          'Lambda@Edge + CloudFront 이미지 CDN 설계.',
-          'ethers.js 기반 Blockchain DApp 통합 구축 — 메타마스크 로그인, 트랜잭션 서명, 토큰 잔액 조회.',
-        ],
+        summary: '핀테크 플랫폼 백엔드 리드 · 무중단 Blue-Green 배포 · 이미지 CDN · Web3 DApp',
       },
       aligo: {
         company: '(주)알리는사람들 (ALIGO)',
         summary: '비즈메시징 API와 발송 큐 인프라 운영',
-        bullets: [
-          'Vanilla PHP 7 기반 비즈메시징 발송 API · 서버 개발·운영. 고객별 큐 분리와 가중 라운드 로빈으로 공정성을 개선하고, 재시도 지수 백오프로 큐 부담을 분산.',
-          '카카오 알림톡 · 친구톡 Open API를 제품화. 공통 템플릿 · 승인 상태 통합 대시보드를 구축.',
-        ],
       },
       'studio-bloom': {
         company: '주식회사 스튜디오블룸',
         summary: 'P2P 대출 솔루션과 핀테크 정산 연동 개발',
-        bullets: [
-          'WordPress Plugin 기반 P2P 대출 솔루션 · Paygate Seyfert Fintech API 연동(가상계좌 · 투자 · 상환 · 상태 확인) 개발.',
-        ],
       },
       ninefive: {
         company: '나인파이브주식회사',
         summary: '프로모션 인터랙션과 접근성 기준을 함께 구현',
-        bullets: [
-          '제품 프로모션 페이지의 인터랙션을 구현하고 KWAH 기준 웹접근성 체크리스트를 병행.',
-        ],
       },
       '4depth': {
         company: '(주)포뎁스',
         summary: '공공 웹사이트 퍼블리싱과 웹접근성 대응',
-        bullets: [
-          '공공기관 · 지자체 웹사이트 퍼블리싱 · 웹접근성(WCAG) 대응 · 반응형 웹 구현.',
-        ],
       },
     },
   },

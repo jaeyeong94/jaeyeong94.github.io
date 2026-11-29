@@ -118,14 +118,12 @@ test('renders a print-friendly resume view on the Korean homepage', async ({ pag
     page.locator('.resume-print-only').locator(`a[href="${resume.profile.github}"]`),
   ).toBeVisible();
   await expect(experience.getByText(items.masblue.summary).first()).toBeVisible();
-  await expect(
-    experience.locator('li').filter({ hasText: items.dio.bullets[1] }).first(),
-  ).toBeVisible();
+  await expect(experience.getByText(items.dio.summary).first()).toBeVisible();
   await expect(experience.getByText(items.ninefive.company).first()).toBeVisible();
-  await expect(experience.getByText(items.miso.bullets[0]).first()).toBeVisible();
+  await expect(experience.getByText(items.miso.summary).first()).toBeVisible();
   await expect(experience.getByText(stackOf('dio')).first()).toBeVisible();
   await expect(experience.getByText(stackOf('miso')).first()).toBeVisible();
-  // Print expands collapsed bullets, so it must not bring back claims the screen dropped.
+  // Print renders every row, including the collapsed older group; it must not bring back dropped claims.
   const printedText = await page.locator('body').innerText();
   expect(printedText).toContain(careerYearsText.ko);
   expect(printedText.replaceAll(careerYearsText.ko, '')).not.toMatch(careerYearsClaim);

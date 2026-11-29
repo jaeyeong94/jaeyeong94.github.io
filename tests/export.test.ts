@@ -63,7 +63,7 @@ function careerYearsText(locale: Locale) {
   return dictionaries[locale].hero.careerYears.replace('{years}', String(years));
 }
 
-// Stage 0 removed every unverified figure from experience bullets and case studies; a number may
+// Stage 0 removed every unverified figure from the experience rows and case studies; a number may
 // come back only once the fact sheet confirms it. Each alternative is one kind of figure.
 const quantitativeClaim = new RegExp(
   [
@@ -173,7 +173,7 @@ describe('static export smoke', () => {
       items.masblue.summary,
       ko.contact.githubValue,
       items.ninefive.company,
-      items.miso.bullets[0],
+      items.miso.summary,
     ]) {
       expect(markup, text).toContain(escapeHtml(text));
     }
