@@ -50,3 +50,6 @@ docs/
 /playwright-report/
 /test-results/
 /*.png
+
+# local-only agent instructions (kept on disk, not published)
+/CLAUDE.md
