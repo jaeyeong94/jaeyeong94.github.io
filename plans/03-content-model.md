@@ -150,7 +150,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 - **Backend**: Node.js, NestJS, Express, TypeScript, Python(FastAPI/Django), Go, Java/Spring Boot, PHP
 - **Frontend**: React, Next.js, Vue.js, Nuxt.js, Svelte/SvelteKit, TailwindCSS, React Native, Flutter
 - **Database**: PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, InfluxDB
-- **Infra/DevOps**: AWS, Docker, Terraform, GitHub Actions, Nginx, RabbitMQ (Kubernetes는 소유자 결정으로 사이트 어디에도 쓰지 않는다: stack · 스킬 · OG · 메타 · JSON-LD)
+- **Infra/DevOps**: AWS, Docker, Terraform, GitHub Actions, Nginx, RabbitMQ (Kubernetes는 소유자 결정으로 사이트 어디에도 쓰지 않는다: stack · 스킬 · OG · 메타 · JSON-LD. `tests/export.test.ts` 가 export된 HTML · RSC 페이로드 · sitemap과 `src/` (비공개 글 본문 제외)에서 Kubernetes · EKS · Karpenter · ArgoCD · Helm · K8s를 막는다)
 - **AI/LLM**: OpenAI API, LangChain, RAG, Vector DB (Pinecone)
 - **Blockchain**: Ethereum, Solidity, Solana, Web3.js, Ethers.js, Hardhat
 

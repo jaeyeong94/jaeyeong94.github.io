@@ -41,7 +41,7 @@
 | 케이스 스터디 6개 | `/{locale}/projects/{slug}/` (3개 × 2 locale) | 0.75 | monthly | `updatedAt` |
 
 - ko 이외 글 URL은 생성은 되지만(404 아님) sitemap에서 뺀다. canonical이 `/ko/` 라서다
-- unlisted 글은 페이지 · OG 이미지를 생성하지 않고 sitemap · 홈 글 목록 · JSON-LD에서도 빠진다. 소유자가 글을 다시 쓰면 `listed: false` 를 지우고, 글 라우트 폴더 `_writing` 을 `writing` 으로 되돌린다 (빈 `generateStaticParams` 는 `output: 'export'` 빌드 오류라서 0편일 때만 private folder로 둔다)
+- unlisted 글은 페이지 · OG 이미지를 생성하지 않고 sitemap · 홈 글 목록 · JSON-LD에서도 빠진다. 소유자가 글을 다시 쓰면 `listed: false` 를 지우고, 글 라우트 폴더 `_writing` 을 `writing` 으로 되돌린다 (빈 `generateStaticParams` 는 `output: 'export'` 빌드 오류라서 0편일 때만 private folder로 둔다). `tests/export.test.ts` 가 목록에 있는 글 수와 폴더 이름이 어긋나면 실패한다
 
 ## OG 이미지
 

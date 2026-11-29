@@ -5,6 +5,7 @@ import en from '../src/content/i18n/en';
 import ko from '../src/content/i18n/ko';
 import { projectCaseStudies } from '../src/content/projects';
 import { careerMonths, resume } from '../src/content/resume';
+import { listedWritingIds } from '../src/content/writing';
 import { locales, type Locale } from '../src/lib/i18n';
 
 const outDir = resolve(process.cwd(), 'out');
@@ -127,6 +128,10 @@ function postClaimText(markup: string) {
     .replace(/^[ \t]*\d+\. /gm, '');
 }
 
+// Owner decision (fact sheet F30): no page, meta tag, JSON-LD, skill, stack or og.png names
+// Kubernetes or its tooling. Acronyms are case-sensitive so hashed chunk names cannot match.
+const kubernetesClaim = /[Kk]ubernetes|[Kk]arpenter|Argo ?CD|\bK8s\b|\bEKS\b|\bHelm\b/;
+
 function mainOf(relativePath: string) {
   return extract(readExportedHtml(relativePath), /(<main[\s\S]*?<\/main>)/, `${relativePath} main`);
 }
@@ -247,6 +252,38 @@ describe('static export smoke', () => {
       }
     }
     expect(readExportedHtml('sitemap.xml')).not.toContain('/writing/');
+  });
+
+  it('names no Kubernetes tooling in any exported page or in the source behind og.png', () => {
+    // Raw HTML, not textOf(): meta keywords live in attributes, and the RSC payload in scripts.
+    const exported = readdirSync(outDir, { recursive: true, encoding: 'utf8' }).filter((file) =>
+      /\.(?:html|txt|xml|webmanifest)$/.test(file),
+    );
+    expect(exported).toContain('ko/index.html');
+    for (const file of exported) {
+      expect(readExportedHtml(file), file).not.toMatch(kubernetesClaim);
+    }
+    // og.png text is drawn, not exported as text. Unlisted post bodies are not exported; once a
+    // post is listed again, its page falls under the scan above.
+    const srcDir = resolve(process.cwd(), 'src');
+    const sources = readdirSync(srcDir, { recursive: true, encoding: 'utf8' }).filter(
+      (file) => /\.(?:tsx?|css)$/.test(file) && !file.startsWith('content/writing/posts/'),
+    );
+    expect(sources).toContain('content/resume.ts');
+    for (const file of sources) {
+      expect(readFileSync(resolve(srcDir, file), 'utf8'), file).not.toMatch(kubernetesClaim);
+    }
+  });
+
+  it('keeps the writing route folder in step with the listed posts', () => {
+    // output: 'export' rejects an empty generateStaticParams, so the route hides in _writing
+    // while no post is listed (src/content/writing/index.ts).
+    const routeDir = (name: string) =>
+      existsSync(resolve(process.cwd(), `src/app/(site)/[locale]/${name}`));
+    const listed = listedWritingIds.length > 0;
+
+    expect(routeDir('writing'), 'rename _writing to writing when a post is listed').toBe(listed);
+    expect(routeDir('_writing'), 'rename writing to _writing when no post is listed').toBe(!listed);
   });
 
   it('emits refreshed homepage metadata for the English locale', () => {
