@@ -7,7 +7,14 @@ import { getDictionary } from '@/content/i18n';
 import { projectCaseStudies, isProjectCaseStudySlug } from '@/content/projects';
 import { resume } from '@/content/resume';
 import { locales, isLocale } from '@/lib/i18n';
-import { absoluteUrl, openGraphLocaleMap, personName, publisherName, siteUrl } from '@/lib/seo';
+import {
+  absoluteUrl,
+  getOgImage,
+  openGraphLocaleMap,
+  personName,
+  publisherName,
+  siteUrl,
+} from '@/lib/seo';
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -32,6 +39,7 @@ export async function generateMetadata({
   );
   const project = resume.projects.find((projectItem) => projectItem.id === slug);
   if (!project) return {};
+  const ogImage = getOgImage(item.title, `/${locale}/projects/${slug}/og.png`);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -61,11 +69,13 @@ export async function generateMetadata({
       publishedTime: projectCaseStudies[slug].updatedAt,
       modifiedTime: projectCaseStudies[slug].updatedAt,
       authors: [personName],
+      images: ogImage,
     },
     twitter: {
       card: 'summary_large_image',
       title: item.title,
       description: content.summary,
+      images: ogImage,
     },
   };
 }

@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/lib/i18n';
+import { absoluteUrl, writingLocale } from '@/lib/seo';
 import { getDictionary } from '@/content/i18n';
 import { projectCaseStudies } from '@/content/projects';
 import { writingPosts } from '@/content/writing';
@@ -32,7 +33,7 @@ export default async function LocalePage({
     return {
       name: item.title,
       description: item.desc,
-      url: `https://jaeyeong.me/${locale}/projects/${slug}/`,
+      url: absoluteUrl(`/${locale}/projects/${slug}/`),
       type: 'Article' as const,
     };
   });
@@ -41,7 +42,8 @@ export default async function LocalePage({
     return {
       name: item.title,
       description: item.summary,
-      url: `https://jaeyeong.me/${locale}/writing/${slug}/`,
+      // Writing bodies are Korean-only; reference the canonical /ko/ URL.
+      url: absoluteUrl(`/${writingLocale}/writing/${slug}/`),
       type: 'BlogPosting' as const,
     };
   });

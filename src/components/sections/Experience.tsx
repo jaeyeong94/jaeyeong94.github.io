@@ -11,7 +11,7 @@ import {
 } from '@/content/resume';
 import { Reveal } from '@/components/ui/Reveal';
 import { CareerTimeline } from './CareerTimeline';
-import { formatYearMonth, formatDuration } from '@/lib/date';
+import { formatYearMonth, formatDuration, BUILD_MONTH } from '@/lib/date';
 import { ChevronDown } from 'lucide-react';
 
 interface Props {
@@ -212,7 +212,7 @@ function PrintExperienceRow({
   dict: Dictionary;
 }) {
   const item = dict.experience.items[exp.id];
-  const endIso = exp.end === 'present' ? new Date().toISOString().slice(0, 7) : exp.end;
+  const endIso = exp.end === 'present' ? BUILD_MONTH : exp.end;
   const months = monthsBetween(exp.start, exp.end);
 
   return (
@@ -228,7 +228,7 @@ function PrintExperienceRow({
               {formatYearMonth(exp.end, locale, dict.common.present)}
             </time>
           </p>
-          <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.04em] text-fg-subtle/80">
+          <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.04em] text-fg-subtle">
             {formatDuration(months, locale, dict.common.years, dict.common.months)}
           </p>
         </div>
@@ -268,7 +268,7 @@ function ExperienceRow({
 }) {
   const item = dict.experience.items[exp.id];
   const startIso = exp.start;
-  const endIso = exp.end === 'present' ? new Date().toISOString().slice(0, 7) : exp.end;
+  const endIso = exp.end === 'present' ? BUILD_MONTH : exp.end;
   const months = monthsBetween(exp.start, exp.end);
   const startYear = exp.start.slice(0, 4);
   const endYear = exp.end === 'present' ? dict.common.present : exp.end.slice(0, 4);
@@ -295,7 +295,7 @@ function ExperienceRow({
               {formatYearMonth(exp.end, locale, dict.common.present)}
             </time>
           </p>
-          <p className="mt-0.5 text-[0.65rem] font-medium uppercase tracking-[0.25em] tabular-nums text-fg-subtle/80">
+          <p className="mt-0.5 text-[0.65rem] font-medium uppercase tracking-[0.25em] tabular-nums text-fg-subtle">
             {formatDuration(months, locale, dict.common.years, dict.common.months)}
           </p>
         </div>

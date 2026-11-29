@@ -10,7 +10,6 @@ import { resume } from '@/content/resume';
 import { JsonLdPerson, JsonLdWebsite } from '@/components/ui/JsonLd';
 import {
   absoluteUrl,
-  getAbsoluteTwitterImageUrl,
   getOgImage,
   openGraphLocaleMap,
   personName,
@@ -30,7 +29,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  const openGraphImageAlt = `${dict.meta.siteName} — ${dict.meta.description}`;
+  const ogImage = getOgImage(`${dict.meta.siteName} — ${dict.meta.description}`);
   return {
     metadataBase: new URL(siteUrl),
     title: dict.meta.title,
@@ -69,13 +68,13 @@ export async function generateMetadata({
         .filter((lang) => lang !== locale)
         .map((lang) => openGraphLocaleMap[lang]),
       type: 'website',
-      images: getOgImage(openGraphImageAlt),
+      images: ogImage,
     },
     twitter: {
       card: 'summary_large_image',
       title: dict.meta.title,
       description: dict.meta.description,
-      images: [getAbsoluteTwitterImageUrl()],
+      images: ogImage,
     },
   };
 }

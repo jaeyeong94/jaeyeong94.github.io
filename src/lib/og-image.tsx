@@ -1,11 +1,9 @@
 import { ImageResponse } from 'next/og';
 
-export const ogImageSize = {
+const ogImageSize = {
   width: 1200,
   height: 630,
 } as const;
-
-export const ogImageContentType = 'image/png';
 
 interface CreateOgImageParams {
   eyebrow: string;

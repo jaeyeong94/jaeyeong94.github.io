@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, CalendarDays, Clock3 } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import type { Dictionary } from '@/content/i18n';
+import { writingLocale } from '@/lib/seo';
 
 interface Props {
   locale: Locale;
@@ -36,6 +37,9 @@ export function PostLayout({ locale, dict, title, summary, date, readTimeMin, ch
               <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-muted md:text-lg">
                 {summary}
               </p>
+              {locale !== writingLocale ? (
+                <p className="mt-4 text-sm text-fg-subtle">{dict.writing.writtenInKorean}</p>
+              ) : null}
             </header>
           </div>
           <aside className="rounded-[1.75rem] border border-border bg-surface p-5">
@@ -53,7 +57,10 @@ export function PostLayout({ locale, dict, title, summary, date, readTimeMin, ch
             </div>
           </aside>
         </div>
-        <div className="mt-12 max-w-readable space-y-6 text-base leading-[1.75] text-fg md:text-[1.05rem]">
+        <div
+          lang={writingLocale}
+          className="mt-12 max-w-readable space-y-6 text-base leading-[1.75] text-fg md:text-[1.05rem]"
+        >
           {children}
         </div>
       </div>

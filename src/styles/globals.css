@@ -9,7 +9,7 @@
   --border: 91% 0.012 85;
   --text: 18% 0.015 260;
   --text-muted: 42% 0.015 260;
-  --text-subtle: 58% 0.012 260;
+  --text-subtle: 53% 0.012 260;
   --accent-1: 50% 0.2 270;
   --accent-2: 66% 0.17 195;
   --accent-ring: 60% 0.17 260;
@@ -22,7 +22,7 @@
   --border: 24% 0.018 280;
   --text: 96% 0.005 85;
   --text-muted: 72% 0.015 85;
-  --text-subtle: 52% 0.02 280;
+  --text-subtle: 60% 0.02 280;
   --accent-1: 78% 0.22 285;
   --accent-2: 86% 0.16 190;
   --accent-ring: 72% 0.2 280;
@@ -36,7 +36,7 @@
     --border: 24% 0.018 280;
     --text: 96% 0.005 85;
     --text-muted: 72% 0.015 85;
-    --text-subtle: 52% 0.02 280;
+    --text-subtle: 60% 0.02 280;
     --accent-1: 78% 0.22 285;
     --accent-2: 86% 0.16 190;
     --accent-ring: 72% 0.2 280;
@@ -101,6 +101,21 @@ body {
   }
 }
 
+/* The base stack lists Korean fonts first, so ja/zh pages would render kana/hanzi with Korean glyphs. */
+body:lang(ja),
+[lang]:lang(ja) {
+  font-family:
+    Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
+    'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
+}
+body:lang(zh),
+[lang]:lang(zh) {
+  font-family:
+    Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC',
+    'Microsoft YaHei', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
 @layer components {
   .section-frame {
     @apply mx-auto w-full max-w-[90rem] px-6 md:px-10 lg:px-14;
@@ -142,6 +157,19 @@ body {
   }
   .reveal-stagger > * {
     transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  /* useReveal never runs without JS, so keep revealed content visible. */
+  @media (scripting: none) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  /* Below xl the inline nav is hidden and the menu toggle needs JS, so show the mobile nav. */
+  @media (scripting: none) and (max-width: 1279.98px) {
+    header > nav[hidden] {
+      display: block;
+    }
   }
 
   .timeline-dot {
@@ -238,6 +266,23 @@ body {
 @media print {
   @page {
     margin: 12mm;
+  }
+
+  /* Print with the light palette even when the dark theme is active. */
+  :root,
+  :root[data-theme='dark'],
+  :root:not([data-theme='light']) {
+    color-scheme: light;
+    --bg: 99% 0.004 85;
+    --bg-subtle: 96% 0.008 85;
+    --surface: 100% 0 0;
+    --border: 91% 0.012 85;
+    --text: 18% 0.015 260;
+    --text-muted: 42% 0.015 260;
+    --text-subtle: 53% 0.012 260;
+    --accent-1: 50% 0.2 270;
+    --accent-2: 66% 0.17 195;
+    --accent-ring: 60% 0.17 260;
   }
 
   .no-print {

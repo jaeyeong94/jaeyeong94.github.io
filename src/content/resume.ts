@@ -1,3 +1,5 @@
+import { BUILD_DATE } from '@/lib/date';
+
 export type DateString = `${number}-${number}`;
 
 export type EmploymentType = 'fulltime' | 'freelance' | 'contract';
@@ -327,7 +329,7 @@ export const resume: ResumeData = {
   interests: ['infra', 'ai', 'blockchain', 'network'],
 };
 
-export function monthsBetween(start: DateString, end: DateString | 'present', now = new Date()) {
+export function monthsBetween(start: DateString, end: DateString | 'present', now = BUILD_DATE) {
   const [sy, sm] = start.split('-').map(Number);
   const endDate =
     end === 'present'
@@ -343,7 +345,7 @@ export function monthsBetween(start: DateString, end: DateString | 'present', no
   );
 }
 
-export function totalCareerMonths(careerStart: DateString, now = new Date()) {
+export function totalCareerMonths(careerStart: DateString, now = BUILD_DATE) {
   return monthsBetween(careerStart, 'present', now);
 }
 

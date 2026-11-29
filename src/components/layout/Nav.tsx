@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { Locale } from '@/lib/i18n';
 import type { Dictionary } from '@/content/i18n';
 import { LocaleSwitcher } from './LocaleSwitcher';
@@ -19,6 +19,8 @@ interface Props {
 export function Nav({ locale, dict }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuId = useId();
   const base = `/${locale}/`;
   const items: Array<{ href: string; label: string }> = [
     { href: `${base}#about`, label: dict.nav.about },
@@ -37,6 +39,18 @@ export function Nav({ locale, dict }: Props) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    function onEscape(e: KeyboardEvent) {
+      // defaultPrevented: an open dialog (command palette) already consumed this Escape.
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      setOpen(false);
+      menuButtonRef.current?.focus();
+    }
+    document.addEventListener('keydown', onEscape);
+    return () => document.removeEventListener('keydown', onEscape);
+  }, [open]);
+
   return (
     <header
       className={cn(
@@ -53,7 +67,7 @@ export function Nav({ locale, dict }: Props) {
         >
           {dict.meta.brandName}
         </Link>
-        <nav className="hidden md:block" aria-label={dict.common.primaryNavigation}>
+        <nav className="hidden xl:block" aria-label={dict.common.primaryNavigation}>
           <ul className="flex items-center gap-6 text-sm text-fg-muted">
             {items.map((it) => (
               <li key={it.href}>
@@ -80,33 +94,38 @@ export function Nav({ locale, dict }: Props) {
             }}
           />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border text-fg-muted md:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-border text-fg-muted xl:hidden"
             aria-label={open ? dict.common.closeMenu : dict.common.openMenu}
             aria-expanded={open}
+            aria-controls={mobileMenuId}
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
-      {open && (
-        <nav className="md:hidden" aria-label={dict.common.mobileNavigation}>
-          <ul className="space-y-1 border-t border-border bg-surface px-6 py-4">
-            {items.map((it) => (
-              <li key={it.href}>
-                <a
-                  href={it.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-base text-fg-muted hover:bg-bg-subtle hover:text-fg"
-                >
-                  {it.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <nav
+        id={mobileMenuId}
+        hidden={!open}
+        className="xl:hidden"
+        aria-label={dict.common.mobileNavigation}
+      >
+        <ul className="space-y-1 border-t border-border bg-surface px-6 py-4">
+          {items.map((it) => (
+            <li key={it.href}>
+              <a
+                href={it.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-2 text-base text-fg-muted hover:bg-bg-subtle hover:text-fg"
+              >
+                {it.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

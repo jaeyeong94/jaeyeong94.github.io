@@ -23,14 +23,11 @@ const dict: Dictionary = {
     months: 'mo',
     showOlder: 'Show earlier experience',
     hideOlder: 'Hide',
-    comingSoon: 'Coming soon',
-    readMore: 'Read more',
     theme: 'Theme',
     themeLight: 'Light',
     themeDark: 'Dark',
     themeSystem: 'System',
     skipToContent: 'Skip to content',
-    redirecting: 'Redirecting...',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     primaryNavigation: 'Primary navigation',
@@ -152,13 +149,6 @@ const dict: Dictionary = {
       'I turn repetitive work and ops bottlenecks into automatable workflows.',
       'I prototype small, then let metrics and user feedback decide the next move.',
       'I adopt new tools quickly, but I hold production quality to a stricter bar.',
-    ],
-    lookingForTitle: 'What I look for',
-    lookingFor: [
-      'An engineering culture that welcomes diverse perspectives',
-      'An organization that respects rapid decisions and execution',
-      'Metric-driven feedback loops',
-      'Products that open new markets for the AI era',
     ],
   },
   experience: {
@@ -379,21 +369,13 @@ const dict: Dictionary = {
       data: 'Data',
       infra: 'Infra',
     },
-    categories: {
-      backend: 'Backend',
-      frontend: 'Frontend',
-      db: 'Database',
-      infra: 'Infra & DevOps',
-      ai: 'AI / LLM',
-      blockchain: 'Blockchain',
-    },
   },
   writing: {
     sectionTitle: 'Writing',
     eyebrow: 'Writing',
-    empty: 'First posts are being drafted.',
     backToList: 'All writing',
     readTime: '{n} min read',
+    writtenInKorean: 'This article is written in Korean.',
     items: {
       'this-site': {
         title: 'Building this site',
@@ -467,8 +449,6 @@ const dict: Dictionary = {
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',
-    updated: 'Last updated',
-    builtWith: 'Built with Next.js',
   },
 };
 

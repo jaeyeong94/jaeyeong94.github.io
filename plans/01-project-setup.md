@@ -4,13 +4,13 @@
 
 | 항목 | 선택 | 이유 |
 |------|------|------|
-| 프레임워크 | Next.js 15 (App Router) | 유지보수 편의, Server Components, 정적 export 지원 |
+| 프레임워크 | Next.js 16 (App Router) | 유지보수 편의, Server Components, 정적 export 지원 |
 | 패키지 매니저 | pnpm | 디스크 효율, 빠른 설치 |
 | 빌드 모드 | `output: 'export'` (SSG) | GitHub Pages 정적 호스팅 |
 | 언어 | TypeScript strict | 타입 안정성 |
 | 스타일 | TailwindCSS **v3.4** | 안정성·생태계 호환 우선 |
 | 아이콘 | lucide-react | 가볍고 일관된 디자인 |
-| 폰트 | next/font (Pretendard, Inter) | 한글 가독성 + 라틴 |
+| 폰트 | 시스템 폰트 스택 ([04](./04-design-system.md) 참조) | 웹폰트를 로드하지 않음 |
 | 애니메이션 | **CSS @keyframes + IntersectionObserver 커스텀 훅** | 외부 의존성 0, 번들 절감 |
 | 린트 | ESLint + Prettier | Next 기본 config |
 
@@ -20,87 +20,74 @@
 jaeyeong94.github.io/
 ├─ src/
 │  ├─ app/
-│  │  ├─ [locale]/
-│  │  │  ├─ layout.tsx           ← <html lang={locale}>, 딕셔너리 주입
-│  │  │  └─ page.tsx
-│  │  ├─ layout.tsx              ← 최소 패스스루 (Next 규약상 필수)
-│  │  ├─ page.tsx                ← 루트 / : 브라우저 언어 감지 후 redirect
+│  │  ├─ (redirect)/                ← 루트 레이아웃 1: `/` 전용
+│  │  │  ├─ layout.tsx              ← <html lang="ko">, 기본 메타 + /og.png
+│  │  │  ├─ page.tsx                ← 브라우저 언어 감지 후 /{locale}/ 로 replace (noindex)
+│  │  │  └─ og.png/route.ts         ← out/og.png
+│  │  ├─ (site)/[locale]/           ← 루트 레이아웃 2: 4개 locale
+│  │  │  ├─ layout.tsx              ← <html lang={locale}>, 메타 · hreflang · Nav · Footer
+│  │  │  ├─ page.tsx                ← 홈 (전체 섹션)
+│  │  │  ├─ projects/[slug]/
+│  │  │  │  ├─ page.tsx             ← 케이스 스터디
+│  │  │  │  └─ og.png/route.ts
+│  │  │  └─ writing/[slug]/
+│  │  │     ├─ page.tsx             ← 글 (본문 ko 전용)
+│  │  │     └─ og.png/route.ts
+│  │  ├─ global-not-found.tsx       ← out/404.html (experimental.globalNotFound)
+│  │  ├─ manifest.ts
 │  │  ├─ robots.ts
 │  │  └─ sitemap.ts
 │  ├─ components/
-│  │  ├─ layout/
-│  │  │  ├─ Nav.tsx
-│  │  │  ├─ LocaleSwitcher.tsx
-│  │  │  └─ Footer.tsx
-│  │  ├─ sections/
-│  │  │  ├─ Hero.tsx
-│  │  │  ├─ About.tsx
-│  │  │  ├─ Experience.tsx
-│  │  │  ├─ Projects.tsx
-│  │  │  ├─ Skills.tsx
-│  │  │  ├─ Interests.tsx
-│  │  │  └─ Contact.tsx
-│  │  └─ ui/
-│  │     ├─ SectionHeading.tsx
-│  │     ├─ Card.tsx
-│  │     ├─ Chip.tsx
-│  │     ├─ Timeline.tsx
-│  │     └─ GradientOrb.tsx
+│  │  ├─ layout/                    ← Nav · LocaleSwitcher · LocaleRedirect · Footer · ThemeToggle ·
+│  │  │                                ThemeScript · PrintButton · CommandPalette(+Dialog)
+│  │  ├─ sections/                  ← Hero · About · Experience · CareerTimeline · TimelineScroller ·
+│  │  │                                Projects · Skills · Writing · Manifesto · Reading · Interests · Contact
+│  │  ├─ ui/                        ← JsonLd · ObfuscatedEmail · Reveal
+│  │  └─ writing/PostLayout.tsx
 │  ├─ content/
-│  │  ├─ resume.ts               ← 구조화된 원본 데이터 (ID 기반)
-│  │  └─ i18n/
-│  │     ├─ ko.ts
-│  │     ├─ en.ts
-│  │     ├─ zh.ts
-│  │     └─ ja.ts
-│  ├─ lib/
-│  │  ├─ i18n.ts                 ← locale 타입, 딕셔너리 로더
-│  │  └─ utils.ts                ← cn() 등
-│  └─ styles/
-│     └─ globals.css
-├─ public/
-│  ├─ favicon.ico
-│  ├─ og-image.png
-│  └─ .nojekyll                  ← GitHub Pages Jekyll 비활성
-├─ plans/                        ← 이 폴더
-├─ docs/                         ← 원본 자료
-├─ .github/workflows/nextjs.yml
-├─ next.config.ts
-├─ tsconfig.json
-├─ tailwind.config.ts
-├─ postcss.config.mjs
-├─ package.json
-├─ pnpm-lock.yaml
-├─ .gitignore
-├─ .prettierrc
+│  │  ├─ resume.ts                  ← 언어 중립 구조 데이터 (ID 기반)
+│  │  ├─ i18n/{index,ko,en,zh,ja}.ts
+│  │  ├─ projects/index.ts          ← 케이스 스터디 본문 (locale별)
+│  │  └─ writing/{index.ts,posts/*.tsx}
+│  ├─ hooks/useReveal.ts
+│  ├─ lib/                          ← date · i18n · og-image · seo · utils
+│  └─ styles/globals.css
+├─ public/                          ← CNAME · favicon.svg · favicon-32x32.png · apple-touch-icon.png · icon-192/512.png
+├─ scripts/                         ← check-bundle-budget · check-i18n-literals · qa-print-pdf (.mjs)
+├─ tests/
+│  ├─ export.test.ts                ← vitest, out/ 기준 export 검증
+│  └─ e2e/                          ← Playwright smoke.spec.ts · visual.spec.ts(+ snapshots)
+├─ plans/                           ← 이 폴더
+├─ docs/                            ← 원본 자료 (gitignore, 비공개)
+├─ .github/
+│  ├─ workflows/nextjs.yml
+│  └─ dependabot.yml
+├─ next.config.ts · tsconfig.json · tailwind.config.ts · postcss.config.mjs · eslint.config.mjs
+├─ playwright.config.ts · vitest.config.mts
+├─ package.json · pnpm-lock.yaml · .prettierrc · .gitignore
 ├─ README.md
 └─ CLAUDE.md
 ```
 
+삭제된 항목 (2026-11): `components/ui/{Card,Chip,GradientOrb,SectionHeading}.tsx` (참조 없음), `app/(site)/[locale]/not-found.tsx` (404는 `global-not-found.tsx` 가 담당), `scripts/stabilize-metadata-images.mjs` 와 `postbuild` (OG 이미지가 `og.png` route handler로 바뀜), `public/og-image.png`, `public/.nojekyll` ([07](./07-ci-cd.md) 참조).
+
 ## next.config.ts 핵심 설정
 
 ```ts
-const nextConfig = {
+const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },          // app/global-not-found.tsx → 404.html
   output: 'export',
-  images: { unoptimized: true },   // static export 필수
-  trailingSlash: true,              // GitHub Pages 호환
-  // jaeyeong94.github.io 는 user site 이므로 basePath 불필요
+  trailingSlash: true,                              // GitHub Pages 호환
+  images: { unoptimized: true },                    // static export 필수
+  env: { BUILD_TIME: new Date().toISOString() },    // 빌드 시점 기준 시간 (03 참조)
 };
+export default withBundleAnalyzer(nextConfig);      // ANALYZE=true 일 때만 활성
+// 커스텀 도메인(jaeyeong.me, public/CNAME) 루트에 배포하므로 basePath 불필요
 ```
 
 ## package.json scripts
 
-```json
-{
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit"
-  }
-}
-```
+목록은 `package.json`, 검증 순서는 `README.md` 를 기준으로 한다. `postbuild` 는 없다.
 
 ## 설치 순서
 
@@ -122,9 +109,9 @@ pnpm add -D prettier prettier-plugin-tailwindcss
 ## 체크리스트
 
 - [ ] Next.js 프로젝트 생성
-- [ ] `.nojekyll` 파일 추가
+- [ ] ~~`.nojekyll` 파일 추가~~ (불필요: Pages Source가 GitHub Actions)
 - [ ] `output: 'export'` 설정
-- [ ] Pretendard 웹폰트 `@next/font` 로딩
+- [ ] ~~Pretendard 웹폰트 `@next/font` 로딩~~ (웹폰트 미사용)
 - [ ] `tsconfig.json` strict 모드
 - [ ] `.gitignore` 에 `node_modules`, `.next`, `out/` 추가
 - [ ] 최초 `pnpm build` 로 `out/` 생성 확인

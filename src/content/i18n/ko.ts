@@ -21,14 +21,11 @@ const dict = {
     months: '개월',
     showOlder: '이전 경력 보기',
     hideOlder: '접기',
-    comingSoon: '준비 중',
-    readMore: '자세히 보기',
     theme: '테마',
     themeLight: '라이트',
     themeDark: '다크',
     themeSystem: '시스템',
     skipToContent: '본문으로 건너뛰기',
-    redirecting: '이동 중...',
     openMenu: '메뉴 열기',
     closeMenu: '메뉴 닫기',
     primaryNavigation: '주요 메뉴',
@@ -150,13 +147,6 @@ const dict = {
       '반복 업무와 운영 병목을 자동화할 수 있는 워크플로우로 바꿉니다.',
       '작게 프로토타입을 만들고, 지표와 사용자 피드백을 보며 다음 단계를 정합니다.',
       '새 도구는 빠르게 받아들이되, 프로덕션 품질 기준은 더 엄격하게 봅니다.',
-    ],
-    lookingForTitle: '찾는 팀',
-    lookingFor: [
-      '다양한 관점을 환영하는 엔지니어링 문화',
-      '의사결정과 실행이 빠른 조직',
-      '지표로 회전하는 피드백 루프',
-      'AI 시대의 새 시장을 만들어 가는 제품',
     ],
   },
   experience: {
@@ -375,21 +365,13 @@ const dict = {
       data: 'Data',
       infra: 'Infra',
     },
-    categories: {
-      backend: 'Backend',
-      frontend: 'Frontend',
-      db: 'Database',
-      infra: 'Infra & DevOps',
-      ai: 'AI / LLM',
-      blockchain: 'Blockchain',
-    },
   },
   writing: {
     sectionTitle: '글',
     eyebrow: 'Writing',
-    empty: '첫 글을 준비 중입니다.',
     backToList: '목록으로',
     readTime: '{n}분 읽기',
+    writtenInKorean: '이 글은 한국어로 작성되었습니다.',
     items: {
       'this-site': {
         title: '이 사이트를 만든 이야기',
@@ -459,8 +441,6 @@ const dict = {
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',
-    updated: '마지막 업데이트',
-    builtWith: 'Built with Next.js',
   },
 };
 

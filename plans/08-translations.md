@@ -4,10 +4,10 @@
 
 | Locale | 이름 | 폰트 우선 | 날짜 포맷 | 비고 |
 |--------|------|-----------|-----------|------|
-| ko | 한국어 | Pretendard | `2023.11 ~ 현재` | SoT |
-| en | English | Inter | `Nov 2023 — Present` | 경어 중립 |
-| zh | 简体中文 | Pretendard CJK / PingFang SC | `2023年11月 — 至今` | 简体, 기술용어는 영문 병기 |
-| ja | 日本語 | Pretendard CJK / Hiragino | `2023年11月 〜 現在` | 丁寧語(です/ます) |
+| ko | 한국어 | 기본 sans 스택 | `2023년 11월 — 현재` | SoT |
+| en | English | 기본 sans 스택 | `Nov 2023 — Present` | 경어 중립 |
+| zh | 简体中文 | `:lang(zh)` → PingFang SC · Noto Sans SC | `2023年11月 — 至今` | 简体, 기술용어는 영문 병기 |
+| ja | 日本語 | `:lang(ja)` → Hiragino Sans · Noto Sans JP | `2023年11月 — 現在` | 丁寧語(です/ます) |
 
 ## 번역 작업 플로우
 
@@ -16,6 +16,15 @@
 3. **번역 draft** — Claude가 en/zh/ja 초벌 번역 (같은 키 구조 유지)
 4. **검수** — 사용자가 언어별 뉘앙스 확인
 5. **반복** — 이후 텍스트 변경 시 ko → 타 언어 순서
+
+폰트는 웹폰트 없이 시스템 스택만 쓴다 ([04](./04-design-system.md)).
+
+## 글(Writing) 번역 정책
+
+- 본문(`src/content/writing/posts/{slug}.tsx`)은 한국어로만 쓰고 번역하지 않는다
+- 번역 대상은 4개 사전의 `writing.items[slug]` (`title` · `summary` · `date`)와 글 UI 라벨(`eyebrow` · `readTime` · `backToList` · `writtenInKorean`)뿐이다
+- 비 ko 페이지는 헤더만 그 언어로 보이고, 본문은 `lang="ko"` 로 렌더링되며 `writtenInKorean` 안내문이 붙는다. canonical은 `/ko/` ([02](./02-i18n-strategy.md))
+- 새 글 추가: `posts/{slug}.tsx` (본문 + `meta`) → `writing/index.ts` 의 `writingPosts` 등록 → `resume.ts` 의 `WritingId` · `writingIds` → 4개 사전 `writing.items[slug]`
 
 ## 스타일 가이드
 
@@ -105,4 +114,4 @@ Backend / Frontend / Mobile / Database / Infra & DevOps / AI & LLM / Blockchain
 - [ ] `en.ts` · `zh.ts` · `ja.ts` 1차 번역
 - [ ] 날짜 포매터 4개 locale 대응
 - [ ] HTML `<html lang>` 속성 연결
-- [ ] 폰트 fallback 테스트 (한/중/일 동시 렌더링 확인)
+- [ ] 폰트 fallback 테스트 (한/중/일 동시 렌더링 확인, ja · zh `:lang()` 덮어쓰기 포함)

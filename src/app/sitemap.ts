@@ -3,7 +3,7 @@ import { projectCaseStudies } from '@/content/projects';
 import { resume } from '@/content/resume';
 import { writingPosts } from '@/content/writing';
 import { locales } from '@/lib/i18n';
-import { absoluteUrl } from '@/lib/seo';
+import { absoluteUrl, writingLocale } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -17,14 +17,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: locale === 'ko' ? 1.0 : 0.8,
   }));
 
-  const writings = locales.flatMap((locale) =>
-    resume.writingIds.map((slug) => ({
-      url: absoluteUrl(`/${locale}/writing/${slug}/`),
-      lastModified: toIsoDate(writingPosts[slug].meta.date),
-      changeFrequency: 'yearly' as const,
-      priority: 0.7,
-    })),
-  );
+  // Non-Korean writing variants canonicalize to the Korean URL, so only that one is listed.
+  const writings = resume.writingIds.map((slug) => ({
+    url: absoluteUrl(`/${writingLocale}/writing/${slug}/`),
+    lastModified: toIsoDate(writingPosts[slug].meta.date),
+    changeFrequency: 'yearly' as const,
+    priority: 0.7,
+  }));
 
   const projectDetails = locales.flatMap((locale) =>
     Object.keys(projectCaseStudies).map((slug) => ({

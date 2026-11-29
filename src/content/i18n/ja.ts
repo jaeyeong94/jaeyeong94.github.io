@@ -23,14 +23,11 @@ const dict: Dictionary = {
     months: 'ヶ月',
     showOlder: '過去の経歴を表示',
     hideOlder: '閉じる',
-    comingSoon: '準備中',
-    readMore: '続きを読む',
     theme: 'テーマ',
     themeLight: 'ライト',
     themeDark: 'ダーク',
     themeSystem: 'システム',
     skipToContent: '本文へスキップ',
-    redirecting: '移動中...',
     openMenu: 'メニューを開く',
     closeMenu: 'メニューを閉じる',
     primaryNavigation: 'メインナビゲーション',
@@ -152,13 +149,6 @@ const dict: Dictionary = {
       '反復作業や運用上のボトルネックを、自動化できるワークフローに置き換えます。',
       '小さくプロトタイプを作り、指標とユーザーフィードバックで次を決めます。',
       '新しい道具は素早く取り入れますが、本番品質の基準はより厳しく見ます。',
-    ],
-    lookingForTitle: '探しているチーム',
-    lookingFor: [
-      '多様な視点を歓迎するエンジニアリング文化',
-      '迅速な意思決定と実行を尊重する組織',
-      '指標ベースのフィードバックループ',
-      'AI時代の新市場を切り拓くプロダクト',
     ],
   },
   experience: {
@@ -379,21 +369,13 @@ const dict: Dictionary = {
       data: 'Data',
       infra: 'Infra',
     },
-    categories: {
-      backend: 'Backend',
-      frontend: 'Frontend',
-      db: 'Database',
-      infra: 'Infra & DevOps',
-      ai: 'AI / LLM',
-      blockchain: 'Blockchain',
-    },
   },
   writing: {
     sectionTitle: '記事',
     eyebrow: 'Writing',
-    empty: '最初の記事を準備中です。',
     backToList: '記事一覧',
     readTime: '{n}分で読めます',
+    writtenInKorean: 'この記事は韓国語で書かれています。',
     items: {
       'this-site': {
         title: 'このサイトを作った話',
@@ -466,8 +448,6 @@ const dict: Dictionary = {
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',
-    updated: '最終更新',
-    builtWith: 'Built with Next.js',
   },
 };
 

@@ -2,6 +2,8 @@
 
 각 섹션이 전달해야 할 메시지와 우선순위.
 
+홈 렌더링 순서: Hero → About → Experience → Projects → Skills → Writing → Manifesto → Reading → Interests → Contact (컴포넌트 구조는 [05](./05-components.md)).
+
 ## Hero
 
 **목표**: 3초 안에 "누구이고, 뭘 하는 사람인가"를 인지시킨다.
@@ -12,6 +14,7 @@
 - CTA:
   - 주: `연락하기` → #contact
   - 보조: `GitHub` / `LinkedIn` 아이콘 링크
+- 첫 화면 블록(마스트헤드 · 이름 · availability · 역할 · proof · Now)은 `<Reveal>` 없이 렌더링해 hydration 전에도 보인다
 
 ## About
 
@@ -57,7 +60,14 @@
 
 ## Projects
 
-**featured: true** 3건 (공개 가능):
+두 그룹으로 나눈다. 제목 계층은 `h2` 섹션 > `h3` 그룹 > `h4` 카드.
+
+- **live** (`status: 'live'`, 공개 URL): Momentir · Randibot · Nursevillage
+- **closed & internal** (`status: 'internal' | 'discontinued'`): FLFI 파생 거래소 · FLFI 핀테크 플랫폼 · Ontoh Vision · Rootstone Trading
+- 케이스 스터디 상세 페이지: Randibot · Momentir · FLFI 핀테크 플랫폼 (`/{locale}/projects/{id}/`)
+- 스택 표기는 `resume.ts` 가 기준이다 (아래 제품별 메모와 다를 수 있음)
+
+live 제품 메모:
 
 ### Randibot (randibot.com)
 - RCMS · K-Startup 연구비 관리 SaaS
@@ -78,9 +88,21 @@
 
 ## Skills
 
-6개 카테고리 그리드 (카테고리 제목 + Chip).
+대표 스택 목록(제목 · 한 줄 설명 · 연차) + "그 외 익숙한 도구" 4줄(backend · frontend · data · infra). 모두 사전(`skills.signatures` · `skills.others`)에서 온다.
 
-- Backend · Frontend(+Mobile) · Database · Infra/DevOps · AI/LLM · Blockchain
+- `resume.skills` 의 6개 카테고리(Backend · Frontend(+Mobile) · Database · Infra/DevOps · AI/LLM · Blockchain)는 JSON-LD `knowsAbout` 용
+
+## Writing
+
+글 목록. 본문은 한국어 전용이고 다른 locale은 제목 · 요약만 번역한다 ([02](./02-i18n-strategy.md)).
+
+## Manifesto
+
+"작업 방식" 원칙 목록 (Nav 앵커 #manifesto).
+
+## Reading
+
+"요즘 참고": 읽고 있는 책(`resume.books`)과 도구(`resume.tools`).
 
 ## Interests
 
@@ -99,9 +121,10 @@
 - **이메일**: `fksak80[at]gmail.com` — `<ObfuscatedEmail>` 로 렌더, 클릭 시 `mailto:` 실행
 - **LinkedIn**: linkedin.com/in/jae-yeong-you
 - **GitHub**: github.com/jaeyeong94
-- **dio.so**: crew.dio.so/... (선택 노출)
+- **프리랜서 사이트**: heyted.dev
+- **dio.so**: Contact에는 표시하지 않음 (JSON-LD `sameAs` 에만)
 
-**비노출**: 전화번호 (데이터에는 보존하되 UI에 렌더링하지 않음)
+**비노출**: 전화번호 (저장소에 두지 않음, `docs/` 에만)
 
 한 줄 CTA (ko): "새로운 기회나 협업을 환영합니다. 부담없이 연락주세요."
 
@@ -112,5 +135,5 @@
 - [ ] Philosophy 내러티브(200~300자) 번역
 - [ ] Experience 불릿 PAR 재작성 (CLAUDE.md 참조)
 - [ ] Project 한줄 설명 번역
-- [ ] Skill 6개 카테고리 제목 번역
+- [ ] Skills 대표 스택 · 그 외 도구 번역
 - [ ] Contact CTA 번역 + 위치 표기 현지화 (Seoul/首尔/ソウル)

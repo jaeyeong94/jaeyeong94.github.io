@@ -9,6 +9,7 @@ import {
   personName,
   personProfiles,
   siteUrl,
+  writingLocale,
 } from '@/lib/seo';
 
 function JsonLdScript({ data }: { data: Record<string, unknown> }) {
@@ -183,7 +184,7 @@ export function JsonLdArticle({
     url,
     keywords,
     articleSection,
-    image: absoluteUrl(`${path}opengraph-image`),
+    image: absoluteUrl(`${path}og.png`),
     author: getPublisher(),
     publisher: getPublisher(),
     isPartOf: {
@@ -213,7 +214,7 @@ export function JsonLdBlogPosting({
   siteName: string;
   keywords: string[];
 }) {
-  const url = absoluteUrl(`/${locale}/writing/${slug}/`);
+  const url = absoluteUrl(`/${writingLocale}/writing/${slug}/`);
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -221,11 +222,11 @@ export function JsonLdBlogPosting({
     description,
     datePublished,
     dateModified: datePublished,
-    inLanguage: locale,
+    inLanguage: writingLocale,
     mainEntityOfPage: url,
     url,
     keywords,
-    image: absoluteUrl(`/${locale}/writing/${slug}/opengraph-image`),
+    image: absoluteUrl(`/${locale}/writing/${slug}/og.png`),
     author: getPublisher(),
     publisher: getPublisher(),
     isPartOf: {

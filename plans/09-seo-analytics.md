@@ -2,101 +2,59 @@
 
 ## 메타데이터 전략
 
-Next.js `generateMetadata` 를 locale별로 구성.
+각 페이지의 `generateMetadata` (또는 `metadata`) 가 만든다. 절대 URL 기준은 `siteUrl = NEXT_PUBLIC_SITE_URL || 'https://jaeyeong.me'` (`src/lib/seo.ts`), `metadataBase` 도 같은 값이다.
 
-```ts
-// src/app/[locale]/layout.tsx
-export async function generateMetadata({ params }) {
-  const { locale } = await params;
-  const dict = await loadDict(locale);
-  return {
-    title: dict.meta.title,
-    description: dict.meta.description,
-    alternates: {
-      canonical: `https://jaeyeong94.github.io/${locale}/`,
-      languages: {
-        ko: '/ko/',
-        en: '/en/',
-        zh: '/zh/',
-        ja: '/ja/',
-        'x-default': '/ko/',
-      },
-    },
-    openGraph: {
-      title: dict.meta.ogTitle,
-      description: dict.meta.ogDescription,
-      url: `https://jaeyeong94.github.io/${locale}/`,
-      siteName: 'Ted Ryu · Portfolio',
-      locale,
-      type: 'profile',
-      images: ['/og-image.png'],
-    },
-    twitter: { card: 'summary_large_image', images: ['/og-image.png'] },
-  };
-}
-```
+| 페이지 | canonical | hreflang | OG/Twitter 이미지 |
+|------|------|------|------|
+| `/` (redirect) | 없음, `robots: noindex, follow` | 없음 | `/og.png` |
+| `/{locale}/` | 자기 자신 | ko · en · zh · ja + `x-default` = `/ko/` | `/og.png` |
+| `/{locale}/projects/{slug}/` | 자기 자신 | 4개 locale + `x-default` = `/ko/projects/{slug}/` | `/{locale}/projects/{slug}/og.png` |
+| `/{locale}/writing/{slug}/` | 4개 변형 모두 `/ko/writing/{slug}/` | 없음 (canonical만) | `/{locale}/writing/{slug}/og.png` |
+
+- `og:locale` 은 페이지 locale (`ko_KR` · `en_US` · `zh_CN` · `ja_JP`). 홈과 프로젝트 상세에는 `og:locale:alternate` 가 있고 글 상세에는 없다
+- 글 상세의 `og:url` 은 canonical(`/ko/`)과 같다. 그래서 og:url을 따라가는 스크레이퍼(예: Facebook)는 `/ja/` 링크를 공유해도 한국어 페이지 미리보기를 보여줄 수 있다
+- Next는 하위 세그먼트의 `openGraph` · `twitter` 객체를 병합하지 않고 통째로 바꾼다. 그래서 이미지를 4곳(locale 레이아웃 · redirect 레이아웃 · 프로젝트 상세 · 글 상세)에서 각각 지정한다
+- 이미지 메타는 `getOgImage(alt, path)` → `{ url, width: 1200, height: 630, type: 'image/png', alt }`. 같은 객체를 `openGraph.images` 와 `twitter.images` 에 넣는다 (`twitter:card = summary_large_image`)
 
 ## 구조화 데이터 (JSON-LD)
 
-`Person` schema.org 타입으로 경력/프로젝트 노출.
+`src/components/ui/JsonLd.tsx`.
 
-```tsx
-<script type="application/ld+json" dangerouslySetInnerHTML={{
-  __html: JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Jaeyeong You',
-    alternateName: ['유재영', 'Ted Ryu'],
-    jobTitle: 'Full-stack Developer',
-    url: 'https://jaeyeong94.github.io',
-    sameAs: [
-      'https://linkedin.com/in/jae-yeong-you',
-      'https://github.com/jaeyeong94',
-    ],
-  })
-}} />
-```
+- 모든 locale 페이지: `Person` (name `Jaeyeong You`, alternateName `유재영` · `Ted Ryu`, `sameAs` GitHub · LinkedIn · dio, `image` `/og.png`, `knowsAbout` = `resume.skills`) · `WebSite`
+- 홈: `CollectionPage` + `ItemList` 2개 (케이스 스터디 · 글). 글 항목 URL은 canonical `/ko/writing/{slug}/`, 모든 URL은 `absoluteUrl()` (`NEXT_PUBLIC_SITE_URL`)
+- 프로젝트 상세: `Article` (image `<path>og.png`) + `BreadcrumbList`
+- 글 상세: `BlogPosting` 은 canonical인 `/ko/` 페이지에만 (`inLanguage: 'ko'`, `url` · `mainEntityOfPage` = canonical, image `/ko/writing/{slug}/og.png`). 모든 locale 변형에 `BreadcrumbList` (locale 내비게이션 경로)
 
 ## robots.txt · sitemap.xml
 
-Next.js 13+ 의 `robots.ts` / `sitemap.ts` 규약 사용.
+`src/app/robots.ts` · `src/app/sitemap.ts` (둘 다 `force-static`).
 
-```ts
-// src/app/robots.ts
-import type { MetadataRoute } from 'next';
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [{ userAgent: '*', allow: '/' }],
-    sitemap: 'https://jaeyeong94.github.io/sitemap.xml',
-  };
-}
-```
+- robots: `allow: /`, `host` = siteUrl, `sitemap` = `/sitemap.xml` 절대 URL
+- sitemap 20개 URL:
 
-```ts
-// src/app/sitemap.ts
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ['ko','en','zh','ja'].map(l => ({
-    url: `https://jaeyeong94.github.io/${l}/`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: l === 'ko' ? 1.0 : 0.8,
-  }));
-}
-```
+| 대상 | URL | priority | changeFrequency | lastModified |
+|------|------|------|------|------|
+| 홈 4개 | `/{locale}/` | ko 1.0, 나머지 0.8 | monthly | `BUILD_TIME` |
+| 글 4개 | `/ko/writing/{slug}/` 만 | 0.7 | yearly | 글 `meta.date` |
+| 케이스 스터디 12개 | `/{locale}/projects/{slug}/` (3개 × 4 locale) | 0.75 | monthly | `updatedAt` |
+
+- ko 이외 글 URL은 생성은 되지만(404 아님) sitemap에서 뺀다. canonical이 `/ko/` 라서다
 
 ## OG 이미지
 
-**결정**: 정적 이미지 단일 사용 → `public/og-image.png` (1200×630).  
-`opengraph-image.tsx` 동적 생성은 static export 제약으로 사용 불가.
+**결정**: `og.png/route.ts` GET route handler로 빌드 때 PNG를 만든다.
+
+- 위치: `app/(redirect)/og.png/route.ts` · `app/(site)/[locale]/projects/[slug]/og.png/route.ts` · `app/(site)/[locale]/writing/[slug]/og.png/route.ts`
+- 각 handler는 `dynamic = 'force-static'`, 상세 2종은 `generateStaticParams` 를 가진다. 모두 `createOgImage()` (`src/lib/og-image.tsx`, `next/og` `ImageResponse`, 1200×630)를 반환한다
+- static export가 각각을 `out/og.png`, `out/{locale}/projects/{slug}/og.png`, `out/{locale}/writing/{slug}/og.png` 파일로 쓴다 (29개)
+- GitHub Pages는 파일 확장자로 Content-Type을 정하므로 `.png` 로 끝나야 `image/png` 로 서빙된다. 예전 `opengraph-image.tsx` / `twitter-image.tsx` 파일 규약은 확장자 없는 파일을 출력해 `postbuild` 복사 스크립트가 필요했다. 그 규약 파일 · 스크립트 · `public/og-image.png` 는 2026-11에 삭제했다
+- 검증: `tests/export.test.ts` 가 export된 모든 HTML의 `og:image` · `twitter:image` 경로가 `.png` 로 끝나고 `out/` 에 있으며 PNG 시그니처인지 확인한다
 
 ## 분석
 
-최소한의 경량 옵션:
+**결정**: 애널리틱스를 넣지 않는다. 현재 분석 스크립트 · 쿠키 · 추적 태그가 없다.
 
-- **Plausible** / **Umami** — 쿠키 없음, GDPR 친화적
-- **GA4** — 쿠키 배너 필요 but 기능 풍부
-
-기본: **Plausible 스크립트 주입** (도메인 하나) — 선택 사항.
+나중에 넣는다면 쿠키 없는 Plausible / Umami 가 후보다 (GA4는 쿠키 배너가 필요).
 
 ## 성능 목표
 
@@ -104,7 +62,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 - CLS < 0.1
 - LCP < 2.5s
 - 이미지: `public/` WebP 또는 AVIF, `<Image unoptimized>` (static export)
-- 폰트: `next/font/local` 로 사전 로드 + `display: swap`
+- 폰트: 웹폰트 없음 (시스템 폰트 스택)
+- JS 예산: `pnpm check:bundle` (gzip, `index.html` 190 KiB · `en/index.html` 205 KiB · `en/writing/this-site/index.html` 200 KiB)
 
 ## 체크리스트
 
@@ -113,5 +72,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
 - [ ] JSON-LD Person
 - [ ] `robots.ts` · `sitemap.ts`
 - [ ] 1200×630 OG 이미지
-- [ ] (선택) Plausible 연결
 - [ ] Lighthouse 초기 벤치마크

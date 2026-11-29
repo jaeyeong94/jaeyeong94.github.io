@@ -53,7 +53,9 @@ export function Reading({ dict }: Props) {
                 <span key={t}>
                   {t}
                   {i < resume.tools.length - 1 && (
-                    <span className="mx-2 text-fg-subtle">·</span>
+                    <>
+                      <span className="ml-2 text-fg-subtle">·</span>{' '}
+                    </>
                   )}
                 </span>
               ))}

@@ -2,110 +2,114 @@
 
 ## 레이아웃
 
-### `<RootLayout>` (src/app/[locale]/layout.tsx)
-- `<html lang={locale}>` 동적 설정
-- 폰트 next/font 로딩
-- 전역 메타데이터(title, description, OG) per locale
-- `<Nav>` + `<main>` + `<Footer>` 배치
+### `LocaleLayout` (`src/app/(site)/[locale]/layout.tsx`)
+- 루트 레이아웃. `<html lang={locale}>` 를 서버에서 렌더링
+- locale별 메타데이터(title · description · canonical · hreflang · OG/Twitter, [09](./09-seo-analytics.md))
+- `<ThemeScript>` · JSON-LD(Person · WebSite) · skip link · `<Nav>` · children · `<Footer>`
+- 웹폰트 로딩 없음 (시스템 폰트, [04](./04-design-system.md))
+
+### `RedirectLayout` + `<LocaleRedirect>` (`src/app/(redirect)/`)
+- `/` 전용 루트 레이아웃 (`lang="ko"`). 페이지는 브라우저 언어로 `/{locale}/` 에 `location.replace` ([02](./02-i18n-strategy.md))
 
 ### `<Nav>`
 - Props: `locale`, `dict`
-- 상단 sticky, scroll 시 배경 blur
-- 앵커: #about, #experience, #projects, #skills, #contact
-- 모바일: 햄버거 → 전체화면 오버레이
-- 우측: `<LocaleSwitcher>`
+- 상단 sticky, `scrollY > 8` 이면 하단 border + 배경 blur
+- 앵커: #about, #experience, #projects, #skills, #writing, #manifesto, #contact
+- 인라인 메뉴는 `xl`(1280px)부터 (`hidden xl:block`). 그 아래는 햄버거 버튼(`xl:hidden`)
+- JS가 없으면 햄버거가 동작하지 않으므로, `@media (scripting: none) and (max-width: 1279.98px)` 에서 모바일 nav(`header > nav[hidden]`)를 펼쳐 보여 준다 (`globals.css`)
+- 햄버거: `aria-expanded` · `aria-controls`. 모바일 메뉴는 헤더 아래 목록으로 항상 DOM에 있고 `hidden` 속성으로 토글. Escape로 닫고 버튼에 포커스, 링크 클릭 시 닫힘
+- 우측: `<PrintButton>` · `<LocaleSwitcher>` · `<CommandPalette>` · `<ThemeToggle>` (+ 햄버거)
 
 ### `<LocaleSwitcher>`
-- Props: `currentLocale`, `pathname`
-- 드롭다운 listbox 패턴
-- 선택 시 `/ko/...` → `/en/...` 치환 (pathname replace)
+- Props: `currentLocale`
+- Disclosure 패턴: `<button aria-expanded aria-controls={useId()}>` + 일반 `<ul>`. 목록은 항상 DOM에 있고 `hidden` 으로 토글하므로 `aria-controls` 가 늘 실제 요소를 가리킨다. `role=listbox/option` · `aria-haspopup` 없음
+- 각 링크: `lang` · `hrefLang`, 현재 locale은 `aria-current="page"`. 포커스 링은 inset (`ring-2 ring-inset ring-accent-1`)
+- 닫힘: Escape(버튼으로 포커스 복귀), 위젯 밖으로 포커스 이동(`relatedTarget` 이 있을 때만, Safari는 클릭한 링크에 포커스를 주지 않음), 바깥 mousedown, 링크 클릭
+- 이동: `usePathname()` 첫 세그먼트를 새 locale로 교체 (hash 유지 안 함)
+
+### `<CommandPalette>` / `<CommandPaletteDialog>`
+- ⌘K / Ctrl+K (버튼은 `md` 이상에서 표시) 로 여는 섹션 이동 팔레트. Dialog(`@radix-ui/react-dialog` + `cmdk`)는 `next/dynamic` 으로 지연 로드하고 hover/focus 때 미리 불러온다
+
+### `<ThemeToggle>` / `<ThemeScript>`
+- light / dark / system. `localStorage['ted-ryu-theme']`, 읽기 · 쓰기 모두 try/catch (storage가 막혀도 system으로 동작)
+- `ThemeScript` 는 hydration 전에 `data-theme` 를 붙이는 인라인 스크립트
+
+### `<PrintButton>`
+- `window.print()` (PDF는 브라우저 인쇄만, D7)
 
 ### `<Footer>`
-- 저작권 · 소스코드 링크(GitHub) · last updated
+- `© {빌드 연도} {dict.footer.credit}`
 
-## 섹션
+## 섹션 (홈 렌더링 순서)
 
-### `<Hero>` (about 위)
-- 좌: 이름 (H1, 대형) · 직함 · 한줄 태그라인 · CTA 버튼(2개: Contact, Resume PDF)
-- 우 (md 이상): 그라데이션 오브 + 선택적 프로필 이미지
-- 배경: subtle grid pattern or noise
+### `<Hero>`
+- 마스트헤드(라벨 · 연도 · 위치) · H1 이름 · availability · 역할/태그라인 · proof 통계 · Now 블록 · 키워드 · CTA · 퀵링크(heyted.dev · GitHub · LinkedIn)
+- 첫 화면(1280×800) 안의 블록은 `<Reveal>` 없이 렌더링. 키워드 · CTA · 퀵링크만 Reveal
+- 인쇄 전용 연락처 줄(`.resume-print-only`)
 
 ### `<About>` (#about)
-- **상단**: 간결한 impact 문장 2~3줄 (핵심 가치제안)
-- **하이라이트 통계 카드 3개**: 경력 N년+ (자동 계산), 0→1 서비스 6건+, 운영 도메인 4개+
-- **하단 서브섹션 `<Philosophy>`**: "일하는 방식 / Approach" — dio.so 자기소개 기반 정성적 내러티브 (인용구 스타일)
-
-### `<Philosophy>` — About 내부 서브섹션
-- `<blockquote>` + 본문 2~3문단
-- 주제: 비즈니스-기술 정렬, 지표 기반 의사결정, 사용자 피드백 루프, SDLC 안정성
+- impact 문장 · 통계 3개(경력 N년 자동 계산 등) · 도메인별 연차(`resume.domains`) · 성과 목록
 
 ### `<Experience>` (#experience)
-- 좌측 수직 타임라인 (연도 라벨 · dot)
-- 각 Experience 카드:
-  - 회사명 · 로고(선택) · 기간 · 고용형태 뱃지
-  - 역할
-  - 상세 불릿 (PAR 구조, 2~4개)
-  - 기술 Chip
-  - SubProject 섹션 접이식 (details/summary)
-- "Show older" 토글로 2019년 이전 경력 접기
+- `next/dynamic` 으로 로드하는 client 컴포넌트
+- 상단 `<CareerTimeline>`: 연도 축 가로 막대 타임라인(툴팁, legacy 경력 묶음, `TimelineScroller` 가로 스크롤). `now = BUILD_DATE`
+- 고용형태 그룹(`h3`) > `<ol reversed>` 경력 행(`h4` 회사, `<time>` 기간, 요약 · metric · 불릿)
+- `teamKey` 가 같은 경력(FLFI ↔ Rootstone)을 연결선으로 표시
+- `legacy: true` 경력은 "이전 경력 보기" 토글(`aria-expanded`)로 표시. 인쇄 시에는 전체 경력을 시작일 역순으로 출력
 
 ### `<Projects>` (#projects)
-- `featured: true` 만 먼저 2~3개 크게, 나머지는 컴팩트 카드
-- Randibot · Momentir · Nursevillage (공개 3건)
-- 각 카드: 스크린샷 placeholder · 제목 · 한줄 설명 · 스택 Chip · 외부 링크
+- 제목 계층: `h2` 섹션 > `h3` 그룹(en 기준 "Live products" · "Closed & internal work", 장식 글리프 ❖/✕는 `aria-hidden`) > `h4` 카드 제목
+- live 그룹: 3열 그리드 카드(status 배지 · 호스트 · 설명 · proof · 스택 · 케이스 스터디/사이트 링크)
+- internal 그룹: 점선 카드(`status: internal | discontinued`)
+- 케이스 스터디가 있으면 `h4` 안의 `<Link>` 와 버튼으로 `/{locale}/projects/{id}/` 연결
+- `featured` 는 쓰지 않는다
 
 ### `<Skills>` (#skills)
-- **6개 카테고리** 가로 그리드 (Backend · Frontend · Database · Infra/DevOps · AI/LLM · Blockchain)
-- 각 카테고리: 제목 + Chip 배열
-- 숙련도는 별/점이 아닌 `expert / proficient / familiar` 텍스트 접미사로 subtle 표시
+- 대표 스택 목록(`dict.skills.signatures`: `h3` 제목 · 설명 · 연차) + "그 외 익숙한 도구" `<dl>` (`dict.skills.others`: backend · frontend · data · infra)
+- `resume.skills` 6개 카테고리는 화면에 직접 나오지 않고 JSON-LD Person `knowsAbout` 에만 쓰인다
 
-### `<Interests>`
-- 2~4개 관심사 불릿 (인프라 안정화, AI/LLM 응용, 블록체인, 네트워크/보안 등)
-- 작고 내러티브한 섹션
+### `<Writing>` (#writing)
+- 글 목록(`<ol>`, `<time>` · `h3` 제목 · 요약) → `/{locale}/writing/{slug}/`
+
+### `<Manifesto>` (#manifesto)
+- "작업 방식" 원칙 목록(`h3` 항목)
+
+### `<Reading>` (#reading)
+- `resume.books` · `resume.tools`
+
+### `<Interests>` (#interests)
+- 4개 관심사(`h3` + 설명)
 
 ### `<Contact>` (#contact)
-- 이메일 (mailto 난독화)
-- GitHub / LinkedIn / dio.so 아이콘 링크
-- "함께 일하고 싶으신가요?" 한 줄 CTA
+- `<address>`: 이메일(`<ObfuscatedEmail>`) · 위치 · 프리랜서 사이트 · GitHub · LinkedIn, 한 줄 CTA
 
-## UI 원자 컴포넌트
+## 상세 페이지
 
-### `<SectionHeading>`
-- Props: `id`, `eyebrow`(선택 상단 라벨), `title`, `description`
-- 구조: eyebrow · h2 · description
+- 프로젝트 케이스 스터디 (`projects/[slug]/page.tsx`): 헤더(eyebrow · h1 · 요약 · 스택) + highlights `<dl>` + 섹션(`h2`). JSON-LD Article · BreadcrumbList
+- 글 (`writing/[slug]/page.tsx` → `posts/{slug}.tsx` → `<PostLayout>`): 헤더는 페이지 locale, 본문 `lang="ko"`, 비 ko 페이지에 "한국어로 작성됨" 안내. JSON-LD BlogPosting(ko 페이지만) · BreadcrumbList
 
-### `<Card>`
-- Props: `as`, `className`, `children`
-- 기본 스타일 적용, asChild 패턴 불필요 (단순 div)
+## UI · 유틸
 
-### `<Chip>`
-- Props: `children`, `variant`('default'|'accent'|'ghost')
-
-### `<Timeline>`
-- Props: `items` (Experience[])
-- 내부에서 map + dot + 연결선
-
-### `<GradientOrb>`
-- Props: `className`, `from`, `to`, `size`
-- 단순 절대 위치 blur 원
-
-### `useReveal()` 훅
-- DOM ref 반환 → 엘리먼트에 `.reveal` 클래스 적용
-- IntersectionObserver 로 진입 감지 후 `data-visible="true"` 토글
-- `prefers-reduced-motion` 시 즉시 표시 (CSS에서 처리)
-
-### `<LocalizedDate>`
-- Props: `value: DateString | 'present'`, `locale: Locale`
-- `<time datetime={iso}>` 렌더 + `Intl.DateTimeFormat` 로 사람 읽기 쉬운 라벨
+### `<Reveal>` + `useReveal()`
+- `as`: `div | section | article | li`, `stagger`
+- IntersectionObserver로 진입 감지 후 `data-visible="true"`. reduced-motion · JS 없음 · 인쇄에서는 CSS가 바로 보이게 한다 ([04](./04-design-system.md))
 
 ### `<ObfuscatedEmail>`
-- Props: `user`, `domain`
-- 렌더: `user[at]domain` 텍스트 + hover 시 `mailto:` 주입
-- 스팸봇 긁기 방지
+- Props: `user`, `domain`, `revealLabel`
+- 처음에는 `user [at] domain` 버튼(스크린리더에는 `@`). 클릭하면 `mailto:` 링크로 바뀐다
+
+### `JsonLd*` (`components/ui/JsonLd.tsx`)
+- Person · WebSite · CollectionPage · ItemList · BreadcrumbList · Article · BlogPosting
+
+### 날짜
+- 별도 컴포넌트 없음. `src/lib/date.ts` 의 `formatYearMonth` · `formatDuration` + `<time dateTime>`
+
+삭제됨 (2026-11, 참조 없음): `SectionHeading` · `Card` · `Chip` · `GradientOrb`. 계획에 있던 `Timeline` · `LocalizedDate` · `Philosophy` 는 만들지 않았다 (`CareerTimeline` · `lib/date` · `Manifesto` 가 대신함).
 
 ## 체크리스트
 
-- [ ] 레이아웃 3종 (Nav · LocaleSwitcher · Footer)
-- [ ] 섹션 7종 (Hero · About · Philosophy · Experience · Projects · Skills · Interests · Contact)
-- [ ] UI 원자/유틸 8종 (SectionHeading · Card · Chip · Timeline · GradientOrb · useReveal · LocalizedDate · ObfuscatedEmail)
+- [ ] 레이아웃 (Nav · LocaleSwitcher · CommandPalette · ThemeToggle · PrintButton · Footer)
+- [ ] 섹션 10종 (Hero · About · Experience · Projects · Skills · Writing · Manifesto · Reading · Interests · Contact)
+- [ ] 상세 페이지 2종 (프로젝트 케이스 스터디 · 글)
+- [ ] UI/유틸 (Reveal · useReveal · ObfuscatedEmail · JsonLd)
 - [ ] prop 타입 strict

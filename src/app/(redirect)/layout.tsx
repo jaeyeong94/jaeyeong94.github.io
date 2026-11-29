@@ -2,15 +2,18 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 import { defaultLocale } from '@/lib/i18n';
 import { getDictionary } from '@/content/i18n';
-import { siteUrl } from '@/lib/seo';
+import { getOgImage, siteUrl } from '@/lib/seo';
 
 const defaultDict = getDictionary(defaultLocale);
+const ogImage = getOgImage('Ted Ryu portfolio preview image');
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: defaultDict.meta.title,
   description: defaultDict.meta.description,
   manifest: '/manifest.webmanifest',
+  openGraph: { images: ogImage },
+  twitter: { card: 'summary_large_image', images: ogImage },
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
