@@ -22,7 +22,7 @@
 ## 글(Writing) 번역 정책
 
 - 본문(`src/content/writing/posts/{slug}.tsx`)은 한국어로만 쓰고 번역하지 않는다
-- 번역 대상은 4개 사전의 `writing.items[slug]` (`title` · `summary` · `date`)와 글 UI 라벨(`eyebrow` · `readTime` · `backToList` · `writtenInKorean`)뿐이다
+- 번역 대상은 4개 사전의 `writing.items[slug]` (`title` · `summary` · `date`)와 글 UI 라벨(`eyebrow` · `backToList` · `writtenInKorean`)뿐이다
 - 비 ko 페이지는 헤더만 그 언어로 보이고, 본문은 `lang="ko"` 로 렌더링되며 `writtenInKorean` 안내문이 붙는다. canonical은 `/ko/` ([02](./02-i18n-strategy.md))
 - 새 글 추가: `posts/{slug}.tsx` (본문 + `meta`) → `writing/index.ts` 의 `writingPosts` 등록 → `resume.ts` 의 `WritingId` · `writingIds` → 4개 사전 `writing.items[slug]`
 

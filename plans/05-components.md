@@ -43,33 +43,38 @@
 ## 섹션 (홈 렌더링 순서)
 
 ### `<Hero>`
-- 마스트헤드(라벨 · 연도 · 위치) · H1 이름 · availability · 역할/태그라인 · proof 통계 · Now 블록 · 키워드 · CTA · 퀵링크(heyted.dev · GitHub · LinkedIn)
-- 첫 화면(1280×800) 안의 블록은 `<Reveal>` 없이 렌더링. 키워드 · CTA · 퀵링크만 Reveal
+- H1 이름(+ altName) · availability(프리랜서 우선) · 역할/태그라인 · CTA · 퀵링크(heyted.dev · GitHub · LinkedIn)
 - 인쇄 전용 연락처 줄(`.resume-print-only`)
+- 2026-11 stage 0에서 마스트헤드 · proof 통계(경력 연차 · 0→1 건수 · 인프라) · Now 블록 · 키워드 줄을 삭제했다. 이 블록들의 수치는 화면 · 인쇄 · 메타(OG 이미지 포함) 어디에도 남지 않는다
 
 ### `<About>` (#about)
-- impact 문장 · 통계 3개(경력 N년 자동 계산 등) · 도메인별 연차(`resume.domains`) · 성과 목록
+- impact 문장(인쇄에도 나옴) · "일에 대한 태도" 문단 3개(화면 전용)
+- 통계 · 도메인별 연차 · 성과 카드 · 인쇄 요약 줄은 stage 0에서 삭제
 
 ### `<Experience>` (#experience)
 - `next/dynamic` 으로 로드하는 client 컴포넌트
-- 상단 `<CareerTimeline>`: 연도 축 가로 막대 타임라인(툴팁, legacy 경력 묶음, `TimelineScroller` 가로 스크롤). `now = BUILD_DATE`
-- 고용형태 그룹(`h3`) > `<ol reversed>` 경력 행(`h4` 회사, `<time>` 기간, 요약 · metric · 불릿)
-- `teamKey` 가 같은 경력(FLFI ↔ Rootstone)을 연결선으로 표시
+- 경력은 한 번만 시작일 역순으로 정렬하고, 요약 목록 · 그룹 행 · 인쇄 목록이 모두 그 순서를 쓴다
+- 상단 `<CareerTimeline>`: 모든 폭에서 같은 요약 목록(회사 · `YYYY.MM – YYYY.MM` 또는 `YYYY.MM – 현재`, 줄바꿈 없음) + 범례. md 이상에서는 루트 폭을 `max-w-2xl` 로 묶어 범례도 함께 움직인다. 연도 축 가로 막대(gantt) · 툴팁 · `TimelineScroller` 는 삭제했다
+- 고용형태 그룹(`h3`) > `<ol reversed>` 경력 행: 왼쪽 기간(`<time>` `YYYY.MM – YYYY.MM`, 각 `<time>` 은 줄바꿈 없음, 아래 블록 줄에 `N년 N개월`), `h4` 회사 · 역할 · 요약, 오른쪽 불릿
+- 화면은 첫 불릿만 보이고 나머지는 네이티브 `<details>`("자세히 보기", `common.readMore`) 안에 둔다. 인쇄 목록은 불릿 전체를 출력
+- 같은 팀 표시(FLFI ↔ Rootstone)는 근거가 없어 stage 0에서 삭제했다 (`teamKey` · `sameTeamLabel` 없음)
 - `legacy: true` 경력은 "이전 경력 보기" 토글(`aria-expanded`)로 표시. 인쇄 시에는 전체 경력을 시작일 역순으로 출력
 
 ### `<Projects>` (#projects)
 - 제목 계층: `h2` 섹션 > `h3` 그룹(en 기준 "Live products" · "Closed & internal work", 장식 글리프 ❖/✕는 `aria-hidden`) > `h4` 카드 제목
-- live 그룹: 3열 그리드 카드(status 배지 · 호스트 · 설명 · proof · 스택 · 케이스 스터디/사이트 링크)
+- live 그룹: 3열 그리드 카드(status 배지 · 호스트 · 설명 · 스택 · 케이스 스터디/사이트 링크). proof 박스는 stage 0에서 삭제
 - internal 그룹: 점선 카드(`status: internal | discontinued`)
 - 케이스 스터디가 있으면 `h4` 안의 `<Link>` 와 버튼으로 `/{locale}/projects/{id}/` 연결
 - `featured` 는 쓰지 않는다
 
 ### `<Skills>` (#skills)
-- 대표 스택 목록(`dict.skills.signatures`: `h3` 제목 · 설명 · 연차) + "그 외 익숙한 도구" `<dl>` (`dict.skills.others`: backend · frontend · data · infra)
+- 대표 스택 목록(`dict.skills.signatures`: `h3` 제목 · 설명) + "그 외 익숙한 도구" `<dl>` (`dict.skills.others`: backend · frontend · data · infra)
+- 항목별 연차 표시는 stage 0에서 삭제. 근거가 약한 Terraform · RabbitMQ · Pinecone은 대표 스택 제목에서 "그 외" 줄로 옮겼다
 - `resume.skills` 6개 카테고리는 화면에 직접 나오지 않고 JSON-LD Person `knowsAbout` 에만 쓰인다
 
 ### `<Writing>` (#writing)
 - 글 목록(`<ol>`, `<time>` · `h3` 제목 · 요약) → `/{locale}/writing/{slug}/`
+- `listedWritingIds` 를 쓴다: `listed: false` 글(blue-green)은 빠지고(페이지도 생성하지 않음) `meta.date` 최신순
 
 ### `<Manifesto>` (#manifesto)
 - "작업 방식" 원칙 목록(`h3` 항목)
@@ -85,14 +90,10 @@
 
 ## 상세 페이지
 
-- 프로젝트 케이스 스터디 (`projects/[slug]/page.tsx`): 헤더(eyebrow · h1 · 요약 · 스택) + highlights `<dl>` + 섹션(`h2`). JSON-LD Article · BreadcrumbList
+- 프로젝트 케이스 스터디 (`projects/[slug]/page.tsx`): 헤더(eyebrow · h1 · 요약 · 스택) + highlights `<dl>`(note가 없으면 생략, sm 이상 2열이고 홀수 개면 마지막 칸이 두 열을 차지) + 섹션(`h2`, 문제 · 구현). 수치 `결과` 하이라이트와 `결과` 섹션은 stage 0에서 삭제했다. JSON-LD Article · BreadcrumbList
 - 글 (`writing/[slug]/page.tsx` → `posts/{slug}.tsx` → `<PostLayout>`): 헤더는 페이지 locale, 본문 `lang="ko"`, 비 ko 페이지에 "한국어로 작성됨" 안내. JSON-LD BlogPosting(ko 페이지만) · BreadcrumbList
 
 ## UI · 유틸
-
-### `<Reveal>` + `useReveal()`
-- `as`: `div | section | article | li`, `stagger`
-- IntersectionObserver로 진입 감지 후 `data-visible="true"`. reduced-motion · JS 없음 · 인쇄에서는 CSS가 바로 보이게 한다 ([04](./04-design-system.md))
 
 ### `<ObfuscatedEmail>`
 - Props: `user`, `domain`, `revealLabel`
@@ -102,14 +103,14 @@
 - Person · WebSite · CollectionPage · ItemList · BreadcrumbList · Article · BlogPosting
 
 ### 날짜
-- 별도 컴포넌트 없음. `src/lib/date.ts` 의 `formatYearMonth` · `formatDuration` + `<time dateTime>`
+- 별도 컴포넌트 없음. `src/lib/date.ts` 의 `formatDuration` + `<time dateTime>`
 
-삭제됨 (2026-11, 참조 없음): `SectionHeading` · `Card` · `Chip` · `GradientOrb`. 계획에 있던 `Timeline` · `LocalizedDate` · `Philosophy` 는 만들지 않았다 (`CareerTimeline` · `lib/date` · `Manifesto` 가 대신함).
+삭제됨 (2026-11, 참조 없음): `SectionHeading` · `Card` · `Chip` · `GradientOrb`, stage 0 이후 `Reveal` · `useReveal` · `TimelineScroller` (스크롤 진입 애니메이션은 없다, [04](./04-design-system.md)). 계획에 있던 `Timeline` · `LocalizedDate` · `Philosophy` 는 만들지 않았다 (`CareerTimeline` · `lib/date` · `Manifesto` 가 대신함).
 
 ## 체크리스트
 
 - [ ] 레이아웃 (Nav · LocaleSwitcher · CommandPalette · ThemeToggle · PrintButton · Footer)
 - [ ] 섹션 10종 (Hero · About · Experience · Projects · Skills · Writing · Manifesto · Reading · Interests · Contact)
 - [ ] 상세 페이지 2종 (프로젝트 케이스 스터디 · 글)
-- [ ] UI/유틸 (Reveal · useReveal · ObfuscatedEmail · JsonLd)
+- [ ] UI/유틸 (ObfuscatedEmail · JsonLd)
 - [ ] prop 타입 strict

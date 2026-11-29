@@ -38,10 +38,10 @@ export const localeLabels: Record<Locale, string> = {
 export default {
   nav: { about: '소개', experience: '경력', projects: '프로젝트', skills: '기술', contact: '연락처' },
   hero: {
-    title: '유재영',
-    role: '풀스택 개발자 · 백엔드 중심',
-    tagline: '비즈니스 성장을 주도하는 제품을 만듭니다.',
-    cta: '이력서 다운로드',
+    name: '유재영',
+    role: 'FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자',
+    tagline: 'SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
+    ctaContact: '연락하기',
   },
   // ...
 } as const;
@@ -70,6 +70,7 @@ src/app/
 
 - `[locale]` 은 레이아웃의 `generateStaticParams` 로 `ko/en/zh/ja` 만 생성한다. 그 밖의 값은 `isLocale` 가드에서 `notFound()`.
 - `<html lang>` 은 각 루트 레이아웃이 서버에서 바로 렌더링한다. 클라이언트 스크립트로 바꾸지 않는다.
+- 한국어 줄바꿈: `globals.css` 의 `:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }` 한 곳이 ko 페이지와 다른 locale 글 본문(`lang="ko"`)을 어절 단위로 끊는다. 컴포넌트에 `break-keep` 을 따로 달지 않는다
 
 ### 루트 / 리디렉트 (브라우저 언어 감지)
 
@@ -91,7 +92,7 @@ SEO 보조: hreflang `<link rel="alternate">` 는 `[locale]/layout` 과 프로�
 
 글 본문은 한국어로만 쓴다. 기준값은 `writingLocale = 'ko'` (`src/lib/seo.ts`).
 
-- `/{ko,en,zh,ja}/writing/{slug}/` 4개 변형은 모두 생성한다 (404 없음)
+- 목록에 있는 글(`listedWritingIds`)은 `/{ko,en,zh,ja}/writing/{slug}/` 4개 변형을 모두 생성한다 (404 없음). `listed: false` 글은 어느 locale에도 생성하지 않는다
 - 헤더(eyebrow · 제목 · 요약 · 읽는 시간)는 페이지 locale, 본문 컨테이너는 `lang="ko"`
 - `ko` 가 아닌 페이지는 요약 아래에 `dict.writing.writtenInKorean` 안내문을 보여준다
 - canonical · `og:url` 은 4개 변형 모두 `/ko/writing/{slug}/`. `alternates` 에 canonical만 두므로 hreflang이 없고 `og:locale:alternate` 도 없다. `og:locale` 은 OG 제목·설명이 그 언어라서 페이지 locale을 쓴다

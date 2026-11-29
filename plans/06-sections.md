@@ -8,45 +8,33 @@
 
 **목표**: 3초 안에 "누구이고, 뭘 하는 사람인가"를 인지시킨다.
 
-- H1: **유재영 · Jaeyeong You · Ted Ryu**
-- 직함: **풀스택 개발자 · 백엔드 중심 · 11년차**
-- 태그라인 (ko): "비즈니스 성장을 주도하는 제품을 만듭니다."
-- CTA:
-  - 주: `연락하기` → #contact
-  - 보조: `GitHub` / `LinkedIn` 아이콘 링크
-- 첫 화면 블록(마스트헤드 · 이름 · availability · 역할 · proof · Now)은 `<Reveal>` 없이 렌더링해 hydration 전에도 보인다
+- 포지셔닝: **백엔드 중심**. 주 독자는 국내 프리랜서 의뢰처이고, ko가 기준이다 (en/zh/ja는 구조만 맞춘다)
+- H1: **유재영 · Ted Ryu** (`hero.name` · `hero.altName`)
+- availability 줄: 프리랜서 계약 가능 여부를 먼저 보여 준다 (`resume.availability`). 인쇄에도 나온다
+- 역할 (ko): "FLFI에서 핀테크 플랫폼 테크리드를 맡았던 백엔드 개발자" (FLFI 역할 `Tech Lead · Backend` 가 근거)
+- 태그라인 (ko): "SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다."
+- CTA: `주요 작업 보기` → #projects, `연락하기` → #contact, 퀵링크 heyted.dev · GitHub · LinkedIn
+- 경력 연차 · 건수 같은 수치는 넣지 않는다. 마스트헤드 · proof 통계 · Now · 키워드 줄은 stage 0에서 삭제했다
 
 ## About
 
-**목표**: 3초 안에 핵심 가치제안을 전달. 정성적 내러티브는 별도 서브섹션으로.
+**목표**: 숫자 없이 어떤 일을 해 왔는지 전달한다.
 
-### 상단 — 간결 impact (2~3문장, ko)
-
-> 핀테크 · 블록체인 · SaaS · AI 도메인에서 0→1 서비스를 구축 · 운영해 온 **11년차 풀스택 개발자**입니다. 백엔드 아키텍처와 AWS/Kubernetes 기반 인프라에 강점이 있으며, 최근에는 LLM · RAG · Web3 응용에 집중하고 있습니다.
-
-### 하이라이트 통계 (3개)
-
-- `11년+` 실무 경력 (자동 계산)
-- `0→1` 서비스 구축 6건+
-- `AWS / K8s / Terraform` 운영 인프라
-
-### 하단 서브섹션 — Philosophy / Approach
-
-> 좋은 개발자는 사용자 요구사항과 UX · 비즈니스 목표를 이해하고 해결하는 사람이라 믿습니다. 지표 기반 의사결정과 사용자 피드백 루프를 중시하며, 안정적인 서비스를 위한 클라우드 인프라와 SDLC 구축에 관심이 많습니다.
->
-> 다양한 관점을 중시하고 혁신적인 솔루션으로 시장을 개척하는 팀을 찾고 있습니다. 체계적인 절차를 바탕으로 신속한 의사결정과 실행이 시장에 큰 영향을 미치는 서비스를 만드는 열쇠라고 생각합니다.
-
-`<blockquote>` 스타일 + `~ 200~300자` 내러티브.
+- 상단: `about.impact` 한 문단 (화면 · 인쇄 모두)
+- 하단: "일에 대한 태도" (`about.philosophy1~3`, 화면 전용)
+- 통계 · 도메인 연차 · 성과 카드는 stage 0에서 삭제했다. 출처가 확인된 수치만 나중에 다시 들인다
 
 ## Experience
 
-**표시 순서**: 최신 → 과거
+**표시 순서**: 시작일 최신 → 과거 (고용형태 그룹 안에서도 같은 순서)
 
-### 최신 프리랜서 (합친 묶음)
+각 경력 행은 **기간(날짜 줄 + 재직 기간 줄) · 회사명 · 역할 · 요약 · 불릿 · 스택**. 화면은 첫 불릿만 펼치고 나머지는 "자세히 보기" 안에 둔다. 인쇄는 전부 출력한다.
 
-각 경력 카드는 **회사명 · 기간 · 고용형태 · 역할 · 2~4개 PAR 불릿 · 스택**.
+- 불릿의 `(측정: …)` 도구 표기와 metric 줄, 불릿 문장 안의 수치 절은 stage 0에서 삭제했다. 사실 확인된 수치만 되살린다 (`tests/export.test.ts` 가드가 막는다)
+- 상단 요약 목록(회사 · `YYYY.MM – YYYY.MM|현재`)이 gantt 타임라인을 대신한다. md 이상에서는 폭을 `max-w-2xl` 로 제한한다
+- 같은 팀 표시(FLFI ↔ Rootstone)는 근거가 없어 삭제했다
 
-**CLAUDE.md 페르소나를 따라 PAR 포맷으로 재작성**해야 하는 불릿:
+PAR 포맷으로 다듬을 불릿 (측정 근거가 확인된 것만 수치를 단다):
 
 - 거래소 백엔드 (Rootstone) — 대규모 트래픽, 실시간 매칭, 지갑/출금
 - Ontoh Vision — CCTV(RTSP) → AI → Cloudflare R2 워크플로우
@@ -88,13 +76,15 @@ live 제품 메모:
 
 ## Skills
 
-대표 스택 목록(제목 · 한 줄 설명 · 연차) + "그 외 익숙한 도구" 4줄(backend · frontend · data · infra). 모두 사전(`skills.signatures` · `skills.others`)에서 온다.
+대표 스택 목록(제목 · 한 줄 설명) + "그 외 익숙한 도구" 4줄(backend · frontend · data · infra). 모두 사전(`skills.signatures` · `skills.others`)에서 온다. 연차는 표시하지 않는다.
 
 - `resume.skills` 의 6개 카테고리(Backend · Frontend(+Mobile) · Database · Infra/DevOps · AI/LLM · Blockchain)는 JSON-LD `knowsAbout` 용
 
 ## Writing
 
-글 목록. 본문은 한국어 전용이고 다른 locale은 제목 · 요약만 번역한다 ([02](./02-i18n-strategy.md)).
+글 목록(최신순). 본문은 한국어 전용이고 다른 locale은 제목 · 요약만 번역한다 ([02](./02-i18n-strategy.md)).
+
+- `blue-green` 은 canary/Argo Rollouts 서술을 바로잡을 때까지 unlisted: 페이지를 생성하지 않고 목록 · JSON-LD · sitemap에서도 빠진다 ([09](./09-seo-analytics.md))
 
 ## Manifesto
 
@@ -133,7 +123,7 @@ live 제품 메모:
 - [ ] Hero 카피 4개 언어 버전
 - [ ] About 간결본(2~3문장) 번역
 - [ ] Philosophy 내러티브(200~300자) 번역
-- [ ] Experience 불릿 PAR 재작성 (CLAUDE.md 참조)
+- [ ] Experience 불릿 수치 사실 확인 후 PAR 재작성
 - [ ] Project 한줄 설명 번역
 - [ ] Skills 대표 스택 · 그 외 도구 번역
 - [ ] Contact CTA 번역 + 위치 표기 현지화 (Seoul/首尔/ソウル)

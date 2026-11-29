@@ -40,16 +40,15 @@ jaeyeong94.github.io/
 │  ├─ components/
 │  │  ├─ layout/                    ← Nav · LocaleSwitcher · LocaleRedirect · Footer · ThemeToggle ·
 │  │  │                                ThemeScript · PrintButton · CommandPalette(+Dialog)
-│  │  ├─ sections/                  ← Hero · About · Experience · CareerTimeline · TimelineScroller ·
-│  │  │                                Projects · Skills · Writing · Manifesto · Reading · Interests · Contact
-│  │  ├─ ui/                        ← JsonLd · ObfuscatedEmail · Reveal
+│  │  ├─ sections/                  ← Hero · About · Experience · CareerTimeline · Projects · Skills ·
+│  │  │                                Writing · Manifesto · Reading · Interests · Contact
+│  │  ├─ ui/                        ← JsonLd · ObfuscatedEmail
 │  │  └─ writing/PostLayout.tsx
 │  ├─ content/
 │  │  ├─ resume.ts                  ← 언어 중립 구조 데이터 (ID 기반)
 │  │  ├─ i18n/{index,ko,en,zh,ja}.ts
 │  │  ├─ projects/index.ts          ← 케이스 스터디 본문 (locale별)
 │  │  └─ writing/{index.ts,posts/*.tsx}
-│  ├─ hooks/useReveal.ts
 │  ├─ lib/                          ← date · i18n · og-image · seo · utils
 │  └─ styles/globals.css
 ├─ public/                          ← CNAME · favicon.svg · favicon-32x32.png · apple-touch-icon.png · icon-192/512.png
@@ -66,7 +65,7 @@ jaeyeong94.github.io/
 ├─ playwright.config.ts · vitest.config.mts
 ├─ package.json · pnpm-lock.yaml · .prettierrc · .gitignore
 ├─ README.md
-└─ CLAUDE.md
+└─ CLAUDE.md                        ← 로컬 전용 에이전트 지침 (gitignore, 커밋하지 않음)
 ```
 
 삭제된 항목 (2026-11): `components/ui/{Card,Chip,GradientOrb,SectionHeading}.tsx` (참조 없음), `app/(site)/[locale]/not-found.tsx` (404는 `global-not-found.tsx` 가 담당), `scripts/stabilize-metadata-images.mjs` 와 `postbuild` (OG 이미지가 `og.png` route handler로 바뀜), `public/og-image.png`, `public/.nojekyll` ([07](./07-ci-cd.md) 참조).
