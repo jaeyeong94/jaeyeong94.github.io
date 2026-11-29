@@ -40,7 +40,6 @@ export interface Experience {
   end: DateString | 'present';
   stack: string[];
   url?: string;
-  teamKey?: string;
   legacy?: boolean;
 }
 
@@ -59,8 +58,6 @@ export interface SkillCategory {
 
 export type AvailabilityStatus = 'open' | 'limited' | 'closed';
 
-export type DomainId = 'fullstack' | 'fintech' | 'blockchain' | 'saas' | 'ai';
-
 export type WritingId =
   | 'this-site'
   | 'multi-tenant-saas'
@@ -71,14 +68,12 @@ export interface ResumeData {
   profile: {
     emailUser: string;
     emailDomain: string;
-    careerStart: DateString;
     github: string;
     linkedin: string;
     dio: string;
     freelanceSite: string;
   };
   availability: AvailabilityStatus;
-  domains: Array<{ id: DomainId; years: number }>;
   keywords: string[];
   experiences: Experience[];
   projects: Project[];
@@ -93,20 +88,12 @@ export const resume: ResumeData = {
   profile: {
     emailUser: 'fksak80',
     emailDomain: 'gmail.com',
-    careerStart: '2012-12',
     github: 'https://github.com/jaeyeong94',
     linkedin: 'https://linkedin.com/in/jae-yeong-you',
     dio: 'https://crew.dio.so',
     freelanceSite: 'https://heyted.dev',
   },
   availability: 'open',
-  domains: [
-    { id: 'fullstack', years: 11 },
-    { id: 'fintech', years: 6 },
-    { id: 'saas', years: 5 },
-    { id: 'blockchain', years: 3 },
-    { id: 'ai', years: 2 },
-  ],
   keywords: ['RAG', 'Multi-tenancy', 'Kubernetes', 'Web3', 'NestJS', 'Event-driven'],
   writingIds: ['this-site', 'multi-tenant-saas', 'agent-orchestration', 'blue-green'],
   books: [
@@ -150,7 +137,6 @@ export const resume: ResumeData = {
       end: 'present',
       stack: ['Node.js', 'Electron', 'PostgreSQL', 'Redis', 'WebSocket'],
       url: 'https://rootstone.io',
-      teamKey: 'flfi-rootstone',
     },
     {
       id: 'onto',
@@ -197,7 +183,6 @@ export const resume: ResumeData = {
         'Ethers.js',
         'OKX Broker API',
       ],
-      teamKey: 'flfi-rootstone',
     },
     {
       id: 'aligo',
@@ -343,12 +328,4 @@ export function monthsBetween(start: DateString, end: DateString | 'present', no
     (endDate.getFullYear() - startDate.getFullYear()) * 12 +
     (endDate.getMonth() - startDate.getMonth())
   );
-}
-
-export function totalCareerMonths(careerStart: DateString, now = BUILD_DATE) {
-  return monthsBetween(careerStart, 'present', now);
-}
-
-export function yearsFromMonths(months: number) {
-  return Math.floor(months / 12);
 }

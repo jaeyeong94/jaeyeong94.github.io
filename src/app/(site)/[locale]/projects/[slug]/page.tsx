@@ -167,7 +167,7 @@ export default async function ProjectCaseStudyPage({
                   </a>
                 ) : null}
               </div>
-              <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
+              <dl className="mt-5 grid gap-3 sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2">
                 {content.highlights.map((highlight) => (
                   <div
                     key={highlight.label}
@@ -179,7 +179,9 @@ export default async function ProjectCaseStudyPage({
                     <dd className="mt-2 text-base font-semibold leading-snug text-fg">
                       {highlight.value}
                     </dd>
-                    <p className="mt-2 text-sm leading-relaxed text-fg-muted">{highlight.note}</p>
+                    {highlight.note ? (
+                      <p className="mt-2 text-sm leading-relaxed text-fg-muted">{highlight.note}</p>
+                    ) : null}
                   </div>
                 ))}
               </dl>
@@ -188,7 +190,7 @@ export default async function ProjectCaseStudyPage({
 
           <div className="mt-14 max-w-readable space-y-10">
             {content.sections.map((section) => (
-              <section key={section.title} className="border-t border-border pt-8">
+              <section key={section.title} className="border-t border-border pt-8 first:border-t-0 first:pt-0">
                 <h2 className="text-xl font-semibold tracking-tight text-fg md:text-2xl">
                   {section.title}
                 </h2>

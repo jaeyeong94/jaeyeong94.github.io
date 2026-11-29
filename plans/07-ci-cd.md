@@ -5,7 +5,7 @@
 기준 파일은 `.github/workflows/nextjs.yml` · `.github/dependabot.yml` 이다. 아래 "초기 계획" 두 절은 기록용이다.
 
 - **트리거**: `push`(main) · `pull_request`(main) · `schedule`(`0 3 1 * *`, 매월 1일 03:00 UTC) · `workflow_dispatch`
-  - schedule은 빌드 시점 값(경력 연차 · © · 재직 기간 · 홈 4개 URL의 sitemap `lastModified`)을 갱신하려고 둔다 ([03](./03-content-model.md) 시간 기준)
+  - schedule은 빌드 시점 값(© · 재직 기간 · 홈 4개 URL의 sitemap `lastModified`)을 갱신하려고 둔다 ([03](./03-content-model.md) 시간 기준)
   - GitHub는 공개 저장소에서 60일 동안 저장소 활동이 없으면 scheduled workflow를 자동으로 끈다. 오래 커밋이 없으면 월간 재빌드가 조용히 멈출 수 있으니 Actions 탭에서 다시 켠다
 - **build job** (Node 24): checkout → `pnpm/action-setup@v6` (버전은 `packageManager` 의 `pnpm@9.15.0`) → `setup-node@v7` (`cache: pnpm`) → `pnpm install --frozen-lockfile` → `pnpm lint && pnpm typecheck && pnpm check:i18n` → `pnpm build` (`NEXT_PUBLIC_SITE_URL=https://jaeyeong.me`) → `pnpm check:bundle` → `pnpm test:smoke` → Playwright chromium 설치 → `pnpm test:e2e:smoke` → `upload-pages-artifact@v5` (`./out`)
 - **PR 실행**: 위 품질 게이트까지만 돈다. artifact 업로드 step과 deploy job은 `if: github.event_name != 'pull_request'` 라 PR에서는 배포하지 않는다. 시각 회귀(`test:e2e:visual`)는 CI에서 돌지 않는다 (macOS 로컬 전용)

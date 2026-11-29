@@ -65,42 +65,26 @@
 
 - **단일 페이지 스크롤** (랜딩형) + sticky nav
 - Hero 는 고정 높이 없이 `pb-16 pt-24 md:pb-20 md:pt-28`, 이후 섹션도 자연 높이
-- 경력 섹션은 좌측 타임라인 dot + 우측 카드 (md 이상), 모바일은 단일 컬럼
+- 경력 섹션은 상단 요약 목록 + 행마다 좌측 기간 레일 · 가운데 회사/요약 · 우측 불릿 (lg 이상 3열, md 2열), 모바일은 단일 컬럼
 
 ## 장식 요소
 
 별도 UI 원자 컴포넌트(Card · Chip · GradientOrb)는 없다 (2026-11 삭제). 카드와 칩은 각 섹션에서 Tailwind 클래스로 직접 쓴다 (예: `rounded-2xl border border-border bg-surface`, `rounded-full border px-2.5 py-1 font-mono text-[0.65rem]`). 배경의 볼륨감은 `body` 의 `radial-gradient` (accent-1/2 저알파) 가 맡는다.
 
-## 모션 (CSS + IntersectionObserver)
+## 모션
 
-외부 의존성 없이 경량으로 처리.
+스크롤 진입 애니메이션은 없다. 2026-11 stage 0에서 `<Reveal>` · `useReveal` · `.reveal` / `.reveal-stagger` 규칙을 삭제했다. 모든 섹션이 hydration 전 정적 HTML 그대로 보이고, 인쇄에서 따로 펼칠 것도 없다.
 
-```css
-/* globals.css, @layer utilities */
-.reveal { opacity: 0; transform: translateY(24px);
-  transition: opacity .45s ease, transform .45s cubic-bezier(0.16, 1, 0.3, 1); }
-.reveal[data-visible='true'] { opacity: 1; transform: none; }
-.reveal-stagger > * { transition-delay: calc(var(--i, 0) * 60ms); }
-/* useReveal은 JS 없이 돌지 않으므로 JS가 없으면 바로 보이게 */
-@media (scripting: none) { .reveal { opacity: 1; transform: none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-```
-
-- `src/hooks/useReveal.ts`: IntersectionObserver(`threshold: 0.1`, `rootMargin: '-5% 0px'`)가 처음 교차할 때 `data-visible="true"` 를 붙이고 disconnect. `<Reveal as=…>` 가 이 훅을 감싼다
-- 기본 패턴: 섹션 진입 시 24px 슬라이드업 + fade. 스태거는 `--i` 로 60ms 간격
-- Hero의 첫 화면 블록(마스트헤드 · H1 · availability · 역할/태그라인 · proof · Now)은 `<Reveal>` 을 쓰지 않는다. hydration 전에도 정적 HTML 그대로 보이게 하기 위해서다. 키워드 · CTA · 퀵링크는 Reveal 유지
-- 인쇄 시 `.reveal` 은 강제로 보인다 (아래)
+- 남은 모션은 hover 전환(색 · translate)과 커맨드 팔레트 열림/닫힘 애니메이션뿐이다
+- `prefers-reduced-motion: reduce` 에서는 smooth scroll과 커맨드 팔레트 애니메이션을 끈다
 
 ## 반응형 브레이크포인트
 
 Tailwind 기본값 사용 (sm 640, md 768, lg 1024, xl 1280).
 
 - Nav: `< 1280` (xl 미만) 햄버거, `≥ 1280` 인라인 메뉴. en 라벨이 768 · 1024px에서 헤더 콘텐츠 폭을 넘쳤기 때문 (ko · zh · ja도 같은 기준)
-- `< 768`: 타임라인 단일 컬럼, hero 1단
-- `768 ~ 1024`: 타임라인 2단 (dot + card), hero 2단
+- `< 768`: 경력 행 단일 컬럼
+- `768 ~ 1024`: 경력 행 2열 (기간 레일 + 본문, 불릿은 본문 아래)
 - `> 1024`: 최대 레이아웃, 여백 확장
 
 ## 인쇄 스타일
@@ -110,7 +94,8 @@ Tailwind 기본값 사용 (sm 640, md 768, lg 1024, xl 1280).
 - `:root`, `:root[data-theme='dark']`, `:root:not([data-theme='light'])` 에 light 토큰 10개 전부와 `color-scheme: light` 를 다시 선언한다. 마지막 셀렉터는 `prefers-color-scheme: dark` 블록과 특이도가 같고 파일 뒤쪽에 있어서 이긴다. 그래서 다크 테마에서 인쇄해도 light 팔레트로 나온다
 - `@page { margin: 12mm }`, `body` 흰 배경 · 검정 글자 · `10.5pt`, 배경 그라데이션 제거
 - `.no-print` · `.resume-print-hidden` · `.resume-print-trim` 숨김, `.resume-print-only` 표시
-- `.reveal` 강제 표시, 링크는 색 상속 · 밑줄 없음 (href 덧붙이지 않음)
+- 링크는 색 상속 · 밑줄 없음 (href 덧붙이지 않음)
+- 화면에서 지운 항목(연차 · 통계 · metric · 측정 도구 표기)은 인쇄에도 없다. 화면의 "자세히 보기" 안 불릿은 인쇄에서 모두 펼친다
 - 섹션 여백 · Experience 그리드 · Projects 2열 등 인쇄 전용 압축 규칙
 - 실제 출력 확인: `pnpm qa:print` (README)
 
@@ -136,7 +121,6 @@ Tailwind 기본값 사용 (sm 640, md 768, lg 1024, xl 1280).
 - [ ] sans / mono 시스템 폰트 스택 + ja · zh `:lang()` 덮어쓰기
 - [ ] CSS variables 정의
 - [ ] Tailwind theme extend (accent-1/2, 스페이싱)
-- [ ] useReveal 훅 + `.reveal` 유틸 클래스
 - [ ] prefers-reduced-motion 대응
 - [ ] 인쇄 스타일 (이력서 PDF 저장용 최적화)
 - [ ] 시맨틱 태그(time/article/address) 적용 확인

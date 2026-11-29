@@ -49,7 +49,6 @@ function createItemList(name: string, items: ItemListEntry[]) {
   return {
     '@type': 'ItemList',
     name,
-    itemListOrder: 'https://schema.org/ItemListOrderAscending',
     numberOfItems: items.length,
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',

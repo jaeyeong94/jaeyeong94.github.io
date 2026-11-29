@@ -101,6 +101,11 @@ body {
   }
 }
 
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* The base stack lists Korean fonts first, so ja/zh pages would render kana/hanzi with Korean glyphs. */
 body:lang(ja),
 [lang]:lang(ja) {
@@ -143,27 +148,6 @@ body:lang(zh),
     transform: translateY(0);
     outline: 2px solid oklch(var(--accent-ring));
     outline-offset: 2px;
-  }
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-      opacity 0.45s ease,
-      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal[data-visible='true'] {
-    opacity: 1;
-    transform: none;
-  }
-  .reveal-stagger > * {
-    transition-delay: calc(var(--i, 0) * 60ms);
-  }
-  /* useReveal never runs without JS, so keep revealed content visible. */
-  @media (scripting: none) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-    }
   }
   /* Below xl the inline nav is hidden and the menu toggle needs JS, so show the mobile nav. */
   @media (scripting: none) and (max-width: 1279.98px) {
@@ -252,11 +236,6 @@ body:lang(zh),
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .cmdk-overlay,
   .cmdk-content {
     animation: none !important;
@@ -307,11 +286,6 @@ body:lang(zh),
     font-size: 10.5pt;
     line-height: 1.45;
   }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
   .section-frame {
     max-width: none !important;
     padding-left: 0 !important;
@@ -359,12 +333,6 @@ body:lang(zh),
     border: 0 !important;
     background: transparent !important;
     padding: 0 !important;
-  }
-  .resume-experience-metric {
-    margin-top: 0.15rem !important;
-    color: #4b5563 !important;
-    font-size: 8pt !important;
-    letter-spacing: 0.04em !important;
   }
   .resume-skill-row {
     padding-top: 0.45rem !important;

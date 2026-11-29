@@ -5,7 +5,6 @@ import { getDictionary } from '@/content/i18n';
 export const meta = {
   slug: 'agent-orchestration',
   date: '2026-06-05',
-  readTimeMin: 10,
 };
 
 export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
@@ -18,7 +17,6 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
       title={dict.writing.items['agent-orchestration'].title}
       summary={dict.writing.items['agent-orchestration'].summary}
       date={meta.date}
-      readTimeMin={meta.readTimeMin}
     >
       <p>
         미국 보험사의 백오피스 업무를 LLM 에이전트로 분해하는 프로젝트를 진행 중입니다. &ldquo;단일
@@ -86,7 +84,7 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
       <p>
         &ldquo;LLM 출력 결과를 원장(ledger) 에 즉시 반영하지 않는다&rdquo; 가 핵심 원칙입니다. 모든
         쓰기 작업은 먼저 <em>제안 상태(proposal)</em> 로 기록되고, 명시적 커밋 단계에서만 최종
-        테이블로 옮겨집니다. 커밋 후에도 이전 상태의 스냅샷을 N일 보관합니다.
+        테이블로 옮겨집니다. 커밋 후에도 이전 상태의 스냅샷을 보관합니다.
       </p>
       <p>
         에이전트가 의도와 다르게 동작했다고 판명되면 스냅샷으로 한 번에 되돌릴 수 있고, 무엇이 잘못

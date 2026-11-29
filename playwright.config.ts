@@ -14,5 +14,7 @@ export default defineConfig({
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Without this Playwright SIGKILLs the server's process group on teardown.
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
   },
 });

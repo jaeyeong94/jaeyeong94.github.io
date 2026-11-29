@@ -4,7 +4,6 @@ import type { Dictionary } from '@/content/i18n';
 import { hasProjectCaseStudy } from '@/content/projects';
 import { resume, type Project } from '@/content/resume';
 import type { Locale } from '@/lib/i18n';
-import { Reveal } from '@/components/ui/Reveal';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -22,7 +21,7 @@ export function Projects({ dict, locale }: Props) {
       aria-labelledby="projects-heading"
       className="resume-print-hidden section-frame section-pad relative scroll-mt-24"
     >
-      <Reveal>
+      <div>
         <div className="flex items-center gap-4">
           <span className="font-mono text-sm text-fg-subtle">03</span>
           <span className="h-px flex-1 bg-border" />
@@ -39,25 +38,23 @@ export function Projects({ dict, locale }: Props) {
         <p className="mt-3 max-w-2xl text-sm text-fg-muted md:text-base">
           {dict.projects.description}
         </p>
-      </Reveal>
+      </div>
 
       {/* Live — equal grid */}
       <div className="mt-12">
-        <Reveal>
-          <div className="mb-5">
-            <h3 className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
-              <span aria-hidden>❖</span> {dict.projects.publicGroup}
-            </h3>
-            <p className="mt-1.5 text-sm text-fg-muted">
-              {dict.projects.publicGroupDesc}
-            </p>
-          </div>
-        </Reveal>
+        <div className="mb-5">
+          <h3 className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
+            <span aria-hidden>❖</span> {dict.projects.publicGroup}
+          </h3>
+          <p className="mt-1.5 text-sm text-fg-muted">
+            {dict.projects.publicGroupDesc}
+          </p>
+        </div>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {live.map((p) => (
-            <Reveal key={p.id} as="li">
+            <li key={p.id}>
               <LiveProjectCard project={p} dict={dict} locale={locale} />
-            </Reveal>
+            </li>
           ))}
         </ul>
       </div>
@@ -65,16 +62,14 @@ export function Projects({ dict, locale }: Props) {
       {/* Internal / discontinued */}
       {others.length > 0 && (
         <div className="mt-16">
-          <Reveal>
-            <h3 className="mb-5 text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
-              <span aria-hidden>✕</span> {dict.projects.internalGroup}
-            </h3>
-          </Reveal>
+          <h3 className="mb-5 text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
+            <span aria-hidden>✕</span> {dict.projects.internalGroup}
+          </h3>
           <ul className="grid gap-4 md:grid-cols-2">
             {others.map((p) => (
-              <Reveal key={p.id} as="li">
+              <li key={p.id}>
                 <InternalProjectCard project={p} dict={dict} locale={locale} />
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
@@ -147,11 +142,6 @@ function LiveProjectCard({
         ) : null}
       </div>
       <p className="mt-3 flex-1 text-sm leading-relaxed text-fg-muted">{item.desc}</p>
-      <div className="mt-4 rounded-2xl border border-accent-1/15 bg-accent-1/5 px-4 py-3">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-accent-1">
-          {item.proof}
-        </p>
-      </div>
       <p className="mt-5 font-mono text-xs text-fg-subtle">{project.stack.join(' · ')}</p>
       <div className="resume-print-hidden mt-4 flex flex-wrap gap-2">
         {caseStudyHref ? (
@@ -203,11 +193,6 @@ function InternalProjectCard({
         </span>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-fg-muted">{item.desc}</p>
-      <div className="mt-4 rounded-2xl border border-dashed border-border bg-surface/70 px-4 py-3">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-fg-subtle">
-          {item.proof}
-        </p>
-      </div>
       <p className="mt-4 font-mono text-xs text-fg-subtle">{project.stack.join(' · ')}</p>
       {caseStudyHref ? (
         <div className="resume-print-hidden mt-4 flex flex-wrap gap-2">

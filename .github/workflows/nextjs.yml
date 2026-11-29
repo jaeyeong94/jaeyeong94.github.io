@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: ["main"]
   schedule:
-    # Monthly rebuild refreshes build-time values (career years, ©, present durations, sitemap).
+    # Monthly rebuild refreshes build-time values (©, present durations, sitemap).
     - cron: "0 3 1 * *"
   workflow_dispatch:
 

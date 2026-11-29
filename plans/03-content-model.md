@@ -23,7 +23,6 @@ export type ProjectStatus = 'live' | 'discontinued' | 'internal';
 export type SkillCategoryId = 'backend' | 'frontend' | 'db' | 'infra' | 'ai' | 'blockchain';
 export type InterestId = 'infra' | 'ai' | 'blockchain' | 'network';
 export type AvailabilityStatus = 'open' | 'limited' | 'closed';
-export type DomainId = 'fullstack' | 'fintech' | 'blockchain' | 'saas' | 'ai';
 export type WritingId = 'this-site' | 'multi-tenant-saas' | 'agent-orchestration' | 'blue-green';
 
 export interface Experience {
@@ -34,7 +33,6 @@ export interface Experience {
   end: DateString | 'present';
   stack: string[];
   url?: string;
-  teamKey?: string;               // 같은 팀 경력을 타임라인에서 연결 ('flfi-rootstone')
   legacy?: boolean;               // 기본 숨김, "이전 경력 보기" 토글로 표시
 }
 
@@ -55,15 +53,13 @@ export interface ResumeData {
   profile: {
     emailUser: string;            // ObfuscatedEmail 로 렌더링
     emailDomain: string;
-    careerStart: DateString;      // '2012-12', 경력 연차 자동 계산 기준
     github: string;
     linkedin: string;
     dio: string;
     freelanceSite: string;
   };
   availability: AvailabilityStatus;
-  domains: Array<{ id: DomainId; years: number }>;
-  keywords: string[];             // Hero 키워드 + 메타 keywords
+  keywords: string[];             // 메타 keywords 전용 (화면에는 나오지 않음)
   experiences: Experience[];
   projects: Project[];
   skills: SkillCategory[];
@@ -74,9 +70,13 @@ export interface ResumeData {
 }
 ```
 
-- 회사명 · 요약 · 불릿 · 프로젝트 설명 같은 문장은 사전에 있다: `experience.items[id]` (`company` · `summary` · `metric` · `bullets` …), `projects.items[id]` (`title` · `desc` · `proof`), `writing.items[slug]` (`title` · `summary` · `date`).
-- 케이스 스터디: `src/content/projects/index.ts` 의 `projectCaseStudies` (`randibot` · `momentir` · `flfi-lending`). 항목마다 `updatedAt` 과 `content: Record<Locale, { eyebrow, summary, highlights[], sections[] }>`.
-- 글: `src/content/writing/index.ts` 의 `writingPosts: Record<WritingId, { Component, meta: { slug, date, readTimeMin } }>`. 본문은 `posts/{slug}.tsx` (ko 전용, [02](./02-i18n-strategy.md) 참조).
+- 회사명 · 요약 · 불릿 · 프로젝트 설명 같은 문장은 사전에 있다: `experience.items[id]` (`company` · `summary` · `bullets`), `projects.items[id]` (`title` · `desc`), `writing.items[slug]` (`title` · `summary` · `date`).
+- 2026-11 stage 0에서 출처 없는 수치를 지우며 다음을 삭제했다: `profile.careerStart` · `domains` · `DomainId`, `totalCareerMonths` · `yearsFromMonths` · `formatYearMonth`, 사전의 `experience.items.*.metric` · `projects.items.*.proof` · `skills.signatures[].years`, `hero` 의 masthead · proof · Now · keywords 키, `about` 의 통계 · 도메인 연차 · 성과 키. 경력 불릿의 `(측정: …)` 도구 표기도 4개 언어에서 지웠다. 새 수치는 넣지 않았다
+- 같은 stage 0에서 경력 불릿과 케이스 스터디의 수치 절을 4개 언어에서 지웠다. 케이스 스터디의 `결과` 하이라이트와 수치 문단도 지웠고, 이어서 일부 성과 문장(fact-sheet E49–E54)과 `결과` 섹션을 세 케이스 스터디 모두에서 지웠다(섹션은 문제 · 구현 두 개). 같은 팀 관계(`teamKey` · `common.sameTeamLabel`)도 근거가 없어 지웠다. 지운 원문과 유입 커밋은 비공개 `docs/fact-sheet.md` E에 있고, 사실이 확인된 것만 되살린다
+- `skills.others` 는 `infra` 에 Terraform · RabbitMQ, `data` 에 Pinecone 이 추가됐다 (대표 스택 제목에서 내린 항목)
+- 케이스 스터디: `src/content/projects/index.ts` 의 `projectCaseStudies` (`randibot` · `momentir` · `flfi-lending`). 항목마다 `updatedAt` 과 `content: Record<Locale, { eyebrow, summary, highlights[], sections[] }>`. 하이라이트의 `note` 는 선택 항목이다.
+- 글: `src/content/writing/index.ts` 의 `writingPosts: Record<WritingId, { Component, meta: { slug, date }, listed? }>`. 본문은 `posts/{slug}.tsx` (ko 전용, [02](./02-i18n-strategy.md) 참조).
+- `listed: false` 인 글(현재 `blue-green`)은 페이지와 OG 이미지를 생성하지 않고 목록 · 홈 JSON-LD · sitemap에서도 빠진다. 본문 파일과 사전 항목은 남는다(사전은 모든 페이지의 RSC payload에 실리므로 제목 · 요약에 수치를 두지 않는다). 생성 · 목록 순서는 `listedWritingIds` (`resume.writingIds` 에서 unlisted를 빼고 `meta.date` 최신순)
 
 ## 시간 기준 (BUILD_DATE / BUILD_MONTH)
 
@@ -85,25 +85,25 @@ export interface ResumeData {
 - `next.config.ts` 의 `env.BUILD_TIME = new Date().toISOString()` 이 서버 · 클라이언트 번들에 같은 값으로 인라인된다
 - `src/lib/date.ts`: `BUILD_MONTH = (BUILD_TIME || 현재 ISO).slice(0, 7)` (UTC 연-월), `BUILD_DATE = parseDate(BUILD_MONTH)` (그 달 1일, 로컬 시간)
 - UTC 연-월만 읽으므로 SSR과 hydration 결과가 방문자 타임존과 관계없이 같다
-- 사용처: `monthsBetween` · `totalCareerMonths` 의 기본 `now`, `CareerTimeline` 의 `now`, `Experience` 의 `present` 종료 `<time dateTime>`
-- Hero 마스트헤드 연도와 Footer `©` 연도는 서버 컴포넌트의 `new Date()`, 홈 4개 URL의 sitemap `lastModified` 는 `BUILD_TIME` 을 직접 읽는다. 셋 다 결국 빌드 시점 값이다
-- 그래서 경력 연차 · 재직 기간 · ©는 재빌드해야 바뀐다. 월 1회 schedule 빌드가 이를 갱신한다 ([07](./07-ci-cd.md))
+- 사용처: `monthsBetween` 의 기본 `now`, `Experience` 의 `present` 종료 `<time dateTime>`
+- Footer `©` 연도는 서버 컴포넌트의 `new Date()`, 홈 4개 URL의 sitemap `lastModified` 는 `BUILD_TIME` 을 직접 읽는다. 둘 다 결국 빌드 시점 값이다
+- 그래서 재직 기간 · ©는 재빌드해야 바뀐다. 월 1회 schedule 빌드가 이를 갱신한다 ([07](./07-ci-cd.md))
 
 ## 실제 데이터 매핑 (원본 → ID)
 
 ### Experiences (`resume.experiences` 배열 순서)
 
-UI는 이 순서를 유지한 채 `type` 별(freelance → fulltime → contract)로 묶는다.
+UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime → contract)로 묶는다. 요약 목록 · 그룹 행 · 인쇄 목록이 같은 정렬을 쓴다.
 
 | ID | 회사 (ko 사전) | 기간 | 타입 | 비고 |
 |----|------|------|------|------|
 | `dio` | DIO 플랫폼 프리랜서 | 2023-11 ~ present | freelance | |
 | `masblue` | Masblue (masblue.studio) | 2026-02 ~ present | freelance | |
-| `rootstone` | Rootstone | 2023-11 ~ present | freelance | `teamKey: flfi-rootstone` |
+| `rootstone` | Rootstone | 2023-11 ~ present | freelance | |
 | `onto` | 주식회사 온토 (Ontoh Vision) | 2026-01 ~ 2026-04 | freelance | |
 | `dssolve` | 주식회사 디에스솔브 | 2024-02 ~ 2024-09 | freelance | |
 | `miso` | Miso Inc. | 2023-06 ~ 2023-09 | fulltime | |
-| `flfi` | 주식회사 플피 (FLFI) | 2021-04 ~ 2023-11 | fulltime | `teamKey: flfi-rootstone` |
+| `flfi` | 주식회사 플피 (FLFI) | 2021-04 ~ 2023-11 | fulltime | |
 | `aligo` | (주)알리는사람들 (ALIGO) | 2019-08 ~ 2021-04 | fulltime | |
 | `studio-bloom` | 주식회사 스튜디오블룸 | 2017-02 ~ 2019-04 | fulltime | `legacy` |
 | `ninefive` | 나인파이브주식회사 | 2016-09 ~ 2016-11 | fulltime | `legacy` |
@@ -175,8 +175,8 @@ UI는 이 순서를 유지한 채 `type` 별(freelance → fulltime → contract
 ## 체크리스트
 
 - [ ] `resume.ts` 타입 정의 및 데이터 입력
-- [ ] i18n 키 규칙: `experience.items.{id}.*`, `projects.items.{id}.{title,desc,proof}`, `writing.items.{slug}.*`
-- [ ] 날짜 문자열 파서/포매터 유틸 + 경력 개월 자동 계산(`careerStart` 기준, `BUILD_DATE` 시점)
+- [ ] i18n 키 규칙: `experience.items.{id}.*`, `projects.items.{id}.{title,desc}`, `writing.items.{slug}.*`
+- [ ] 날짜 문자열 파서/포매터 유틸 + 경력별 개월 계산(`monthsBetween`, `BUILD_DATE` 시점)
 - [ ] `present` 케이스 처리
 - [ ] 오래된 Experience 는 `legacy: true` (기본 숨김 + 토글). 비공개 항목은 저장소에 넣지 않음 (`docs/` 에만)
 - [ ] 경력/프로젝트 중복 노출 규칙 적용

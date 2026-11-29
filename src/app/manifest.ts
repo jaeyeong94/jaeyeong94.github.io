@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { getDictionary } from '@/content/i18n';
 
 export const dynamic = 'force-static';
 
@@ -6,8 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Ted Ryu · Portfolio',
     short_name: 'Ted Ryu',
-    description:
-      'Portfolio for Jaeyeong You (Ted Ryu), a backend-first full-stack developer building 0→1 SaaS, AI orchestration, and fintech systems.',
+    description: getDictionary('en').meta.description,
     start_url: '/',
     display: 'standalone',
     background_color: '#0b0f16',
