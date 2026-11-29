@@ -40,9 +40,9 @@ PAR 포맷으로 다듬을 불릿 (측정 근거가 확인된 것만 수치를 �
 
 - 거래소 백엔드 (Rootstone) — 대규모 트래픽, 실시간 매칭, 지갑/출금
 - Ontoh Vision — CCTV(RTSP) → AI → Cloudflare R2 워크플로우
-- FLFI Tech Lead — 팀 리딩 · NestJS + Vue 3 + K8s · Lambda@Edge CDN
-- Aligo — PHP → Node.js 마이그레이션, 알림톡/카카오톡 API 개발
-- Momentir — LLM 기반 노트 요약 + 일정 자동 등록 플로우
+- FLFI Tech Lead — 팀 리딩 · NestJS + Vue 3 · EC2 + ALB + Auto Scaling Blue-Green(설계 · 구축 · 운영) · Lambda@Edge CDN
+- Aligo — PHP 비즈메시징 발송 서버, 알림톡/카카오톡 API 개발 (스택은 PHP뿐)
+- Momentir — LLM 기반 노트 요약 + 일정 자동 등록 플로우 (설계사 승인 단계는 없다)
 - Randibot — RCMS/K-Startup 스크래핑 ETL 파이프라인 · 멀티테넌시
 - FLFI Exchange — OKX Broker API 파생상품 거래소
 
@@ -53,7 +53,7 @@ PAR 포맷으로 다듬을 불릿 (측정 근거가 확인된 것만 수치를 �
 두 그룹으로 나눈다. 제목 계층은 `h2` 섹션 > `h3` 그룹 > `h4` 카드.
 
 - **live** (`status: 'live'`, 공개 URL): Momentir · Randibot · Nursevillage
-- **closed & internal** (`status: 'internal' | 'discontinued'`): FLFI 파생 거래소 · FLFI 핀테크 플랫폼 · Ontoh Vision · Rootstone Trading
+- **closed & internal** (`status: 'internal' | 'discontinued'`): FLFI 파생 거래소 · FLFI 핀테크 플랫폼 · Ontoh Vision · Rootstone Trading. 모두 `internal` 이다 (FLFI 거래소의 종료 여부는 확인하지 못해 `discontinued` 를 쓰지 않는다)
 - 케이스 스터디 상세 페이지: Randibot · Momentir · FLFI 핀테크 플랫폼 (`/{locale}/projects/{id}/`)
 - 스택 표기는 `resume.ts` 가 기준이다 (아래 제품별 메모와 다를 수 있음)
 
@@ -72,9 +72,9 @@ live 제품 메모:
 - 한줄: "LLM 기반 고객 노트 요약과 일정 자동 등록 플로우로 설계사의 운영 공수를 절감한 CRM"
 
 ### Nursevillage (nursevillage.com)
-- 간호사 커뮤니티 플랫폼 (iOS/Android)
+- 간호사 커뮤니티 플랫폼 (iOS/Android), DIO 프로젝트
 - 스택: Next.js · React Native
-- 한줄: "위치 기반 커뮤니티 + 컬렉션 통계 대시보드를 제공하는 소셜 앱"
+- 한줄: "간호사 커뮤니티 iOS/Android 앱. DIO 프로젝트로 개발." (위치 기반 피드 · 컬렉션 통계는 다른 프로젝트의 서술이라 지웠다)
 
 ## Skills
 

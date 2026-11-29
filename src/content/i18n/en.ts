@@ -71,7 +71,7 @@ const dict: Dictionary = {
     sectionTitle: 'About',
     eyebrow: 'About',
     impact:
-      'I have spent most of my career turning rough product ideas into systems people can actually use and teams can keep operating. Across fintech, blockchain, SaaS, and AI, the pattern has been the same: reduce complexity, shorten the distance from prototype to production, and leave the system steadier than I found it.',
+      'I have spent most of my career turning rough product ideas into systems people can actually use and teams can keep operating. Across fintech, blockchain, SaaS, and AI, the pattern has been the same: reduce complexity and shorten the distance from prototype to production.',
     philosophyTitle: 'What I care about',
     philosophy1:
       'The resume carries the numbers, but I care more about the structure underneath them. I keep returning to release pipelines that can be rolled back without panic, payment and settlement flows that stay consistent under failure, and operator-facing tools that still leave room for human judgment when the stakes are real.',
@@ -152,7 +152,7 @@ const dict: Dictionary = {
         bullets: [
           '(Woo-Yeon-Hee) Modeled the matching, checkout, and auto-settlement flow as a state machine with event sourcing.',
           '(Linker) Combined Toss PG and Kakao AlimTalk via an outbox pattern.',
-          '(Momentir) Designed an LLM pipeline that summarizes client notes and extracts follow-up schedules. Structured outputs flow through an agent-approval UI so nothing slips past CRM.',
+          '(Momentir) Designed a pipeline where an LLM summarizes client notes, organizes client schedules, and registers them in the scheduler automatically.',
           '(Hidden Gem) Built a PostGIS + Redis location / category feed backend.',
           '(Randibot) Built the backend MVP — RCMS / K-Startup scraping ETL + multi-tenant (tenancyId = workspaceId) architecture so onboarding a new agency is a config change.',
         ],
@@ -180,8 +180,8 @@ const dict: Dictionary = {
         company: 'FLFI',
         summary: 'Led the backend and deployment redesign of a fintech platform',
         bullets: [
-          'Backend Tech Lead — re-cut the NestJS backend, Vue 3 frontend, and AWS infra along coherent domain boundaries. Drove sprint-velocity and deploy-frequency improvements alongside code-review culture.',
-          'Built a zero-downtime blue-green pipeline on EKS with Karpenter, ArgoCD, and Helm.',
+          'Backend Tech Lead — re-cut the NestJS backend, Vue 3 frontend, and AWS infra along coherent domain boundaries and established a code-review culture.',
+          'Designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling, with GitHub Actions CI/CD.',
           'Designed a Lambda@Edge + CloudFront image CDN.',
           'Delivered an end-to-end Blockchain DApp in ethers.js — MetaMask login, tx signing, token balance lookups.',
         ],
@@ -191,7 +191,7 @@ const dict: Dictionary = {
         summary: 'Operated business messaging APIs and queue infrastructure',
         bullets: [
           'Operated a Vanilla PHP 7 business-messaging dispatch API and server. Per-customer queues + weighted round-robin improved fairness; retries use exponential backoff on isolated queues to spread load.',
-          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. A shared template and approval-status dashboard reduced integration effort for downstream vendors and cut CX back-office workload.',
+          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. A shared dashboard for templates and their review status reduced integration effort for downstream vendors and cut CX back-office workload.',
         ],
       },
       'studio-bloom': {
@@ -246,7 +246,7 @@ const dict: Dictionary = {
       nursevillage: {
         title: 'Nursevillage',
         desc:
-          'iOS/Android community app for nurses — location-based social feed with collection analytics dashboards.',
+          'iOS/Android community app for nurses. Built as a DIO project.',
       },
       'flfi-exchange': {
         title: 'FLFI Derivatives Exchange',
@@ -256,7 +256,7 @@ const dict: Dictionary = {
       'flfi-lending': {
         title: 'FLFI Fintech Platform',
         desc:
-          'NestJS + Vue 3 + EKS end-to-end architecture, blue-green delivery, image CDN, and Web3 DApp.',
+          'NestJS + Vue 3 + AWS end-to-end architecture, blue-green delivery, image CDN, and Web3 DApp.',
       },
       'ontoh-vision': {
         title: 'Ontoh Vision',
@@ -284,8 +284,8 @@ const dict: Dictionary = {
       },
       {
         key: 'cloud',
-        title: 'AWS · Kubernetes',
-        note: 'EKS + Karpenter + ArgoCD zero-downtime delivery.',
+        title: 'AWS',
+        note: 'Zero-downtime blue-green deploys on EC2 + ALB + Auto Scaling, with GitHub Actions CI/CD.',
       },
       {
         key: 'data',
@@ -343,7 +343,7 @@ const dict: Dictionary = {
       'blue-green': {
         title: 'Zero-Downtime Blue-Green',
         summary:
-          'Deployment staging and regression safety nets on EKS + Karpenter + ArgoCD + Helm.',
+          'Blue-green deploys and rollback with two Auto Scaling groups and an ALB switch.',
         date: '2026-07',
       },
     },

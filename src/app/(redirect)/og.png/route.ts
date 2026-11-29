@@ -8,7 +8,7 @@ export function GET() {
     title: 'Backend engineer',
     summary:
       'Former tech lead on the FLFI fintech platform. I have built SaaS and AI orchestration backends.',
-    meta: 'AWS · Kubernetes · Next.js · NestJS',
+    meta: 'AWS · Next.js · NestJS',
     siteName: 'jaeyeong.me',
   });
 }

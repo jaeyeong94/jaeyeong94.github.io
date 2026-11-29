@@ -118,7 +118,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 | `momentir` | Momentir | momentir.com | live | O |
 | `randibot` | Randibot | randibot.com | live | O |
 | `nursevillage` | Nursevillage | nursevillage.com | live | |
-| `flfi-exchange` | FLFI 파생 거래소 | — | discontinued | |
+| `flfi-exchange` | FLFI 파생 거래소 | — | internal | |
 | `flfi-lending` | FLFI 핀테크 플랫폼 | — | internal | O |
 | `ontoh-vision` | Ontoh Vision | — | internal | |
 | `rootstone-trading` | Rootstone Trading | — | internal | |
@@ -141,7 +141,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 - **Backend**: Node.js, NestJS, Express, TypeScript, Python(FastAPI/Django), Go, Java/Spring Boot, PHP
 - **Frontend**: React, Next.js, Vue.js, Nuxt.js, Svelte/SvelteKit, TailwindCSS, React Native, Flutter
 - **Database**: PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, InfluxDB
-- **Infra/DevOps**: AWS, Docker, Kubernetes, Terraform, GitHub Actions, Nginx, RabbitMQ
+- **Infra/DevOps**: AWS, Docker, Terraform, GitHub Actions, Nginx, RabbitMQ (Kubernetes는 소유자 결정으로 사이트 어디에도 쓰지 않는다: stack · 스킬 · OG · 메타 · JSON-LD)
 - **AI/LLM**: OpenAI API, LangChain, RAG, Vector DB (Pinecone)
 - **Blockchain**: Ethereum, Solidity, Solana, Web3.js, Ethers.js, Hardhat
 

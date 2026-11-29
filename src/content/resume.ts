@@ -96,7 +96,7 @@ export const resume: ResumeData = {
     freelanceSite: 'https://heyted.dev',
   },
   availability: 'open',
-  keywords: ['RAG', 'Multi-tenancy', 'Kubernetes', 'Web3', 'NestJS', 'Event-driven'],
+  keywords: ['RAG', 'Multi-tenancy', 'Web3', 'NestJS', 'Event-driven'],
   writingIds: ['this-site', 'multi-tenant-saas', 'agent-orchestration', 'blue-green'],
   books: [
     { title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann' },
@@ -205,7 +205,6 @@ export const resume: ResumeData = {
         'NestJS',
         'TypeScript',
         'AWS',
-        'Kubernetes',
         'Vue 3',
         'SvelteKit',
         'web3.js',
@@ -218,7 +217,7 @@ export const resume: ResumeData = {
       role: 'Backend Engineer',
       start: '2019-08',
       end: '2021-04',
-      stack: ['PHP 7', 'Node.js', 'MySQL', 'CodeIgniter'],
+      stack: ['PHP 7', 'MySQL', 'CodeIgniter'],
       url: 'https://smartsms.aligo.in/',
     },
     {
@@ -275,11 +274,11 @@ export const resume: ResumeData = {
     {
       id: 'flfi-exchange',
       stack: ['Node.js', 'PostgreSQL', 'Redis', 'WebSocket', 'OKX Broker API'],
-      status: 'discontinued',
+      status: 'internal',
     },
     {
       id: 'flfi-lending',
-      stack: ['NestJS', 'Vue 3', 'AWS', 'Kubernetes', 'web3.js'],
+      stack: ['NestJS', 'Vue 3', 'AWS', 'web3.js'],
       status: 'internal',
     },
     {
@@ -328,7 +327,7 @@ export const resume: ResumeData = {
     },
     {
       id: 'infra',
-      items: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'Nginx', 'RabbitMQ'],
+      items: ['AWS', 'Docker', 'Terraform', 'GitHub Actions', 'Nginx', 'RabbitMQ'],
     },
     {
       id: 'ai',

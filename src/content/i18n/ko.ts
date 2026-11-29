@@ -149,7 +149,7 @@ const dict = {
         bullets: [
           '(우연히) 지역 매칭 앱의 매칭 · 체크아웃 · 자동 정산 로직을 상태머신 + 이벤트 소싱으로 모델링.',
           '(링커) Toss PG · 카카오 알림톡을 Outbox 패턴으로 결합해 결제–알림 정합성을 확보.',
-          '(Momentir) LLM 기반 고객 노트 요약 + 일정 자동 추출 파이프라인을 설계. 구조화된 결과를 설계사 승인 UI로 제공해 CRM 누락을 최소화.',
+          '(Momentir) LLM이 고객 노트를 요약하고 고객 일정을 정리해 일정 스케줄러에 자동 등록하는 파이프라인을 설계.',
           '(히든젬) PostGIS + Redis 기반 위치·카테고리 피드 백엔드 설계.',
           '(Randibot) 백엔드 MVP 개발 — RCMS · K-Startup 스크래핑 ETL + 멀티테넌트(tenancyId = workspaceId) 아키텍처로 신규 기관 온보딩을 설정 변경만으로 처리.',
         ],
@@ -177,8 +177,8 @@ const dict = {
         company: '주식회사 플피 (FLFI)',
         summary: '핀테크 플랫폼 백엔드와 배포 체계를 팀 단위로 재설계',
         bullets: [
-          'Backend Tech Lead — NestJS 백엔드 + Vue 3 프론트엔드 + AWS 인프라를 일관된 도메인 경계로 재설계하고 스프린트 속도와 배포 빈도 개선을 주도하며 코드리뷰 문화를 정착.',
-          'EKS + Karpenter + ArgoCD + Helm 기반 무중단 Blue-Green 파이프라인 구축.',
+          'Backend Tech Lead — NestJS 백엔드 + Vue 3 프론트엔드 + AWS 인프라를 일관된 도메인 경계로 재설계하고 코드리뷰 문화를 정착.',
+          'EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포와 GitHub Actions CI/CD를 설계 · 구축 · 운영.',
           'Lambda@Edge + CloudFront 이미지 CDN 설계.',
           'ethers.js 기반 Blockchain DApp 통합 구축 — 메타마스크 로그인, 트랜잭션 서명, 토큰 잔액 조회.',
         ],
@@ -243,7 +243,7 @@ const dict = {
       nursevillage: {
         title: 'Nursevillage',
         desc:
-          '간호사 커뮤니티 iOS/Android 앱. 위치 기반 소셜 피드와 컬렉션 통계 대시보드.',
+          '간호사 커뮤니티 iOS/Android 앱. DIO 프로젝트로 개발.',
       },
       'flfi-exchange': {
         title: 'FLFI 파생 거래소',
@@ -252,7 +252,7 @@ const dict = {
       'flfi-lending': {
         title: 'FLFI 핀테크 플랫폼',
         desc:
-          'NestJS + Vue 3 + EKS 기반 서비스 아키텍처 전체 설계 · 무중단 Blue-Green · 이미지 CDN · Web3 DApp.',
+          'NestJS + Vue 3 + AWS 기반 서비스 아키텍처 전체 설계 · 무중단 Blue-Green · 이미지 CDN · Web3 DApp.',
       },
       'ontoh-vision': {
         title: 'Ontoh Vision',
@@ -279,8 +279,8 @@ const dict = {
       },
       {
         key: 'cloud',
-        title: 'AWS · Kubernetes',
-        note: 'EKS + Karpenter + ArgoCD 무중단 배포.',
+        title: 'AWS',
+        note: 'EC2 + ALB + Auto Scaling 무중단 Blue-Green 배포 · GitHub Actions CI/CD.',
       },
       {
         key: 'data',
@@ -334,7 +334,7 @@ const dict = {
       },
       'blue-green': {
         title: '무중단 Blue-Green',
-        summary: 'EKS + Karpenter + ArgoCD + Helm 조합에서 배포 단계와 회귀 안전망 설계.',
+        summary: 'Auto Scaling 그룹 두 벌과 ALB 전환으로 하는 Blue-Green 배포와 롤백.',
         date: '2026-07',
       },
     },

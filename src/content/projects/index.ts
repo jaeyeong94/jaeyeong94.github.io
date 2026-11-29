@@ -100,8 +100,8 @@ export const projectCaseStudies = {
           {
             title: 'What I built',
             paragraphs: [
-              'I structured the backend around tenancyId = workspaceId, separating collection rules and post-processing options into workspace-level configuration. That kept the application logic shared while maintaining hard boundaries between tenants.',
-              'The RCMS · K-Startup pipeline was split into staged jobs so failures could be retried and traced without reprocessing everything. Operators could onboard a new institution by entering workspace settings rather than waiting for a backend deploy.',
+              "I organized the backend around the tenancyId = workspaceId pattern and moved per-institution collection rules and post-processing options into workspace settings. That kept the application logic shared while keeping each customer's data boundary clear.",
+              'I split the RCMS · K-Startup collection pipeline into staged jobs and designed it so failed transformations were easy to rerun. Operators could onboard a new institution just by changing workspace settings, and could adjust collection rules without a backend deploy.',
             ],
           },
         ],
@@ -114,12 +114,12 @@ export const projectCaseStudies = {
       ko: {
         eyebrow: 'Case Study',
         summary:
-          '보험 GA 운영팀이 남기는 상담 노트와 후속 일정을 LLM으로 구조화해, 설계사가 CRM 입력보다 고객 대응에 더 많은 시간을 쓰도록 만든 AI CRM 흐름을 설계했습니다.',
+          '보험 GA 운영팀이 남기는 상담 노트와 후속 일정을 LLM으로 구조화하는 AI CRM 흐름을 설계했습니다.',
         highlights: [
           {
             label: '역할',
             value: '제품 설계 · 풀스택 구현',
-            note: 'LLM 파이프라인 · 승인 UI · CRM 흐름',
+            note: 'LLM 파이프라인 · CRM 흐름',
           },
           {
             label: '컨텍스트',
@@ -128,8 +128,7 @@ export const projectCaseStudies = {
           },
           {
             label: '핵심 설계',
-            value: '요약 → 추출 → 승인',
-            note: '구조화 결과를 사람 확인 단계와 연결',
+            value: '노트 요약 → 일정 자동 등록',
           },
         ],
         sections: [
@@ -137,14 +136,12 @@ export const projectCaseStudies = {
             title: '문제',
             paragraphs: [
               '보험 설계사는 상담 이후 고객 노트를 정리하고, 다음 액션을 CRM에 다시 입력하는 데 적지 않은 시간을 씁니다. 메모는 자유형 텍스트로 남고, 일정 등록은 별도 흐름으로 처리되기 때문에 중요한 후속 조치가 빠지는 경우도 잦았습니다.',
-              'Momentir의 과제는 “상담 내용을 AI가 알아서 처리한다”는 인상을 주는 것이 아니라, 설계사가 검토 가능한 형태로 요약과 액션 초안을 먼저 만들어 운영 부담을 줄이는 것이었습니다.',
             ],
           },
           {
             title: '구현',
             paragraphs: [
-              '저는 고객 노트를 입력받아 핵심 맥락을 요약하고, 후속 일정·태스크 후보를 구조화된 결과로 추출하는 LLM 파이프라인을 설계했습니다. 결과는 바로 CRM에 쓰지 않고, 설계사가 확인·수정·승인할 수 있는 UI를 거치도록 연결했습니다.',
-              '제품 경험도 “자동 처리”보다 “빠르게 검토하고 확정”하는 흐름에 맞춰 설계했습니다.',
+              '저는 고객 노트를 입력받아 핵심 맥락을 요약하고, 고객 일정을 정리해 일정 스케줄러에 자동 등록하는 LLM 파이프라인을 설계했습니다.',
             ],
           },
         ],
@@ -152,12 +149,12 @@ export const projectCaseStudies = {
       en: {
         eyebrow: 'Case Study',
         summary:
-          'I designed an AI CRM flow that turns insurance-agent notes into structured summaries and follow-up actions, so agents spend less time on CRM entry and more time on customer work.',
+          'I designed an AI CRM flow that uses an LLM to structure the consultation notes and follow-up schedules insurance GA teams record.',
         highlights: [
           {
             label: 'Role',
             value: 'Product design & full-stack implementation',
-            note: 'LLM pipeline · approval UI · CRM workflow',
+            note: 'LLM pipeline · CRM workflow',
           },
           {
             label: 'Context',
@@ -166,8 +163,7 @@ export const projectCaseStudies = {
           },
           {
             label: 'Core design',
-            value: 'Summarize → extract → approve',
-            note: 'Structured output stays behind a human review step',
+            value: 'Summarize notes → auto-schedule',
           },
         ],
         sections: [
@@ -175,14 +171,12 @@ export const projectCaseStudies = {
             title: 'Problem',
             paragraphs: [
               'Insurance agents spend a meaningful amount of time rewriting consultation notes and logging next steps into their CRM. Notes are usually free-form, while follow-up scheduling lives in a different flow, which makes omissions easy.',
-              'The goal for Momentir was not to make AI look autonomous, but to create a workflow where summaries and follow-up drafts appear in a form agents can quickly review and finalize.',
             ],
           },
           {
             title: 'What I built',
             paragraphs: [
-              'I designed an LLM pipeline that takes consultation notes, summarizes the key context, and extracts suggested follow-up schedules and tasks as structured output. Those results were routed through an approval UI rather than written directly into the CRM.',
-              'The product experience was shaped around “review quickly and confirm,” not “trust the AI blindly.”',
+              "I designed an LLM pipeline that takes client notes, summarizes the key context, organizes the client's schedule, and registers it in the scheduler automatically.",
             ],
           },
         ],
@@ -195,7 +189,7 @@ export const projectCaseStudies = {
       ko: {
         eyebrow: 'Case Study',
         summary:
-          'NestJS · Vue 3 · EKS 기반 핀테크 플랫폼에서 서비스 경계와 무중단 배포 체계를 다시 설계했습니다.',
+          'NestJS · Vue 3 · AWS 기반 핀테크 플랫폼에서 서비스 경계와 무중단 배포 체계를 다시 설계했습니다.',
         highlights: [
           {
             label: '역할',
@@ -209,7 +203,7 @@ export const projectCaseStudies = {
           {
             label: '핵심 설계',
             value: '도메인 경계 + Blue-Green',
-            note: 'NestJS · Vue 3 · EKS · ArgoCD',
+            note: 'NestJS · Vue 3 · ALB · Auto Scaling',
           },
         ],
         sections: [
@@ -223,8 +217,8 @@ export const projectCaseStudies = {
           {
             title: '구현',
             paragraphs: [
-              '백엔드는 NestJS, 프론트는 Vue 3, 인프라는 AWS 기준으로 다시 경계를 나눴습니다. 도메인별 책임을 정리하고 공통 인프라 규칙을 맞추면서, 기능 추가가 곧 구조 훼손으로 이어지지 않게 만들었습니다.',
-              '배포 쪽은 EKS + Karpenter + ArgoCD + Helm 조합으로 Blue-Green 파이프라인을 구축했습니다.',
+              '백엔드는 NestJS, 프론트는 Vue 3, 인프라는 AWS 기준으로 다시 경계를 나눴습니다. 도메인별 책임을 정리하고 공통 인프라 규칙을 맞췄습니다.',
+              '배포 쪽은 EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포와 GitHub Actions CI/CD를 설계 · 구축하고 운영했습니다.',
               '동시에 Lambda@Edge + CloudFront 이미지 CDN과 Web3 연동 흐름도 정리했습니다.',
             ],
           },
@@ -233,7 +227,7 @@ export const projectCaseStudies = {
       en: {
         eyebrow: 'Case Study',
         summary:
-          'On a fintech platform built with NestJS, Vue 3, and EKS, I redesigned service boundaries and zero-downtime delivery.',
+          'On a fintech platform built with NestJS, Vue 3, and AWS, I redesigned service boundaries and zero-downtime delivery.',
         highlights: [
           {
             label: 'Role',
@@ -247,7 +241,7 @@ export const projectCaseStudies = {
           {
             label: 'Core design',
             value: 'Domain boundaries + Blue-Green',
-            note: 'NestJS · Vue 3 · EKS · ArgoCD',
+            note: 'NestJS · Vue 3 · ALB · Auto Scaling',
           },
         ],
         sections: [
@@ -261,8 +255,8 @@ export const projectCaseStudies = {
           {
             title: 'What I changed',
             paragraphs: [
-              'I re-cut the platform around clearer domain boundaries across the NestJS backend, Vue 3 frontend, and AWS infrastructure. That made it easier to add features without each change eroding the overall structure.',
-              'On the delivery side, I built a Blue-Green pipeline with EKS, Karpenter, ArgoCD, and Helm.',
+              "I redrew the boundaries with NestJS for the backend, Vue 3 for the frontend, and AWS for infrastructure. I clarified each domain's responsibilities and aligned the shared infrastructure rules.",
+              'On the delivery side, I designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling, with GitHub Actions CI/CD.',
               'At the same time, I also organized the Lambda@Edge + CloudFront image CDN and Web3 integration flows.',
             ],
           },
