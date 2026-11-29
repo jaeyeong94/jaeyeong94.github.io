@@ -44,7 +44,7 @@ Ted Ryu(유재영)의 공개용 온라인 이력서 · 포트폴리오 사이트
 
 | # | 결정 | 근거 |
 |---|------|------|
-| D1 | TailwindCSS **v3.4** | 생태계 안정성, 이력서는 장기 유지보수 우선 |
+| D1 | TailwindCSS **v4** (2026-11 v3.4에서 이전) | v3.4로 시작했고, Dependabot이 v4를 올린 시점에 화면을 그대로 둔 채 이전 ([04](./04-design-system.md#tailwind-v4-호환-메모)) |
 | D2 | **framer-motion 미사용** · CSS + IntersectionObserver | 번들 경량, "과한 디자인 금지" 원칙 |
 | D3 | 루트 `/` = **브라우저 언어 감지** 후 `/{locale}/` redirect | 자연스러운 글로벌 UX |
 | D4 | **Projects 섹션** = 공개 URL 제품만, 그 외는 Experience 내부 | 중복 노출 방지 |

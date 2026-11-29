@@ -25,7 +25,7 @@ export function About({ dict }: Props) {
         {dict.about.sectionTitle}
       </h2>
 
-      <p className="mt-10 max-w-3xl text-lg leading-relaxed text-fg md:text-xl lg:mt-14 lg:text-2xl">
+      <p className="mt-10 max-w-3xl text-lg leading-relaxed text-fg md:text-xl/7 lg:mt-14 lg:text-2xl/8">
         {dict.about.impact}
       </p>
 
@@ -36,7 +36,7 @@ export function About({ dict }: Props) {
         </p>
         <div className="max-w-readable space-y-5 md:col-span-9">
           {[dict.about.philosophy1, dict.about.philosophy2, dict.about.philosophy3].map((item) => (
-            <p key={item} className="text-base leading-relaxed text-fg-muted md:text-lg">
+            <p key={item} className="text-base leading-relaxed text-fg-muted md:text-lg/7">
               {item}
             </p>
           ))}

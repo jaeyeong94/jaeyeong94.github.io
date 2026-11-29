@@ -96,7 +96,7 @@ export function ThemeToggle({ labels }: Props) {
       suppressHydrationWarning
       className={cn(
         'inline-flex size-9 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:text-fg',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1',
+        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1',
       )}
     >
       <Icon className="size-4" aria-hidden />

@@ -40,7 +40,7 @@ export function Hero({ locale, dict }: Props) {
       <div className="section-frame pb-16 pt-24 md:pb-20 md:pt-28">
         {/* Name block */}
         <div>
-          <h1 className="leading-[1] tracking-tight">
+          <h1 className="leading-none tracking-tight">
             <span className="block text-5xl font-bold md:text-6xl lg:text-7xl">
               {dict.hero.name}
             </span>
@@ -60,7 +60,7 @@ export function Hero({ locale, dict }: Props) {
         </div>
 
         {/* Role + tagline */}
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg md:mt-8 md:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg md:mt-8 md:text-lg/7">
           <span className="block">{dict.hero.role}</span>
           <span className="mt-1.5 block text-fg-muted">{dict.hero.tagline}</span>
         </p>
@@ -141,7 +141,7 @@ function QuickLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 rounded-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+      className="inline-flex items-center gap-1.5 rounded-xs text-fg-muted transition-colors hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
     >
       {children}
       <span>{label}</span>

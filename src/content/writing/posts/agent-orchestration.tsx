@@ -25,7 +25,7 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
         세 가지를 어떻게 기본 구조로 녹였는지에 대한 메모입니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         1. 업무 단위로 에이전트를 쪼갠다
       </h2>
       <p>
@@ -39,7 +39,7 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
         되고, 에이전트는 함수입니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         2. Human-in-the-Loop 체크포인트
       </h2>
       <p>
@@ -66,7 +66,7 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
         진행됩니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         3. 감사 가능성 — 모든 호출을 구조화 이벤트로
       </h2>
       <p>
@@ -80,7 +80,7 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
         trace를 따라가다 보면 특정 도구 호출이 자주 실패한다는 식의 패턴이 보입니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">4. 롤백 가능성</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">4. 롤백 가능성</h2>
       <p>
         &ldquo;LLM 출력 결과를 원장(ledger) 에 즉시 반영하지 않는다&rdquo; 가 핵심 원칙입니다. 모든
         쓰기 작업은 먼저 <em>제안 상태(proposal)</em> 로 기록되고, 명시적 커밋 단계에서만 최종
@@ -92,7 +92,7 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
         허들이 확 낮아집니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         5. 모델에게 맡기지 말아야 할 것
       </h2>
       <p>
@@ -105,7 +105,7 @@ export default function AgentOrchestrationPost({ locale }: { locale: Locale }) {
         허물면 어떤 관측성도 안전을 보장하지 못합니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">마치며</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">마치며</h2>
       <p>
         LLM 에이전트는 지금까지 엔지니어가 다뤄온 분산 시스템과 다르지 않습니다. &ldquo;사람이 개입하는
         실패 가능한 함수&rdquo; 라는 관점으로 보면 <em>관측</em>, <em>가드레일</em>, <em>롤백</em>

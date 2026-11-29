@@ -205,7 +205,7 @@ function ExperienceRow({
                 target="_blank"
                 rel="noopener noreferrer"
                 title={new URL(exp.url).host.replace(/^www\./, '')}
-                className="inline-flex items-baseline gap-1.5 rounded-sm text-fg transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                className="inline-flex items-baseline gap-1.5 rounded-xs text-fg transition-colors hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
                 {item.company}
                 <span aria-hidden className="text-sm text-fg-subtle">

@@ -65,7 +65,7 @@ export function CommandPalette({ locale, dict }: Props) {
         onMouseEnter={preloadDialog}
         onFocus={preloadDialog}
         aria-label={dict.common.commandPaletteOpen}
-        className="no-print hidden items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5 font-mono text-[0.65rem] text-fg-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 md:inline-flex"
+        className="no-print hidden items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5 font-mono text-[0.65rem] text-fg-muted transition-colors hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 md:inline-flex"
       >
         <Search className="size-3" aria-hidden />
         <span aria-hidden>⌘K</span>

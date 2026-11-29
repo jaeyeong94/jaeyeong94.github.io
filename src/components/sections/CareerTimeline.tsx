@@ -86,7 +86,7 @@ function LegendDot({
       <span
         aria-hidden
         className={cn(
-          'inline-flex size-3 items-center justify-center rounded-sm text-[8px]',
+          'inline-flex size-3 items-center justify-center rounded-xs text-[8px]',
           variant === 'freelance' &&
             'border border-dashed border-accent-2/60 bg-accent-2/30 text-accent-2',
           variant === 'fulltime' && 'bg-accent-1/40 text-accent-1',

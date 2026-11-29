@@ -21,7 +21,7 @@ export function ObfuscatedEmail({ user, domain, revealLabel, className }: Props)
         onClick={() => setRevealed(true)}
         className={cn(
           className,
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+          'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
         )}
         aria-label={revealLabel}
       >

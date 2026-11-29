@@ -40,7 +40,7 @@ export function Contact({ dict }: Props) {
             user={resume.profile.emailUser}
             domain={resume.profile.emailDomain}
             revealLabel={dict.common.revealEmail}
-            className="group inline-flex items-center gap-1 rounded-sm text-fg transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="group inline-flex items-center gap-1 rounded-xs text-fg transition-colors hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           />
         </ContactLine>
         <ContactLine label={dict.contact.locationLabel}>
@@ -51,7 +51,7 @@ export function Contact({ dict }: Props) {
             href={resume.profile.freelanceSite}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 rounded-sm text-fg transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="group inline-flex items-center gap-1 rounded-xs text-fg transition-colors hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             {dict.contact.freelanceValue}
             <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -62,7 +62,7 @@ export function Contact({ dict }: Props) {
             href={resume.profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 rounded-sm text-fg transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="group inline-flex items-center gap-1 rounded-xs text-fg transition-colors hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             {dict.contact.githubValue}
             <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -73,7 +73,7 @@ export function Contact({ dict }: Props) {
             href={resume.profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 rounded-sm text-fg transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="group inline-flex items-center gap-1 rounded-xs text-fg transition-colors hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             {dict.contact.linkedinValue}
             <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -130,7 +130,7 @@ function IconLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex size-11 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-fg hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-fg hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
     >
       {children}
     </a>

@@ -25,7 +25,7 @@ export default function BlueGreenPost({ locale }: { locale: Locale }) {
         <em> 안전망의 층위</em> 였습니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">1. 왜 Blue-Green 인가</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">1. 왜 Blue-Green 인가</h2>
       <p>
         롤링 업데이트는 배포 중 오래된 파드와 새 파드가 공존합니다. 대부분의 경우 괜찮지만, 스키마
         변경이나 호환되지 않는 API 변경이 섞이면 경계에 있는 요청이 실패합니다.
@@ -34,7 +34,7 @@ export default function BlueGreenPost({ locale }: { locale: Locale }) {
         얻는 안정성은 큽니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">2. 단계별 트래픽 스왑</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">2. 단계별 트래픽 스왑</h2>
       <p>
         새 Green 환경을 띄우자마자 전체 트래픽을 한 번에 넘기지 않았습니다.
       </p>
@@ -59,7 +59,7 @@ export default function BlueGreenPost({ locale }: { locale: Locale }) {
         &ldquo;통과 조건&rdquo; 은 메트릭 프로바이더(Prometheus + CloudWatch) 쿼리로 명시했습니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">3. 롤백은 30초 이내</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">3. 롤백은 30초 이내</h2>
       <p>
         스왑 도중 어느 단계에서든 통과 조건이 깨지면 ArgoCD가 자동으로 이전 Blue로 되돌립니다. 트래픽
         라우팅만 교체하면 되므로 30초를 넘지 않습니다. Kubernetes Deployment의 표준 롤백(파드 재생성)보다
@@ -71,7 +71,7 @@ export default function BlueGreenPost({ locale }: { locale: Locale }) {
         선순환이 돕니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">4. Karpenter의 역할</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">4. Karpenter의 역할</h2>
       <p>
         Blue-Green의 비용 문제를 Karpenter가 많이 완화했습니다. Green 배포가 시작되는 순간 필요한
         만큼만 노드가 순간적으로 늘어나고, 스왑이 완료되면 Blue가 사라지면서 노드가 다시 줄어듭니다.
@@ -79,7 +79,7 @@ export default function BlueGreenPost({ locale }: { locale: Locale }) {
         올라갔습니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">5. 빈도 vs 크기</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">5. 빈도 vs 크기</h2>
       <p>
         DORA 4 메트릭 중 <strong>배포 빈도</strong> 와 <strong>변경 실패율</strong> 은 상관관계가
         있습니다. 배포가 귀한 이벤트가 되면 한 번에 많은 변경이 실리고, 하나가 실패하면 롤백이
@@ -91,7 +91,7 @@ export default function BlueGreenPost({ locale }: { locale: Locale }) {
         않았다는 것이 결과적으로 가장 큰 학습이었습니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">마치며</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">마치며</h2>
       <p>
         Blue-Green의 기술적 구현은 이미 많이 정리돼 있습니다. 어려운 건 기술이 아니라
         <em> 조직 차원의 자신감</em> 입니다. 배포가 안전하다는 것을 실제로 여러 번 시연해 보여야

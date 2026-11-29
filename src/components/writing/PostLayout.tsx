@@ -21,7 +21,7 @@ export function PostLayout({ locale, dict, title, summary, date, children }: Pro
           <div className="max-w-4xl">
             <Link
               href={`/${locale}/#writing`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted transition-colors hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               {dict.writing.backToList}
@@ -33,7 +33,7 @@ export function PostLayout({ locale, dict, title, summary, date, children }: Pro
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-fg md:text-4xl lg:text-5xl">
                 {title}
               </h1>
-              <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-muted md:text-lg">
+              <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-muted md:text-lg/7">
                 {summary}
               </p>
               {locale !== writingLocale ? (

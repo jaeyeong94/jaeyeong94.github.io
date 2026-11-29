@@ -12,7 +12,7 @@
 
 ## 컬러 팔레트
 
-토큰은 `src/styles/globals.css` 에 OKLCH 성분(`L C H`)만 담고, Tailwind가 `oklch(var(--x) / <alpha-value>)` 로 감싼다 (`bg` · `bg-subtle` · `surface` · `border` · `fg` · `fg-muted` · `fg-subtle` · `accent-1/2`).
+토큰은 `src/styles/globals.css` 에 OKLCH 성분(`L C H`)만 담고, 같은 파일의 `@theme` 가 `--color-*: oklch(var(--x))` 로 감싼다 (`bg` · `bg-subtle` · `surface` · `border` · `fg` · `fg-muted` · `fg-subtle` · `accent-1/2`). `bg-bg/80` 같은 알파 변형은 Tailwind v4가 `color-mix(in oklab, … 80%, transparent)` 로 만든다.
 
 | 토큰 | Light (`:root`) | Dark |
 |------|------|------|
@@ -47,18 +47,19 @@
 
 웹폰트는 로드하지 않는다 (`next/font` · `@font-face` 없음). 아래 스택에서 기기에 설치된 첫 폰트가 쓰인다.
 
-- `sans` (`tailwind.config.ts`): Pretendard → Inter → -apple-system → BlinkMacSystemFont → Apple SD Gothic Neo → Noto Sans KR → Noto Sans SC → Noto Sans JP → sans-serif
+- `sans` (`globals.css` `@theme` 의 `--font-sans`): Pretendard → Inter → -apple-system → BlinkMacSystemFont → Apple SD Gothic Neo → Noto Sans KR → Noto Sans SC → Noto Sans JP → sans-serif
 - `mono`: JetBrains Mono → ui-monospace → SFMono-Regular → monospace
 - ja · zh 덮어쓰기 (`globals.css`, `body:lang(ja), [lang]:lang(ja)` / `zh`): 기본 스택은 한국어 폰트가 먼저라 가나 · 한자가 한국어 글리프로 나온다. 그래서 라틴 부분(Pretendard · Inter · -apple-system · BlinkMacSystemFont)은 그대로 두고 CJK 폰트를 Apple SD Gothic Neo 앞에 넣는다
   - ja: Hiragino Sans → Hiragino Kaku Gothic ProN → Noto Sans JP → Yu Gothic → Apple SD Gothic Neo → Noto Sans KR
   - zh: PingFang SC → Noto Sans SC → Microsoft YaHei → Apple SD Gothic Neo → Noto Sans KR
   - `[lang]` 셀렉터라 다른 locale 페이지의 `日本語` · `简体中文` 항목(LocaleSwitcher)에도 적용된다
-  - 라틴 부분은 `tailwind.config.ts` 를 복사한 것이다. 그쪽을 바꾸면 여기도 바꾼다
+  - 라틴 부분은 `@theme` 의 `--font-sans` 를 복사한 것이다. 그쪽을 바꾸면 여기도 바꾼다
 
 ## 스페이싱
 
 - 섹션 상하 패딩: `.section-pad` = `py-20 md:py-24`
-- 컨테이너: `.section-frame` = `max-w-[90rem] px-6 md:px-10 lg:px-14`
+- 컨테이너: `.section-frame` = `max-w-360`(90rem) `px-6 md:px-10 lg:px-14`
+- 둘 다 `@utility` 로 정의한다. v3의 `@layer components` 와 달리 utilities 레이어에서 정렬되지만, 같은 요소에 겹치는 속성을 쓰는 유틸리티는 없다
 - 섹션 간 간격: scroll-mt-24 로 앵커 오프셋
 
 ## 레이아웃
@@ -116,11 +117,27 @@ Tailwind 기본값 사용 (sm 640, md 768, lg 1024, xl 1280).
 - Contact 블록은 `<address>` 태그
 - 스크린리더 테스트: VoiceOver / NVDA 에서 경력 순서 자연스러움 확인
 
+## Tailwind v4 호환 메모
+
+2026-11 v3.4 → v4.3 이전에서 화면이 바뀌지 않게 맞춘 것들. 4개 locale × 1440/390 × light/dark, 인쇄, 케이스스터디, 글, 404, 모바일 메뉴 · 커맨드 팔레트 · 언어 선택을 찍은 38장이 v3 빌드와 픽셀 단위로 같다.
+
+- **line-height**: v3 `text-*` 는 길이(`1.25rem`), v4는 비율(`calc(1.25 / 0.875)`)을 준다. 비율은 상속되며 자식 글자 크기에 맞춰 줄어서 `text-sm` 안의 `text-[0.65rem]` 줄 높이가 20px에서 14.9px가 된다. `@theme` 의 `--text-{xs…4xl}--line-height` 를 v3 길이로 고정했다
+- **leading + 반응형 text**: v3는 `md:text-lg` 가 `leading-relaxed` 를 덮어썼고 v4는 `leading-*` 가 남는다. v3 결과를 지키려고 `md:text-lg/7` · `md:text-xl/7` · `lg:text-2xl/8` 처럼 줄 높이를 함께 적는다
+- **space-y**: v3 `space-y-*` 는 `> :not([hidden]) ~ :not([hidden])` (특이도 0,3,0)로 자식의 `mt-*` 를 덮었고, v4는 `:where()` 라 자식 `mt-*` 가 살아난다. 글 본문(`space-y-6`) 안 `h2` 의 `mt-10` 은 v3에서 한 번도 적용되지 않았으므로 지웠다
+- **레이어**: v4는 네이티브 `@layer` 를 쓰고, 레이어 밖 CSS는 특이도와 상관없이 모든 유틸리티를 이긴다. v3에서 `@tailwind utilities` 뒤에 있던 일반 CSS(토큰 · html/body · `:lang` · reduced-motion · print)는 `@layer utilities` 안에 두어 v3처럼 특이도로 겨룬다. 그래서 인쇄 화면에서 body 그라데이션(0,2,1)이 print `body` 리셋(0,0,1)을 이기는 v3 동작도 그대로다
+- **`[hidden]`**: v4 preflight는 `display: none !important` 다. JS 없는 모바일 메뉴 노출 규칙은 `@layer base` 에 `!important` 로 둔다
+- **`max-w-prose`**: v4는 `--container-prose` 를 보지 않고 65ch로 고정한다. 404 페이지는 `max-w-[38rem]` 을 쓴다
+- **커서**: v4 preflight가 버튼 커서를 `default` 로 바꿔서 `@layer base` 에서 v3의 `pointer` 로 되돌린다
+- **translate**: v4 `-translate-x-1/2` 는 `transform` 이 아니라 `translate` 속성이라 keyframes의 `transform` 과 합쳐진다. 커맨드 팔레트 keyframes에서 `translateX(-50%)` 를 뺐다
+- **소스 스캔**: v4는 gitignore 되지 않은 파일을 모두 스캔해서 `plans/` 에 적힌 클래스까지 CSS에 넣는다. `@import 'tailwindcss' source('..')` 로 v3처럼 `src/` 만 본다
+- 기본 border 색이 v4에서 `currentColor` 로 바뀌었지만, 모든 `border` 에 색 클래스가 있어 호환 규칙은 넣지 않았다
+- `hover:` 는 v4에서 `@media (hover: hover)` 안에서만 걸린다. 터치 기기에서 탭한 뒤 hover 상태가 남지 않는다
+
 ## 체크리스트
 
 - [ ] sans / mono 시스템 폰트 스택 + ja · zh `:lang()` 덮어쓰기
 - [ ] CSS variables 정의
-- [ ] Tailwind theme extend (accent-1/2, 스페이싱)
+- [ ] Tailwind `@theme` (색 토큰 · 폰트 · max-w · v3 line-height)
 - [ ] prefers-reduced-motion 대응
 - [ ] 인쇄 스타일 (이력서 PDF 저장용 최적화)
 - [ ] 시맨틱 태그(time/article/address) 적용 확인

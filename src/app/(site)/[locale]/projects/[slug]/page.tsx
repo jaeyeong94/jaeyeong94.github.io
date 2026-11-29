@@ -118,7 +118,7 @@ export default async function ProjectCaseStudyPage({
         <div className="mx-auto max-w-6xl">
           <Link
             href={`/${locale}/#projects`}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted transition-colors hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             {dict.projects.backToProjects}
@@ -132,7 +132,7 @@ export default async function ProjectCaseStudyPage({
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-fg md:text-4xl lg:text-5xl">
                 {item.title}
               </h1>
-              <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-muted md:text-lg">
+              <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-muted md:text-lg/7">
                 {content.summary}
               </p>
               <ul className="mt-6 flex flex-wrap gap-2">
@@ -160,7 +160,7 @@ export default async function ProjectCaseStudyPage({
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
                   >
                     {dict.projects.viewSite}
                     <ArrowUpRight className="size-3.5" aria-hidden />

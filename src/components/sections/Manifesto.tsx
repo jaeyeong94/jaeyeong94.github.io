@@ -29,7 +29,7 @@ export function Manifesto({ dict }: Props) {
             >
               {m.sectionTitle}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-fg-muted md:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-fg-muted md:text-lg/7">
               {m.thesis}
             </p>
           </div>

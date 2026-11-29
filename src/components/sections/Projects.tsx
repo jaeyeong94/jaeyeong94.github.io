@@ -94,7 +94,7 @@ function LiveProjectCard({
   return (
     <article
       className={cn(
-        'resume-print-keep group flex h-full flex-col rounded-2xl border border-border bg-gradient-to-b from-surface to-bg-subtle/20 p-6 transition-all',
+        'resume-print-keep group flex h-full flex-col rounded-2xl border border-border bg-linear-to-b from-surface to-bg-subtle/20 p-6 transition-all',
         'hover:-translate-y-0.5 hover:border-accent-1/40 hover:shadow-md',
       )}
     >
@@ -121,7 +121,7 @@ function LiveProjectCard({
           {caseStudyHref ? (
             <Link
               href={caseStudyHref}
-              className="transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+              className="transition-colors hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
             >
               {item.title}
             </Link>
@@ -135,7 +135,7 @@ function LiveProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${item.title} ${dict.projects.viewSite}`}
-            className="resume-print-hidden rounded-sm text-fg-subtle transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+            className="resume-print-hidden rounded-xs text-fg-subtle transition-colors hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
           >
             <ArrowUpRight className="size-4 shrink-0" aria-hidden />
           </a>
@@ -147,7 +147,7 @@ function LiveProjectCard({
         {caseStudyHref ? (
           <Link
             href={caseStudyHref}
-            className="inline-flex items-center rounded-full border border-border px-3 py-1.5 text-xs text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+            className="inline-flex items-center rounded-full border border-border px-3 py-1.5 text-xs text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
           >
             {dict.projects.viewCaseStudy}
           </Link>
@@ -157,7 +157,7 @@ function LiveProjectCard({
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-border px-3 py-1.5 text-xs text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+            className="inline-flex items-center rounded-full border border-border px-3 py-1.5 text-xs text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
           >
             {dict.projects.viewSite}
           </a>
@@ -198,7 +198,7 @@ function InternalProjectCard({
         <div className="resume-print-hidden mt-4 flex flex-wrap gap-2">
           <Link
             href={caseStudyHref}
-            className="inline-flex items-center rounded-full border border-border px-3 py-1.5 text-xs text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+            className="inline-flex items-center rounded-full border border-border px-3 py-1.5 text-xs text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
           >
             {dict.projects.viewCaseStudy}
           </Link>
