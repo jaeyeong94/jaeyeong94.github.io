@@ -34,13 +34,14 @@ export const localeLabels: Record<Locale, string> = {
 ```ts
 // src/content/i18n/ko.ts (예시)
 export default {
-  nav: { about: '소개', experience: '경력', projects: '프로젝트', skills: '기술', contact: '연락처' },
   hero: {
     name: '유재영',
-    role: 'Kalron에서 테크리드를 맡고 있는 백엔드 개발자',
-    tagline: 'SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
-    ctaContact: '연락하기',
+    headline: 'AI가 답하고 사람이 넘겨받는 지점까지 설계합니다',
+    role: '백엔드 개발자 · Kalron 테크리드',
+    careerYears: '경력 {years}년+',
   },
+  now: { sectionTitle: '지금 하는 일', lede: '…' },
+  // 내비게이션 라벨은 따로 두지 않고 각 섹션의 sectionTitle 을 쓴다 (lib/sections.ts)
   // ...
 } as const;
 

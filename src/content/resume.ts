@@ -32,8 +32,6 @@ export type ProjectStatus = 'live' | 'internal';
 
 export type SkillCategoryId = 'backend' | 'frontend' | 'db' | 'infra' | 'ai' | 'blockchain';
 
-export type InterestId = 'infra' | 'ai' | 'blockchain' | 'network';
-
 export interface Experience {
   id: ExperienceId;
   type: EmploymentType;
@@ -80,10 +78,7 @@ export interface ResumeData {
   experiences: Experience[];
   projects: Project[];
   skills: SkillCategory[];
-  interests: InterestId[];
   writingIds: WritingId[];
-  books: Array<{ title: string; author: string }>;
-  tools: string[];
 }
 
 export const resume: ResumeData = {
@@ -98,20 +93,6 @@ export const resume: ResumeData = {
   availability: 'open',
   keywords: ['RAG', 'Multi-tenancy', 'Web3', 'NestJS', 'Event-driven'],
   writingIds: ['this-site', 'multi-tenant-saas', 'agent-orchestration', 'blue-green'],
-  books: [
-    { title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann' },
-    { title: 'Domain-Driven Design Distilled', author: 'Vaughn Vernon' },
-  ],
-  tools: [
-    'Claude Code',
-    'VS Code',
-    'JetBrains',
-    'tmux',
-    'Raycast',
-    'Linear',
-    '1Password',
-    'Notion',
-  ],
   experiences: [
     {
       id: 'kalron',
@@ -338,7 +319,6 @@ export const resume: ResumeData = {
       items: ['Ethereum', 'Solidity', 'Solana', 'web3.js', 'Ethers.js', 'Hardhat'],
     },
   ],
-  interests: ['infra', 'ai', 'blockchain', 'network'],
 };
 
 // Total career length: a month counts once however many roles overlap it,

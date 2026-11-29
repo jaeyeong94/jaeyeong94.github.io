@@ -68,7 +68,7 @@ export default function ThisSitePost({ locale }: { locale: Locale }) {
           href="https://github.com/jaeyeong94/jaeyeong94.github.io"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent-1 underline-offset-4 hover:underline"
+          className="underline underline-offset-4"
         >
           GitHub
         </a>{' '}

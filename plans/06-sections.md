@@ -2,33 +2,38 @@
 
 각 섹션이 전달해야 할 메시지와 우선순위.
 
-홈 렌더링 순서: Hero → About → Experience → Projects → Skills → Writing → Manifesto → Reading → Interests → Contact (컴포넌트 구조는 [05](./05-components.md)). Writing은 목록에 있는 글이 있을 때만 나온다 (2026-11 현재 0편이라 숨김).
+홈 렌더링 순서: 레일(Hero 자리) → 지금 하는 일 → 대표 작업 → 경력 → 기술 → (글) → 일하는 방식 → 프로젝트 문의 (컴포넌트 구조는 [05](./05-components.md), 배치는 [04](./04-design-system.md#레이아웃)). 글은 목록에 있는 글이 있을 때만 나온다 (2026-11 현재 0편이라 숨김).
 
-## Hero
+2026-11 홈 재설계(시안 D + F, 소유자 승인)에서 ko 카피는 확정본이다. en은 같은 뜻을 평이하게 옮기고 과장어를 쓰지 않는다. 모든 문장은 아래 카피 또는 기존 사전 · 케이스 스터디 데이터에서 온다. 새 사실 · 수치 · 고객명을 만들지 않는다.
 
-**목표**: 3초 안에 "누구이고, 뭘 하는 사람인가"를 인지시킨다.
+## 레일
 
-- 포지셔닝: **백엔드 중심**. 주 독자는 국내 프리랜서 의뢰처이고, ko가 기준이다 (en은 구조만 맞춘다)
-- H1: **유재영 · Ted Ryu** (`hero.name` · `hero.altName`)
-- availability 줄: 프리랜서 계약 가능 여부와 근무 방식을 먼저 보여 준다 (`resume.availability`, ko "프리랜서 계약 가능 · 원격 위주"). 정규직 이직 문구는 넣지 않는다. 인쇄에도 나온다
-- 역할 (ko): "Kalron에서 테크리드를 맡고 있는 백엔드 개발자" (현재 Kalron 역할 `Tech Lead` 가 근거)
-- 태그라인 (ko): "SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다."
-- CTA: `주요 작업 보기` → #projects, `연락하기` → #contact, 퀵링크 heyted.dev · GitHub · LinkedIn
-- 경력 연차: 역할 줄 끝에 "경력 11년+" (en "11+ years of experience"). 빌드할 때 경력 원장에서 계산한다 (겹치는 달은 한 번, 끝 월 포함, 공백 제외, [03](./03-content-model.md#경력-연차-careermonths)). 그 밖의 건수 · 수치는 넣지 않는다. 마스트헤드 · proof 통계 · Now · 키워드 줄은 stage 0에서 삭제했다
+**목표**: 첫 화면에서 "누구이고, 어떤 조건으로 무엇을 맡는가"와 문의 버튼이 늘 보인다.
 
-## About
+- 이름: 유재영 · Ted Ryu (`hero.name` · `hero.altName`)
+- 헤드라인 `h1`: "AI가 답하고 사람이 넘겨받는 지점까지 설계합니다"
+- 역할 줄: "백엔드 개발자 · Kalron 테크리드 · 경력 {years}년+" (연차는 빌드할 때 경력 원장에서 계산, [03](./03-content-model.md#경력-연차-careermonths). 그 밖의 건수 · 수치는 넣지 않는다)
+- 조건 `<dl>`: 계약 = 초록 점 + "프리랜서 계약 가능" (`resume.availability` 가 `open` 일 때. limited · closed 문구는 사전에 있고 점은 회색) · 근무 = "원격 위주, 필요하면 미팅 참석" · 맡는 일 = "백엔드 설계 · 구현, AWS 배포 · 운영, LLM 기능 연동". 정규직 이직 문구는 넣지 않는다
+- 섹션 내비 (lg 이상): 지금 하는 일 / 대표 작업 / 경력 / 기술 / 일하는 방식, 스크롤 스파이
+- 문의 버튼 "프로젝트 문의" → #contact, 링크 줄 heyted.dev · GitHub · LinkedIn
+- 인쇄: 이름 · 헤드라인 · 역할 줄 · 조건 · 연락처 줄(이메일 · 위치 · 사이트 3개)
 
-**목표**: 숫자 없이 어떤 일을 해 왔는지 전달한다.
+## 지금 하는 일
 
-- 상단: `about.impact` 한 문단 (화면 · 인쇄 모두)
-- 하단: "일에 대한 태도" (`about.philosophy1~3`, 화면 전용)
-- 통계 · 도메인 연차 · 성과 카드는 stage 0에서 삭제했다. 출처가 확인된 수치만 나중에 다시 들인다
+- 리드: "Kalron의 LINE 챗봇에 상담원 인계와 상담 요약, 응답 평가를 붙였습니다. 보험 백오피스의 에이전트 흐름과 AI CRM의 일정 자동 등록도 만들었습니다."
+- 단계 패널 "Kalron · LINE 상담 흐름" (칩 "운영 중"): 01 LINE 문의 · 02 자동 응답 · 03 답변 전송 (기존) → └ 자동 응답이 어려울 때 → 04 상담원 인계 · 05 부재 처리(상담원 부재 시) · 06 상담 요약 (직접 만듦) → └ 따로 도는 점검 → 07 응답 평가 (직접 만듦)
+- 패널 아래: "운영 중이던 봇 3개를 이어받아 붙인 부분" · "NestJS · LINE API · Gemini". "봇 3개"는 소유자가 확인한 수치(fact sheet F33)라 수치 가드의 허용 목록에 그 문구 그대로 있다
+- amber는 `직접 만듦` 단계에만 쓴다 ([04](./04-design-system.md))
 
-## Experience
+## 대표 작업
 
-**표시 순서**: 시작일 최신 → 과거 (고용형태 그룹 안에서도 같은 순서)
+케이스 스터디가 있는 세 건만: Momentir · Randibot · FLFI 핀테크 플랫폼. 행마다 운영 중 표시(live만) · 메타 줄(`projects.items[id].meta`: Momentir "DIO 프리랜서 프로젝트", Randibot "2024.02 – 04 / 2024.09 – 12", FLFI "2021.04 – 2023.04 / Tech Lead") · 제목 · 케이스 스터디 요약 한 줄 · 스택 태그. 행을 누르면 케이스 스터디로 간다.
 
-각 경력 행은 **기간(날짜 줄 + 재직 기간 줄) · 회사명 · 역할 · 요약 한 줄 · 스택**. 프리랜서 이력서 형식이라 불릿은 두지 않는다(2026-11). 깊은 설명은 케이스 스터디가 맡는다. 화면과 인쇄가 같은 내용을 보여 준다.
+## 경력
+
+**표시 순서**: 시작일 최신 → 과거, 한 줄 목록 (고용형태는 그룹이 아니라 역할 옆에 "Tech Lead · 정규직" 처럼 붙는다)
+
+각 경력 행은 **기간(날짜 줄 + 재직 기간 줄) · 회사명 · 역할 · 고용형태 · 요약 한 줄 · 스택 태그**. 섹션 제목 옆에 경력 연차를 다시 쓰지 않는다 (연차는 레일 한 곳). 프리랜서 이력서 형식이라 불릿은 두지 않는다(2026-11). 깊은 설명은 케이스 스터디가 맡는다. 화면과 인쇄가 같은 내용을 보여 준다.
 
 - 요약은 그 행에서 한 일을 명사형 한 줄로 쓴다. 여러 프로젝트를 한 계약으로 한 행(DIO)은 프로젝트 이름과 종류를 나열한다
 
@@ -38,72 +43,44 @@
 - FLFI는 두 번 재직했으므로 행이 둘이다: `flfi` (2021-04 ~ 2023-04, 플랫폼 · 배포 · CDN · Web3), `flfi-okx` (2023-09 ~ 2023-11, OKX Broker 거래소). 미소(2023-06 ~ 09)와는 2023-09 한 달이 겹치고, 경력 연차는 그 달을 한 번만 센다
 - Randibot MVP(2024-02 ~ 04)는 DIO 행의 프로젝트 목록에 있고, 디에스솔브 행(2024-09 ~ 12)은 그 후속 직계약이다
 
-*"show older experiences"* 토글로 감추는 항목: 2019년 이전 프론트엔드 경력 (4depth, 나인파이브, Studio Bloom).
+"이전 경력 보기 · N개" 토글로 감추는 항목 (`legacy: true`, N은 계산값, 현재 3): 2019년 이전 경력 (4depth, 나인파이브, Studio Bloom). 시안은 7개를 접었지만 `legacy` 표시는 콘텐츠 결정이라 그대로 두었다.
 
-## Projects
+## 화면에 나오지 않는 프로젝트
 
-두 그룹으로 나눈다. 제목 계층은 `h2` 섹션 > `h3` 그룹 > `h4` 카드.
+`resume.projects` 의 Nursevillage · FLFI 파생 거래소 · Ontoh Vision · Rootstone Trading 은 2026-11 재설계 뒤 카드로 나오지 않는다. 데이터(스택 · 상태 · 사전의 한 줄 설명)는 남아 있고, 해당 경력 행(DIO · FLFI · 온토 · Rootstone)의 요약이 그 일을 다룬다. 스택 표기는 `resume.ts` 가 기준이다.
 
-- **live** (`status: 'live'`, 공개 URL): Momentir · Randibot · Nursevillage
-- **비공개** (`status: 'internal'`, 공개 URL 없음): FLFI 파생 거래소 · FLFI 핀테크 플랫폼 · Ontoh Vision · Rootstone Trading. FLFI 거래소의 종료 여부는 확인하지 못해 "서비스 종료" 상태를 두지 않는다
-- 케이스 스터디 상세 페이지: Randibot · Momentir · FLFI 핀테크 플랫폼 (`/{locale}/projects/{id}/`)
-- 스택 표기는 `resume.ts` 가 기준이다 (아래 제품별 메모와 다를 수 있음)
+## 기술
 
-live 제품 메모:
-
-### Randibot (randibot.com)
-- RCMS · K-Startup 연구비 관리 SaaS
-- 스택: Next.js · NestJS · PostgreSQL · Multi-tenancy
-- 역할: 백엔드 설계 & MVP 개발
-- 한줄: "국책 사업 예산집행 관련 데이터를 자동 수집 · 변환 · 저장하는 ETL 파이프라인과 멀티테넌트 SaaS 백엔드"
-
-### Momentir (momentir.com)
-- AI 기반 보험 GA 고객관리 SaaS
-- 스택: Framer · LLM(OpenAI) · Toss PG · RESTful API
-- 역할: 백엔드 및 AI 플로우 설계
-- 한줄: "LLM 기반 고객 노트 요약과 일정 자동 등록 플로우를 갖춘 CRM" (측정 근거가 없는 "운영 공수 절감"은 지웠다)
-
-### Nursevillage (nursevillage.com)
-- 간호사 커뮤니티 플랫폼 (iOS/Android), DIO 프로젝트
-- 스택: Next.js · React Native
-- 한줄: "간호사 커뮤니티 iOS/Android 앱. DIO 프로젝트로 개발." (위치 기반 피드 · 컬렉션 통계는 다른 프로젝트의 서술이라 지웠다)
-
-## Skills
-
-대표 스택 목록(제목 · 한 줄 설명) + "그 외 익숙한 도구" 4줄(backend · frontend · data · infra). 모두 사전(`skills.signatures` · `skills.others`)에서 온다. 연차는 표시하지 않는다.
+대표 스택 5개 행(제목 · 한 줄 설명, 순서: Node.js · NestJS · TypeScript → LLM · RAG → AWS → PostgreSQL · Redis → web3.js · Solidity · Ethers.js) + "그 외" 4줄(Backend · Frontend · Data · Infra). 모두 사전(`skills.signatures` · `skills.others`)에서 온다. 연차는 표시하지 않는다.
 
 - `resume.skills` 의 6개 카테고리(Backend · Frontend(+Mobile) · Database · Infra/DevOps · AI/LLM · Blockchain)는 JSON-LD `knowsAbout` 용
 
-## Writing
+## 글 (Writing)
 
 글 목록(최신순). 본문은 한국어 전용이고 다른 locale은 제목 · 요약만 번역한다 ([02](./02-i18n-strategy.md)).
 
 - 2026-11 현재 4편 모두 unlisted: 소유자가 직접 다시 쓸 때까지 페이지를 생성하지 않고 목록 · 내비게이션 · 커맨드 팔레트 · JSON-LD · sitemap에서도 빠진다. 공개 글이 0편이라 섹션 자체를 숨긴다 ([09](./09-seo-analytics.md))
 - `blue-green` 은 ALB · Auto Scaling 그룹 두 벌 전환 방식으로 다시 쓴다. 헬스체크 · DB 마이그레이션 · 롤백 절차를 소유자에게 받은 뒤에 쓴다
 
-## Manifesto
+## 일하는 방식
 
-"작업 방식" 원칙 목록 (Nav 앵커 #manifesto).
+- 리드: "AI로 속도를 높이되, 구조와 가드레일, 최종 검증은 사람이 책임져야 한다고 믿습니다."
+- 원칙 3개: 구조부터 정합니다 / 에이전트와 자동화도 프롬프트보다 경계, 가드레일, 감사 기록을 먼저 설계합니다. · 사람이 판단할 자리를 남깁니다 / 시스템이 반복할 일과 사람이 끝까지 판단할 일을 나눕니다. · 되돌릴 수 있게 배포합니다 / 당황하지 않고 롤백할 수 있는 배포 체계를 먼저 갖춥니다.
+- 이전 "작업 방식"(Manifesto)의 원칙 2개 · 실천 3개를 대신한다
 
-## Reading
+## 지운 섹션 (2026-11)
 
-"요즘 참고": 읽고 있는 책(`resume.books`)과 도구(`resume.tools`).
+- **소개(About)**: impact 문단과 "일에 대한 태도" 문단 3개. 레일 헤드라인 · 지금 하는 일 · 일하는 방식이 그 역할을 나눠 맡는다
+- **요즘 참고(Reading)**: 읽고 있는 책 · 도구 목록
+- **관심사(Interests)**: 4개 항목
+- 컴포넌트 · 사전 키(ko · en) · `resume` 데이터 · 내비 · 커맨드 팔레트 항목 · 테스트에서 모두 뺐다
 
-## Interests
+## 프로젝트 문의
 
-4개 항목:
-
-1. **인프라 안정성** — SDLC · CI/CD · 무중단 배포 · 관측성
-2. **AI/LLM 응용** — RAG 파이프라인 · Vector DB · Agent 워크플로우
-3. **블록체인** — DApp · 스마트 컨트랙트 · Web3 프론트엔드
-4. **네트워크·보안** — WebSocket/RTSP 실시간 · 인증/권한 설계
-
-## Contact
-
-`<address>` 블록 안에 다음 항목:
+섹션 제목 "프로젝트 문의", 카드 안 리드: "만들려는 것과 일정, 계약 형태를 적어 보내 주세요. 가능한 범위와 시작 시점을 알려 드립니다." 그 아래 primary 버튼 "이메일 주소 보기"(누르면 `mailto:` 링크), 그리고 `<address>` 블록 안에 다음 항목:
 
 - **위치**: Seoul, Korea (ko · en 같은 표기)
-- **이메일**: `fksak80[at]gmail.com` — `<ObfuscatedEmail>` 로 렌더, 클릭 시 `mailto:` 실행
+- **이메일**: primary 버튼 `<ObfuscatedEmail>` — 클릭 전에는 "이메일 주소 보기", 클릭하면 주소가 `mailto:` 링크로 나온다
 - **LinkedIn**: linkedin.com/in/ted-ryu
 - **GitHub**: github.com/jaeyeong94
 - **프리랜서 사이트**: heyted.dev
@@ -111,15 +88,11 @@ live 제품 메모:
 
 **비노출**: 전화번호 (저장소에 두지 않음, `docs/` 에만)
 
-한 줄 CTA (ko): "새로운 기회나 협업을 환영합니다. 부담없이 연락주세요."
-
 추천사 · 레퍼런스 제공 문구는 넣지 않는다 (소유자 결정).
 
 ## 체크리스트
 
-- [ ] Hero 카피 ko · en 버전
-- [ ] About 간결본(2~3문장) 번역
-- [ ] Philosophy 내러티브(200~300자) 번역
-- [ ] Project 한줄 설명 번역
+- [ ] 레일 · 지금 하는 일 · 일하는 방식 카피 ko 확정본 그대로, en 번역
+- [ ] 대표 작업 메타 줄 ko · en
 - [ ] Skills 대표 스택 · 그 외 도구 번역
-- [ ] Contact CTA 번역 + 위치 표기 현지화 (Seoul/首尔/ソウル)
+- [ ] 문의 리드 번역 + 위치 표기 (Seoul, Korea)

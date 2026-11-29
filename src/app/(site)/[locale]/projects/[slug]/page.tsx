@@ -3,9 +3,12 @@ import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { JsonLdArticle, JsonLdBreadcrumbList } from '@/components/ui/JsonLd';
+import { Nav } from '@/components/layout/Nav';
+import { Footer } from '@/components/layout/Footer';
 import { getDictionary } from '@/content/i18n';
 import { projectCaseStudies, isProjectCaseStudySlug } from '@/content/projects';
 import { resume } from '@/content/resume';
+import { listedWritingIds } from '@/content/writing';
 import { locales, isLocale } from '@/lib/i18n';
 import {
   absoluteUrl,
@@ -114,42 +117,38 @@ export default async function ProjectCaseStudyPage({
           { name: item.title, url: absoluteUrl(`/${locale}/projects/${slug}/`) },
         ]}
       />
-      <main id="main-content" className="section-frame py-24 md:py-28">
+      <Nav locale={locale} dict={dict} showWriting={listedWritingIds.length > 0} />
+      <main id="main-content" className="section-frame py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
           <Link
-            href={`/${locale}/#projects`}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted transition-colors hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
+            href={`/${locale}/#work`}
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-fg-muted hover:text-fg"
           >
-            <ArrowLeft className="size-3.5" aria-hidden />
+            <ArrowLeft className="size-4" aria-hidden />
             {dict.projects.backToProjects}
           </Link>
 
           <header className="mt-8 grid gap-8 border-b border-border pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,24rem)] lg:items-start">
             <div className="max-w-4xl">
-              <p className="text-[0.65rem] font-medium uppercase tracking-[0.3em] text-fg-subtle">
-                {content.eyebrow}
-              </p>
-              <h1 className="mt-4 text-3xl font-bold tracking-tight text-fg md:text-4xl lg:text-5xl">
+              <p className="text-sm text-fg-subtle">{content.eyebrow}</p>
+              <h1 className="mt-3 text-[1.875rem] font-semibold leading-[1.3] tracking-[-0.02em] md:text-4xl md:leading-[1.3]">
                 {item.title}
               </h1>
-              <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-muted md:text-lg/7">
+              <p className="mt-5 max-w-3xl leading-[1.7] text-fg-muted md:text-lg md:leading-[1.7]">
                 {content.summary}
               </p>
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-6 flex flex-wrap gap-1.5">
                 {project.stack.map((stack) => (
-                  <li
-                    key={stack}
-                    className="rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-[0.7rem] text-fg-muted"
-                  >
+                  <li key={stack} className="tag">
                     {stack}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <aside className="rounded-[1.75rem] border border-border bg-surface p-5">
+            <aside className="rounded-2xl border border-border bg-surface p-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-[0.7rem] text-fg-muted">
+                <span className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-fg-subtle">
                   <CalendarDays className="size-3.5" aria-hidden />
                   <time dateTime={projectCaseStudies[slug].updatedAt}>
                     {projectCaseStudies[slug].updatedAt}
@@ -160,7 +159,7 @@ export default async function ProjectCaseStudyPage({
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-fg transition-colors hover:border-accent-1 hover:text-accent-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
+                    className="ml-auto inline-flex h-11 items-center gap-1.5 rounded-control border border-border-strong px-4 text-sm font-medium hover:border-fg"
                   >
                     {dict.projects.viewSite}
                     <ArrowUpRight className="size-3.5" aria-hidden />
@@ -171,9 +170,9 @@ export default async function ProjectCaseStudyPage({
                 {content.highlights.map((highlight) => (
                   <div
                     key={highlight.label}
-                    className="rounded-2xl border border-border bg-bg-subtle/40 p-4"
+                    className="rounded-xl bg-bg-subtle p-4"
                   >
-                    <dt className="text-[0.65rem] font-medium uppercase tracking-[0.28em] text-fg-subtle">
+                    <dt className="text-sm text-fg-subtle">
                       {highlight.label}
                     </dt>
                     <dd className="mt-2 text-base font-semibold leading-snug text-fg">
@@ -191,10 +190,10 @@ export default async function ProjectCaseStudyPage({
           <div className="mt-14 max-w-readable space-y-10">
             {content.sections.map((section) => (
               <section key={section.title} className="border-t border-border pt-8 first:border-t-0 first:pt-0">
-                <h2 className="text-xl font-semibold tracking-tight text-fg md:text-2xl">
+                <h2 className="section-title">
                   {section.title}
                 </h2>
-                <div className="mt-4 space-y-4 text-base leading-[1.8] text-fg-muted">
+                <div className="mt-4 space-y-4 leading-[1.8] text-fg-muted">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -204,6 +203,7 @@ export default async function ProjectCaseStudyPage({
           </div>
         </div>
       </main>
+      <Footer dict={dict} className="section-frame" />
     </>
   );
 }

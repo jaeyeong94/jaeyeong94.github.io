@@ -103,11 +103,17 @@ function claimText(markup: string) {
 // Figures the owner has confirmed (private fact sheet, section F). Exact phrases, so any other
 // figure on the home page still fails.
 const confirmedHomeFigures = [
-  '3개 봇', // Kalron: the three LINE bots (F33)
+  '봇 3개', // Kalron: the three LINE bots (F33)
 ];
 
+// The legacy toggle counts rows in resume.experiences ("이전 경력 보기 · 3개"); derived the same way.
+function legacyToggleText(locale: Locale) {
+  const count = resume.experiences.filter((e) => e.legacy).length;
+  return dictionaries[locale].common.showOlder.replace('{count}', String(count));
+}
+
 function homeClaimText(markup: string, locale: Locale) {
-  return [...confirmedHomeFigures, careerYearsText(locale)].reduce(
+  return [...confirmedHomeFigures, careerYearsText(locale), legacyToggleText(locale)].reduce(
     (text, phrase) => text.replaceAll(phrase, ''),
     claimText(markup),
   );
@@ -156,31 +162,60 @@ describe('static export smoke', () => {
     expect(html).toContain('<meta name="robots" content="noindex, follow"/>');
   });
 
-  it('renders localized navigation affordances on the Korean homepage', () => {
+  it('renders the rail and the evidence sections on the Korean homepage', () => {
     const html = readExportedHtml('ko/index.html');
     const markup = renderedMarkup(html);
     const { items } = ko.experience;
 
     for (const text of [
       ko.common.skipToContent,
+      ko.hero.headline,
       ko.hero.role,
-      ko.hero.tagline,
-      ko.about.impact,
-      ko.hero.ctaProjects,
-      ko.nav.manifesto,
+      ko.hero.availability[resume.availability],
+      ko.hero.workValue,
+      ko.hero.scopeValue,
+      ko.now.lede,
+      ko.now.flowTitle,
+      ko.now.flowNote,
+      ko.approach.thesis,
       ko.projects.status.live,
       items.masblue.summary,
+      ko.contact.cta,
       ko.contact.githubValue,
       items.ninefive.company,
       items.miso.summary,
     ]) {
       expect(markup, text).toContain(escapeHtml(text));
     }
+    for (const { title } of ko.approach.principles) {
+      expect(markup, title).toContain(escapeHtml(title));
+    }
+    // Amber marks only the steps Ted built.
+    expect(markup.split(`>${ko.now.built}<`)).toHaveLength(
+      ko.now.steps.filter((step) => step.mine).length + 1,
+    );
     expect(markup).toContain(`aria-label="${escapeHtml(ko.common.commandPaletteOpen)}"`);
+    expect(markup).toContain(`aria-label="${escapeHtml(ko.common.sectionNavigation)}"`);
     expect(html).toContain('"@type":"CollectionPage"');
     expect(html).toContain(`"name":${JSON.stringify(ko.projects.sectionTitle)}`);
-    expect(html).toContain('/ko/projects/flfi-lending/');
-    expect(html.indexOf('id="skills"')).toBeLessThan(html.indexOf('id="manifesto"'));
+    for (const slug of Object.keys(projectCaseStudies)) {
+      expect(markup, slug).toContain(`href="/ko/projects/${slug}/"`);
+    }
+    const order = ['now', 'work', 'career', 'stack', 'approach', 'contact'].map((id) =>
+      markup.indexOf(`<section id="${id}"`),
+    );
+    expect(order.every((index) => index > 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it('drops the About, Reading and Interests sections', () => {
+    for (const locale of locales) {
+      const markup = renderedMarkup(readExportedHtml(`${locale}/index.html`));
+      for (const id of ['about', 'reading', 'interests', 'manifesto', 'experience', 'projects']) {
+        expect(markup, `${locale} #${id}`).not.toContain(`id="${id}"`);
+        expect(markup, `${locale} #${id}`).not.toContain(`#${id}"`);
+      }
+    }
   });
 
   it('renders the computed career total and no other years claim on the home page', () => {
@@ -198,7 +233,12 @@ describe('static export smoke', () => {
 
   it('renders no unverified figure on the home page or case studies', () => {
     for (const locale of locales) {
-      const home = mainOf(`${locale}/index.html`);
+      // The rail (the home page's <header>) sits outside <main>, so check from it to the end of main.
+      const home = extract(
+        readExportedHtml(`${locale}/index.html`),
+        /(<header[\s\S]*?<\/main>)/,
+        `${locale} home rail and main`,
+      );
       const pages = [
         [`${locale} home`, homeClaimText(home, locale)],
         ...Object.keys(projectCaseStudies).map((slug) => [
@@ -206,7 +246,7 @@ describe('static export smoke', () => {
           claimText(mainOf(`${locale}/projects/${slug}/index.html`)),
         ]),
       ];
-      expect(home).toContain('id="experience"');
+      expect(home).toContain('id="career"');
       for (const [label, text] of pages) {
         expect(text, label).not.toMatch(quantitativeClaim);
       }
@@ -225,11 +265,6 @@ describe('static export smoke', () => {
       expect(markup, locale).not.toContain('#writing');
       expect(markup, locale).not.toContain('/writing/');
       expect(html, locale).not.toContain(`"name":${JSON.stringify(writing.sectionTitle)}`);
-      // Sections after the hidden Writing section (05) move up one number.
-      expect(
-        extract(markup, /<section id="manifesto"[\s\S]*?font-mono text-sm text-fg-subtle">(\d+)</, 'number'),
-        locale,
-      ).toBe('05');
       // Every page's RSC payload carries the whole dictionary, unlisted entries included.
       for (const { title, summary } of Object.values(writing.items)) {
         expect(claimText(`${title}\n${summary}`), title).not.toMatch(quantitativeClaim);

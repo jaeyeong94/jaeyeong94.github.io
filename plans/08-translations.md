@@ -49,13 +49,13 @@ zh(简体中文) · ja(日本語)는 2026-11에 지웠다. 사전 · 케이스 �
 
 nav, CTA 버튼, 섹션 제목, 날짜 라벨 (`present`, `~`, `·`)
 
-### 2) Hero 카피
+### 2) 레일 카피
 
-직함, 태그라인, CTA
+이름, 헤드라인(h1), 역할 줄, 조건(계약 · 근무 · 맡는 일), 문의 버튼
 
-### 3) About 본문
+### 3) 지금 하는 일 · 일하는 방식
 
-4~5문장 self-intro
+리드 문장, 상담 흐름 단계 라벨, 원칙 3개 (ko가 확정본, en은 그대로 옮긴다. 과장어 없이)
 
 ### 4) Experience
 
@@ -85,11 +85,12 @@ Backend / Frontend / Mobile / Database / Infra & DevOps / AI & LLM / Blockchain
 
 | key | ko | en |
 |-----|-----|-----|
-| nav.about | 소개 | About |
-| nav.experience | 경력 | Experience |
-| nav.projects | 프로젝트 | Projects |
-| nav.skills | 기술 | Skills |
-| nav.contact | 연락처 | Contact |
+| now.sectionTitle | 지금 하는 일 | Current work |
+| projects.sectionTitle | 대표 작업 | Selected work |
+| experience.sectionTitle | 경력 | Experience |
+| skills.sectionTitle | 기술 | Skills |
+| approach.sectionTitle | 일하는 방식 | How I work |
+| contact.sectionTitle | 프로젝트 문의 | Project inquiry |
 | common.present | 현재 | Present |
 | common.years | 년 | yr |
 | common.months | 개월 | mo |

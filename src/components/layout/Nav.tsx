@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Locale } from '@/lib/i18n';
 import type { Dictionary } from '@/content/i18n';
+import { homeSections } from '@/lib/sections';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 import { CommandPalette } from './CommandPalette';
@@ -15,30 +16,21 @@ interface Props {
   locale: Locale;
   dict: Dictionary;
   showWriting: boolean;
+  /** Home: the rail is the page header from lg up, so this is only a compact bar below it. */
+  home?: boolean;
 }
 
-export function Nav({ locale, dict, showWriting }: Props) {
-  const [scrolled, setScrolled] = useState(false);
+export function Nav({ locale, dict, showWriting, home = false }: Props) {
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuId = useId();
   const base = `/${locale}/`;
-  const items: Array<{ href: string; label: string }> = [
-    { href: `${base}#about`, label: dict.nav.about },
-    { href: `${base}#experience`, label: dict.nav.experience },
-    { href: `${base}#projects`, label: dict.nav.projects },
-    { href: `${base}#skills`, label: dict.nav.skills },
-    ...(showWriting ? [{ href: `${base}#writing`, label: dict.nav.writing }] : []),
-    { href: `${base}#manifesto`, label: dict.nav.manifesto },
-    { href: `${base}#contact`, label: dict.nav.contact },
-  ];
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const items = homeSections(dict, showWriting).map(({ id, label }) => ({
+    href: `${base}#${id}`,
+    label,
+  }));
+  // The rail is the banner on home; a second <header> there would duplicate the landmark.
+  const Bar = home ? 'div' : 'header';
 
   useEffect(() => {
     if (!open) return;
@@ -53,39 +45,39 @@ export function Nav({ locale, dict, showWriting }: Props) {
   }, [open]);
 
   return (
-    <header
+    <Bar
       className={cn(
-        'no-print sticky top-0 z-40 w-full transition-[background-color,border-color,backdrop-filter] duration-200',
-        scrolled
-          ? 'border-b border-border bg-bg/80 backdrop-blur-md'
-          : 'border-b border-transparent',
+        'no-print sticky top-0 z-40 w-full border-b border-border bg-bg',
+        home && 'lg:hidden',
       )}
     >
-      <div className="section-frame flex items-center justify-between gap-6 py-3">
-        <Link
-          href={base}
-          className="font-semibold tracking-tight text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
-        >
-          {dict.meta.brandName}
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 md:px-8">
+        <Link href={base} className="mr-auto inline-flex min-h-11 items-center font-semibold text-fg">
+          {dict.hero.name}
+          <span className="ml-1.5 font-normal text-fg-subtle">{dict.hero.altName}</span>
         </Link>
-        <nav className="hidden xl:block" aria-label={dict.common.primaryNavigation}>
-          <ul className="flex items-center gap-6 text-sm text-fg-muted">
-            {items.map((it) => (
-              <li key={it.href}>
-                <a
-                  href={it.href}
-                  className="rounded-xs px-1 py-0.5 transition-colors hover:text-fg focus-visible:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1"
-                >
-                  {it.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2">
-          <PrintButton label={dict.common.printPage} />
+        {!home && (
+          <nav className="hidden xl:block" aria-label={dict.common.primaryNavigation}>
+            <ul className="flex items-center gap-6 text-sm text-fg-muted">
+              {items.map((it) => (
+                <li key={it.href}>
+                  <a href={it.href} className="inline-flex min-h-11 items-center hover:text-fg">
+                    {it.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <div className="flex items-center gap-1">
+          {/* Home renders ⌘K and print once, in the rail. */}
+          {!home && (
+            <div className="hidden items-center gap-1 md:flex">
+              <PrintButton label={dict.common.printPage} />
+              <CommandPalette locale={locale} dict={dict} showWriting={showWriting} />
+            </div>
+          )}
           <LocaleSwitcher currentLocale={locale} />
-          <CommandPalette locale={locale} dict={dict} showWriting={showWriting} />
           <ThemeToggle
             labels={{
               theme: dict.common.theme,
@@ -98,28 +90,29 @@ export function Nav({ locale, dict, showWriting }: Props) {
             ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border text-fg-muted xl:hidden"
+            className={cn('tool', !home && 'xl:hidden')}
             aria-label={open ? dict.common.closeMenu : dict.common.openMenu}
             aria-expanded={open}
             aria-controls={mobileMenuId}
           >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+            {open ? <X className="size-[18px]" aria-hidden /> : <Menu className="size-[18px]" aria-hidden />}
           </button>
         </div>
       </div>
       <nav
         id={mobileMenuId}
+        data-mobile-nav
         hidden={!open}
-        className="xl:hidden"
+        className={cn(!home && 'xl:hidden')}
         aria-label={dict.common.mobileNavigation}
       >
-        <ul className="space-y-1 border-t border-border bg-surface px-6 py-4">
+        <ul className="mx-auto max-w-7xl border-t border-border px-5 py-2 md:px-8">
           {items.map((it) => (
             <li key={it.href}>
               <a
                 href={it.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-2 text-base text-fg-muted hover:bg-bg-subtle hover:text-fg"
+                className="flex min-h-11 items-center text-fg-muted hover:text-fg"
               >
                 {it.label}
               </a>
@@ -127,6 +120,6 @@ export function Nav({ locale, dict, showWriting }: Props) {
           ))}
         </ul>
       </nav>
-    </header>
+    </Bar>
   );
 }

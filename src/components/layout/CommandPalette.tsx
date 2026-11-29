@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import type { Dictionary } from '@/content/i18n';
+import { homeSections } from '@/lib/sections';
 
 const CommandPaletteDialog = dynamic(
   () => import('./CommandPaletteDialog').then((mod) => mod.CommandPaletteDialog),
@@ -37,16 +38,10 @@ export function CommandPalette({ locale, dict, showWriting }: Props) {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  const base = `/${locale}/`;
-  const items: Array<{ href: string; label: string }> = [
-    { href: `${base}#about`, label: dict.nav.about },
-    { href: `${base}#experience`, label: dict.nav.experience },
-    { href: `${base}#projects`, label: dict.nav.projects },
-    { href: `${base}#skills`, label: dict.nav.skills },
-    ...(showWriting ? [{ href: `${base}#writing`, label: dict.nav.writing }] : []),
-    { href: `${base}#manifesto`, label: dict.nav.manifesto },
-    { href: `${base}#contact`, label: dict.nav.contact },
-  ];
+  const items = homeSections(dict, showWriting).map(({ id, label }) => ({
+    href: `/${locale}/#${id}`,
+    label,
+  }));
 
   function goto(href: string) {
     setOpen(false);
@@ -66,9 +61,9 @@ export function CommandPalette({ locale, dict, showWriting }: Props) {
         onMouseEnter={preloadDialog}
         onFocus={preloadDialog}
         aria-label={dict.common.commandPaletteOpen}
-        className="no-print hidden items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5 font-mono text-[0.65rem] text-fg-muted transition-colors hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 md:inline-flex"
+        className="tool font-mono text-[0.8125rem]"
       >
-        <Search className="size-3" aria-hidden />
+        <Search className="size-4" aria-hidden />
         <span aria-hidden>⌘K</span>
       </button>
       {open ? (

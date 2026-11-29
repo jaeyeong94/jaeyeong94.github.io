@@ -2,7 +2,6 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { Sun, Moon, Monitor } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 type Theme = 'light' | 'dark' | 'system';
 const STORAGE_KEY = 'ted-ryu-theme';
@@ -94,12 +93,9 @@ export function ThemeToggle({ labels }: Props) {
       aria-label={`${labels.theme}: ${themeLabel}`}
       title={`${labels.theme}: ${themeLabel}`}
       suppressHydrationWarning
-      className={cn(
-        'inline-flex size-9 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:text-fg',
-        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1',
-      )}
+      className="tool"
     >
-      <Icon className="size-4" aria-hidden />
+      <Icon className="size-[18px]" aria-hidden />
     </button>
   );
 }

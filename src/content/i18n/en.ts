@@ -8,20 +8,11 @@ const dict: Dictionary = {
     description:
       'Backend engineer and tech lead at Kalron. I have built SaaS and AI orchestration backends.',
   },
-  nav: {
-    about: 'About',
-    manifesto: 'Approach',
-    experience: 'Experience',
-    projects: 'Projects',
-    skills: 'Skills',
-    writing: 'Writing',
-    contact: 'Contact',
-  },
   common: {
     present: 'Present',
     years: 'yr',
     months: 'mo',
-    showOlder: 'Show earlier experience',
+    showOlder: 'Show earlier roles · {count}',
     hideOlder: 'Hide',
     theme: 'Theme',
     themeLight: 'Light',
@@ -32,6 +23,7 @@ const dict: Dictionary = {
     closeMenu: 'Close menu',
     primaryNavigation: 'Primary navigation',
     mobileNavigation: 'Mobile navigation',
+    sectionNavigation: 'Sections',
     notFoundTitle: 'Page not found',
     notFoundDescription: 'The page you requested does not exist or has moved.',
     backHome: 'Go home',
@@ -51,65 +43,63 @@ const dict: Dictionary = {
   hero: {
     name: 'Ted Ryu',
     altName: 'Jaeyeong You',
-    role: 'Backend engineer and tech lead at Kalron',
+    headline: 'I design AI features all the way to the human handoff',
+    role: 'Backend engineer · Tech lead at Kalron',
     careerYears: '{years}+ years of experience',
-    tagline: 'I have built SaaS and AI orchestration backends.',
-    ctaProjects: 'View selected work',
-    ctaContact: 'Get in touch',
+    contractLabel: 'Contract',
     availability: {
-      open: 'Freelance available · Mostly remote',
+      open: 'Available for freelance work',
       limited: 'Selective engagements only',
       closed: 'Not taking new inquiries',
     },
-    availabilityBadge: {
-      open: 'Open',
-      limited: 'Limited',
-      closed: 'Closed',
-    },
+    workLabel: 'Work',
+    workValue: 'Mostly remote; I join meetings when needed',
+    scopeLabel: 'Scope',
+    scopeValue: 'Backend design and build, AWS deployment and operations, LLM integration',
   },
-  about: {
-    sectionTitle: 'About',
-    eyebrow: 'About',
-    impact:
-      'I have spent most of my career turning rough product ideas into systems people can actually use and teams can keep operating. Across fintech, blockchain, SaaS, and AI, the pattern has been the same: reduce complexity and shorten the distance from prototype to production.',
-    philosophyTitle: 'What I care about',
-    philosophy1:
-      'The resume carries the numbers, but I care more about the structure underneath them. I keep returning to release pipelines that can be rolled back without panic, payment and settlement flows that stay consistent under failure, and operator-facing tools that still leave room for human judgment when the stakes are real.',
-    philosophy2:
-      'LinkedIn and a resume usually preserve titles and outcomes. GitHub and writing preserve how you think. I try to leave both behind: evidence that something shipped, and a clear trail of why the system took this shape. New tools matter, but clear ownership, observability, and boring reliability matter longer.',
-    philosophy3:
-      'Recently that has meant wiring LLMs and agents into product and back-office workflows. I like automation, but I do not romanticize it. I prefer to be explicit about what the system can safely repeat and what a person still needs to decide. More than shipping fast, I care about leaving a system that still runs well after the excitement wears off.',
+  now: {
+    sectionTitle: 'Current work',
+    lede:
+      "I added handoff to human agents, conversation summaries and response evaluation to Kalron's LINE chatbot. I also built the agent flow for an insurance back office and automatic schedule entry for an AI CRM.",
+    flowTitle: 'Kalron · LINE support flow',
+    existing: 'Existing',
+    built: 'Built by me',
+    steps: [
+      { key: 'inquiry', label: 'LINE inquiry', mine: false },
+      { key: 'auto-reply', label: 'Automatic reply', mine: false },
+      { key: 'send', label: 'Reply sent', mine: false },
+      { key: 'handoff', label: 'Handoff to an agent', mine: true, when: "When the bot can't answer" },
+      { key: 'absence', label: 'Absence handling', mine: true, note: 'when no agent is available' },
+      { key: 'summary', label: 'Conversation summary', mine: true },
+      { key: 'evaluation', label: 'Response evaluation', mine: true, when: 'Runs as a separate check' },
+    ],
+    flowNote: 'What I added to three bots already in production',
+    flowStack: 'NestJS · LINE API · Gemini',
   },
-  manifesto: {
-    sectionTitle: 'Working with AI',
-    eyebrow: 'Approach',
+  approach: {
+    sectionTitle: 'How I work',
     thesis:
       'I move fast with AI, but I keep architecture, guardrails, and final verification in human hands.',
-    mindsetTitle: 'Principles',
-    actionsTitle: 'In practice',
-    mindset: [
+    principles: [
       {
         key: 'structure',
-        title: 'I design the structure first',
-        note:
-          'For agentic systems and automation, architecture, guardrails, and auditability come before prompt iteration.',
+        title: 'I set the structure first',
+        note: 'For agents and automation too, I design boundaries, guardrails and audit logs before prompts.',
       },
       {
-        key: 'verify',
-        title: 'I verify through domain knowledge',
-        note:
-          'The more I understand the domain, the better I can ask, review, and reject low-quality output.',
+        key: 'judgment',
+        title: 'I leave room for human judgment',
+        note: 'I separate what a system repeats from what a person must decide.',
       },
-    ],
-    actions: [
-      'I turn repetitive work and ops bottlenecks into automatable workflows.',
-      'I prototype small, then let metrics and user feedback decide the next move.',
-      'I adopt new tools quickly, but I hold production quality to a stricter bar.',
+      {
+        key: 'rollback',
+        title: 'I deploy so changes can be undone',
+        note: 'Before anything else, I set up deploys that can be rolled back without panic.',
+      },
     ],
   },
   experience: {
     sectionTitle: 'Experience',
-    eyebrow: 'Experience',
     items: {
       kalron: {
         company: 'Kalron',
@@ -168,15 +158,10 @@ const dict: Dictionary = {
     },
   },
   projects: {
-    sectionTitle: 'Projects',
-    eyebrow: 'Selected Work',
-    description: 'Public products alongside key private work.',
+    sectionTitle: 'Selected work',
     viewSite: 'Open site',
     viewCaseStudy: 'Case study',
     backToProjects: 'Back to projects',
-    publicGroup: 'Live products',
-    publicGroupDesc: 'Services delivered through freelance engagements',
-    internalGroup: 'Private work',
     status: {
       live: 'Live',
       internal: 'Private',
@@ -186,11 +171,13 @@ const dict: Dictionary = {
         title: 'Randibot',
         desc:
           'RCMS · K-Startup research budget management SaaS. ETL pipeline and multi-tenant backend for public-funded project operations.',
+        meta: ['2024.02 – 04', '2024.09 – 12'],
       },
       momentir: {
         title: 'Momentir',
         desc:
           'AI-powered CRM for insurance agents. Uses LLMs to summarize client notes and auto-schedule follow-ups.',
+        meta: ['Freelance via DIO'],
       },
       nursevillage: {
         title: 'Nursevillage',
@@ -206,6 +193,7 @@ const dict: Dictionary = {
         title: 'FLFI Fintech Platform',
         desc:
           'NestJS + Vue 3 + AWS end-to-end architecture, blue-green delivery, image CDN, and Web3 DApp.',
+        meta: ['2021.04 – 2023.04', 'Tech Lead'],
       },
       'ontoh-vision': {
         title: 'Ontoh Vision',
@@ -220,16 +208,16 @@ const dict: Dictionary = {
   },
   skills: {
     sectionTitle: 'Skills',
-    eyebrow: 'Craft',
-    description:
-      "Split between 'signature stacks' and secondary tools picked up where needed.",
-    signaturesTitle: 'Signature stacks',
-    othersTitle: 'Other tools I reach for',
     signatures: [
       {
         key: 'backend-ts',
         title: 'Node.js · NestJS · TypeScript',
         note: 'Primary stack for SaaS/fintech backends — REST, event-driven, multi-tenant.',
+      },
+      {
+        key: 'ai',
+        title: 'LLM · RAG',
+        note: 'OpenAI API + LangChain for RAG and agent workflows.',
       },
       {
         key: 'cloud',
@@ -240,11 +228,6 @@ const dict: Dictionary = {
         key: 'data',
         title: 'PostgreSQL · Redis',
         note: 'Schema design, indexing, caching, and queues to separate read/write paths.',
-      },
-      {
-        key: 'ai',
-        title: 'LLM · RAG',
-        note: 'OpenAI API + LangChain for RAG and agent workflows.',
       },
       {
         key: 'blockchain',
@@ -297,42 +280,11 @@ const dict: Dictionary = {
       },
     },
   },
-  reading: {
-    sectionTitle: 'Reading & Tools',
-    eyebrow: 'Reading · Tools',
-    booksTitle: 'Currently reading',
-    toolsTitle: 'Daily tools',
-  },
-  interests: {
-    sectionTitle: 'Interests',
-    eyebrow: 'Interests',
-    items: {
-      infra: {
-        title: 'Infrastructure reliability',
-        desc: 'SDLC · CI/CD · zero-downtime delivery · observability.',
-      },
-      ai: {
-        title: 'AI / LLM applications',
-        desc: 'RAG pipelines, vector DBs, and agent workflows.',
-      },
-      blockchain: {
-        title: 'Blockchain',
-        desc: 'DApps, smart contracts, and Web3 frontends.',
-      },
-      network: {
-        title: 'Networking & security',
-        desc: 'Real-time (WebSocket / RTSP), authn/authz design.',
-      },
-    },
-  },
   contact: {
-    sectionTitle: 'Contact',
-    eyebrow: 'Contact',
-    headline: "Let's build the next thing together.",
-    cta: 'Open to new opportunities and collaborations. Reach out on any channel below.',
+    sectionTitle: 'Project inquiry',
+    cta: "Tell me what you want to build, your timeline and the kind of contract. I'll reply with what I can take on and when I can start.",
     locationLabel: 'Location',
     locationValue: 'Seoul, Korea',
-    emailLabel: 'Email',
     freelanceLabel: 'Freelance profile',
     freelanceValue: 'heyted.dev',
     githubLabel: 'GitHub',

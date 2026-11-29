@@ -30,7 +30,7 @@ export function CommandPaletteDialog({
       <Dialog.Portal>
         <Dialog.Overlay className="cmdk-overlay fixed inset-0 z-50 bg-black/50 backdrop-blur-xs" />
         <Dialog.Content
-          className="cmdk-content fixed left-1/2 top-[20vh] z-50 w-[92vw] max-w-lg -translate-x-1/2 rounded-xl border border-border bg-surface p-2 shadow-2xl"
+          className="cmdk-content fixed left-1/2 top-[20vh] z-50 w-[92vw] max-w-lg -translate-x-1/2 rounded-2xl border border-border bg-surface p-2 shadow-2xl"
           onOpenAutoFocus={(event) => {
             const input = (event.currentTarget as HTMLElement).querySelector('input');
             if (!input) return;
@@ -52,7 +52,7 @@ export function CommandPaletteDialog({
                 placeholder={searchPlaceholder}
                 className="flex-1 bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-hidden"
               />
-              <kbd className="font-mono text-[0.6rem] text-fg-subtle">ESC</kbd>
+              <kbd className="font-mono text-[0.8125rem] text-fg-subtle">ESC</kbd>
             </div>
             <Command.List className="max-h-80 overflow-y-auto p-1.5">
               <Command.Empty className="px-3 py-6 text-center text-sm text-fg-muted">
@@ -60,16 +60,16 @@ export function CommandPaletteDialog({
               </Command.Empty>
               <Command.Group
                 heading={heading}
-                className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-[0.65rem] **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group-heading]]:tracking-[0.2em] **:[[cmdk-group-heading]]:text-fg-subtle"
+                className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-[0.8125rem] **:[[cmdk-group-heading]]:text-fg-subtle"
               >
                 {items.map((item) => (
                   <Command.Item
                     key={item.href}
                     value={item.label}
                     onSelect={() => onSelect(item.href)}
-                    className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm text-fg aria-selected:bg-accent-1/15 aria-selected:text-accent-1"
+                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-control px-3 text-sm text-fg aria-selected:bg-bg-subtle"
                   >
-                    <span aria-hidden className="font-mono text-[0.65rem] text-fg-subtle">
+                    <span aria-hidden className="font-mono text-[0.8125rem] text-fg-subtle">
                       #
                     </span>
                     {item.label}
