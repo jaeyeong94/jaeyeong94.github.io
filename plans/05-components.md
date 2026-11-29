@@ -44,8 +44,9 @@
 
 ### `<Hero>`
 - H1 이름(+ altName) · availability(프리랜서 우선) · 역할/태그라인 · CTA · 퀵링크(heyted.dev · GitHub · LinkedIn)
+- 역할 줄 끝에 경력 연차(`hero.careerYears` 의 `{years}` 를 `careerMonths` 로 계산한 내림 연수로 채움, ko "경력 11년+" · en "11+ years of experience"). 화면 · 인쇄 모두 나온다 ([03](./03-content-model.md#경력-연차-careermonths))
 - 인쇄 전용 연락처 줄(`.resume-print-only`)
-- 2026-11 stage 0에서 마스트헤드 · proof 통계(경력 연차 · 0→1 건수 · 인프라) · Now 블록 · 키워드 줄을 삭제했다. 이 블록들의 수치는 화면 · 인쇄 · 메타(OG 이미지 포함) 어디에도 남지 않는다
+- 2026-11 stage 0에서 마스트헤드 · proof 통계(경력 연차 · 0→1 건수 · 인프라) · Now 블록 · 키워드 줄을 삭제했다. 이 블록들의 수치는 화면 · 인쇄 · 메타(OG 이미지 포함) 어디에도 남지 않는다. 경력 연차는 이후 계산값으로 역할 줄에만 다시 넣었다
 
 ### `<About>` (#about)
 - impact 문장(인쇄에도 나옴) · "일에 대한 태도" 문단 3개(화면 전용)

@@ -85,9 +85,18 @@ export interface ResumeData {
 - `next.config.ts` 의 `env.BUILD_TIME = new Date().toISOString()` 이 서버 · 클라이언트 번들에 같은 값으로 인라인된다
 - `src/lib/date.ts`: `BUILD_MONTH = (BUILD_TIME || 현재 ISO).slice(0, 7)` (UTC 연-월), `BUILD_DATE = parseDate(BUILD_MONTH)` (그 달 1일, 로컬 시간)
 - UTC 연-월만 읽으므로 SSR과 hydration 결과가 방문자 타임존과 관계없이 같다
-- 사용처: `monthsBetween` 의 기본 `now`, `Experience` 의 `present` 종료 `<time dateTime>`
+- 사용처: `monthsBetween` 의 기본 `now`, `careerMonths` 의 기본 `now`, `Experience` 의 `present` 종료 `<time dateTime>`
 - Footer `©` 연도는 서버 컴포넌트의 `new Date()`, 홈 2개 URL의 sitemap `lastModified` 는 `BUILD_TIME` 을 직접 읽는다. 둘 다 결국 빌드 시점 값이다
-- 그래서 재직 기간 · ©는 재빌드해야 바뀐다. 월 1회 schedule 빌드가 이를 갱신한다 ([07](./07-ci-cd.md))
+- 그래서 재직 기간 · 경력 연차 · ©는 재빌드해야 바뀐다. 월 1회 schedule 빌드가 이를 갱신한다 ([07](./07-ci-cd.md))
+
+## 경력 연차 (`careerMonths`)
+
+Hero의 "경력 N년+" 는 `resume.ts` 의 `careerMonths(resume.experiences)` 를 12로 나눠 내림한 값이다. 원티드와 같은 방식으로 센다.
+
+- 경력 구간을 월 단위로 합집합한다. 겹치는 달은 한 번만 센다
+- 끝 월을 포함한다 (`2020-01 ~ 2020-01` 은 1개월). `present` 는 `BUILD_MONTH` 까지
+- 경력 사이 공백은 세지 않는다
+- 테스트: `tests/career.test.ts` (고정 입력), `tests/export.test.ts` · `tests/e2e/smoke.spec.ts` 의 연차 가드는 같은 함수로 만든 문자열만 허용하고 다른 "N년+ / N+ years" 는 막는다
 
 ## 실제 데이터 매핑 (원본 → ID)
 

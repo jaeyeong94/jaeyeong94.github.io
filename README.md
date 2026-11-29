@@ -59,5 +59,5 @@ pnpm qa:print
 - `src/components/`: 섹션/레이아웃/UI 컴포넌트
 - `src/content/`: i18n 사전, 프로젝트/글 콘텐츠, 이력 데이터
 - `src/lib/`: SEO, 날짜, OG 이미지 헬퍼
-- `tests/`: export smoke, E2E, 시각 회귀 테스트
+- `tests/`: export smoke, 경력 연차 계산 단위 테스트, E2E, 시각 회귀 테스트
 - `plans/`: 구현 메모 및 계획

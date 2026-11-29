@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import en from '../../src/content/i18n/en';
 import ko from '../../src/content/i18n/ko';
 import { projectCaseStudies, type ProjectCaseStudyId } from '../../src/content/projects';
-import { resume, type ExperienceId } from '../../src/content/resume';
+import { careerMonths, resume, type ExperienceId } from '../../src/content/resume';
 import { locales } from '../../src/lib/i18n';
 
 // Copy comes from the dictionaries so editing a string does not break these tests.
@@ -10,8 +10,13 @@ import { locales } from '../../src/lib/i18n';
 const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://jaeyeong.me';
 
 // Career totals such as "13년+" or "11+ years" were unsourced and are gone; per-role
-// durations stay.
+// durations stay. The one exception is the Hero's total, computed from resume.experiences.
 const careerYearsClaim = /\d+\s*(?:년|years?|yrs?)\s*\+|\d+\+\s*(?:년|years?|yrs?)/i;
+const careerYears = Math.floor(careerMonths(resume.experiences) / 12);
+const careerYearsText = {
+  ko: ko.hero.careerYears.replace('{years}', String(careerYears)),
+  en: en.hero.careerYears.replace('{years}', String(careerYears)),
+};
 
 function stackOf(id: ExperienceId) {
   const experience = resume.experiences.find((item) => item.id === id);
@@ -72,11 +77,13 @@ test('renders localized navigation affordances on the Korean homepage', async ({
   await expect(page.getByRole('button', { name: ko.common.commandPaletteOpen })).toBeVisible();
   await expect(page.getByRole('heading', { name: ko.writing.sectionTitle, exact: true })).toBeVisible();
   await expect(page.getByText(ko.hero.role)).toBeVisible();
+  await expect(page.getByText(careerYearsText.ko)).toBeVisible();
   await expect(about.getByText(ko.about.impact)).toBeVisible();
   await expect(about.getByText(ko.about.philosophy2).first()).toBeVisible();
   await expect(page.getByRole('link', { name: ko.hero.ctaProjects })).toBeVisible();
   await expect(page.getByRole('link', { name: ko.nav.manifesto })).toBeVisible();
-  await expect(page.getByText(ko.projects.status.live).first()).toBeVisible();
+  // Scoped: the Kalron bullet in the print-only list also contains this phrase.
+  await expect(page.locator('#projects').getByText(ko.projects.status.live).first()).toBeVisible();
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${site}/og.png`);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
@@ -121,7 +128,8 @@ test('renders a print-friendly resume view on the Korean homepage', async ({ pag
   await expect(experience.getByText(stackOf('miso')).first()).toBeVisible();
   // Print expands collapsed bullets, so it must not bring back claims the screen dropped.
   const printedText = await page.locator('body').innerText();
-  expect(printedText).not.toMatch(careerYearsClaim);
+  expect(printedText).toContain(careerYearsText.ko);
+  expect(printedText.replaceAll(careerYearsText.ko, '')).not.toMatch(careerYearsClaim);
   expect(printedText).not.toContain('(측정');
   await expect(page.getByRole('link', { name: ko.hero.ctaProjects })).toBeHidden();
   await expect(page.getByRole('heading', { name: ko.contact.sectionTitle })).toBeHidden();
@@ -129,7 +137,9 @@ test('renders a print-friendly resume view on the Korean homepage', async ({ pag
 
   for (const locale of locales) {
     await page.goto(`/${locale}/`);
-    expect(await page.locator('body').innerText(), locale).not.toMatch(careerYearsClaim);
+    const text = await page.locator('body').innerText();
+    expect(text, locale).toContain(careerYearsText[locale]);
+    expect(text.replaceAll(careerYearsText[locale], ''), locale).not.toMatch(careerYearsClaim);
   }
 });
 

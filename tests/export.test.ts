@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import en from '../src/content/i18n/en';
 import ko from '../src/content/i18n/ko';
 import { projectCaseStudies } from '../src/content/projects';
-import { locales } from '../src/lib/i18n';
+import { careerMonths, resume } from '../src/content/resume';
+import { locales, type Locale } from '../src/lib/i18n';
 
 const outDir = resolve(process.cwd(), 'out');
 const dictionaries = { ko, en };
@@ -74,6 +75,14 @@ function renderedMarkup(html: string) {
 // durations ("2년 7개월") carry no "+" and stay.
 const careerYearsClaim = /\d+\s*(?:년|years?|yrs?)\s*\+|\d+\+\s*(?:년|years?|yrs?)/i;
 
+// The one allowed career total: the Hero's, computed from resume.experiences (union of months,
+// end month counted, gaps excluded). Derived here the same way, so assumes the export was built
+// in the current UTC month.
+function careerYearsText(locale: Locale) {
+  const years = Math.floor(careerMonths(resume.experiences) / 12);
+  return dictionaries[locale].hero.careerYears.replace('{years}', String(years));
+}
+
 // Stage 0 removed every unverified figure from experience bullets and case studies; a number may
 // come back only once the fact sheet confirms it. Each alternative is one kind of figure.
 const quantitativeClaim = new RegExp(
@@ -117,8 +126,11 @@ const confirmedHomeFigures = [
   '3개 봇', // Kalron: the three LINE bots (F33)
 ];
 
-function homeClaimText(markup: string) {
-  return confirmedHomeFigures.reduce((text, phrase) => text.replaceAll(phrase, ''), claimText(markup));
+function homeClaimText(markup: string, locale: Locale) {
+  return [...confirmedHomeFigures, careerYearsText(locale)].reduce(
+    (text, phrase) => text.replaceAll(phrase, ''),
+    claimText(markup),
+  );
 }
 
 // Posts also carry numbered headings ("2. i18n"), and a few figures that
@@ -214,11 +226,15 @@ describe('static export smoke', () => {
     expect(html.indexOf('id="writing"')).toBeLessThan(html.indexOf('id="manifesto"'));
   });
 
-  it('renders no career-total years claim or measurement-tool annotation on the home page', () => {
+  it('renders the computed career total and no other years claim on the home page', () => {
     for (const locale of locales) {
       const html = readExportedHtml(`${locale}/index.html`);
+      const careerTotal = careerYearsText(locale);
+      expect(textOf(renderedMarkup(html)), locale).toContain(careerTotal);
+      // The exemption is that exact string: the same copy with any other number still fails.
+      expect(careerTotal.replace(/\d+/, '13'), locale).toMatch(careerYearsClaim);
       // Scripts kept on purpose: the RSC payload carries the whole dictionary, hidden copy included.
-      expect(textOf(html), locale).not.toMatch(careerYearsClaim);
+      expect(textOf(html).replaceAll(careerTotal, ''), locale).not.toMatch(careerYearsClaim);
     }
     expect(readExportedHtml('ko/index.html')).not.toContain('(측정');
   });
@@ -233,7 +249,7 @@ describe('static export smoke', () => {
         '',
       );
       const pages = [
-        [`${locale} home`, homeClaimText(home)],
+        [`${locale} home`, homeClaimText(home, locale)],
         ...Object.keys(projectCaseStudies).map((slug) => [
           `${locale} ${slug}`,
           claimText(mainOf(`${locale}/projects/${slug}/index.html`)),

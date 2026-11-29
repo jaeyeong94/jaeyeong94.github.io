@@ -53,6 +53,7 @@ const dict: Dictionary = {
     name: 'Ted Ryu',
     altName: 'Jaeyeong You',
     role: 'Backend engineer and former tech lead on the FLFI fintech platform',
+    careerYears: '{years}+ years of experience',
     tagline: 'I have built SaaS and AI orchestration backends.',
     ctaProjects: 'View selected work',
     ctaContact: 'Get in touch',

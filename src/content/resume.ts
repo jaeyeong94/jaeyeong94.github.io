@@ -1,4 +1,4 @@
-import { BUILD_DATE } from '@/lib/date';
+import { BUILD_DATE, BUILD_MONTH } from '@/lib/date';
 
 export type DateString = `${number}-${number}`;
 
@@ -355,4 +355,19 @@ export function monthsBetween(start: DateString, end: DateString | 'present', no
     (endDate.getFullYear() - startDate.getFullYear()) * 12 +
     (endDate.getMonth() - startDate.getMonth())
   );
+}
+
+// Total career length as Wanted counts it: a month counts once however many roles overlap it,
+// each role's end month counts, and gaps between roles do not. 'present' runs through `now`.
+export function careerMonths(
+  experiences: ReadonlyArray<Pick<Experience, 'start' | 'end'>>,
+  now: DateString = BUILD_MONTH,
+) {
+  const months = new Set<number>();
+  for (const { start, end } of experiences) {
+    const [sy, sm] = start.split('-').map(Number);
+    const [ey, em] = (end === 'present' ? now : end).split('-').map(Number);
+    for (let month = sy * 12 + sm; month <= ey * 12 + em; month++) months.add(month);
+  }
+  return months.size;
 }

@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Globe } from 'lucide-react';
 import { Github, Linkedin } from '@/components/ui/BrandIcons';
 import type { Dictionary } from '@/content/i18n';
 import type { Locale } from '@/lib/i18n';
-import { resume } from '@/content/resume';
+import { careerMonths, resume } from '@/content/resume';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -13,6 +13,7 @@ interface Props {
 
 export function Hero({ locale, dict }: Props) {
   const availability = resume.availability;
+  const careerYears = Math.floor(careerMonths(resume.experiences) / 12);
   const printContacts = [
     {
       label: `${resume.profile.emailUser}@${resume.profile.emailDomain}`,
@@ -61,7 +62,9 @@ export function Hero({ locale, dict }: Props) {
 
         {/* Role + tagline */}
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg md:mt-8 md:text-lg/7">
-          <span className="block">{dict.hero.role}</span>
+          <span className="block">
+            {dict.hero.role} · {dict.hero.careerYears.replace('{years}', String(careerYears))}
+          </span>
           <span className="mt-1.5 block text-fg-muted">{dict.hero.tagline}</span>
         </p>
 
