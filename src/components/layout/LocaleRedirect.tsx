@@ -27,7 +27,7 @@ export function LocaleRedirect() {
     <main className="flex min-h-screen items-center justify-center">
       <span
         aria-hidden
-        className="size-8 animate-spin rounded-full border-2 border-border border-t-accent-1"
+        className="size-8 animate-spin rounded-full border-2 border-border border-t-fg"
       />
     </main>
   );

@@ -6,20 +6,11 @@ const dict = {
     description:
       'Kalron에서 테크리드를 맡고 있는 백엔드 개발자. SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
   },
-  nav: {
-    about: '소개',
-    manifesto: '작업 방식',
-    experience: '경력',
-    projects: '프로젝트',
-    skills: '기술',
-    writing: '글',
-    contact: '연락처',
-  },
   common: {
     present: '현재',
     years: '년',
     months: '개월',
-    showOlder: '이전 경력 보기',
+    showOlder: '이전 경력 보기 · {count}개',
     hideOlder: '접기',
     theme: '테마',
     themeLight: '라이트',
@@ -30,6 +21,7 @@ const dict = {
     closeMenu: '메뉴 닫기',
     primaryNavigation: '주요 메뉴',
     mobileNavigation: '모바일 메뉴',
+    sectionNavigation: '섹션',
     notFoundTitle: '페이지를 찾을 수 없습니다',
     notFoundDescription: '요청한 주소가 없거나 이동되었습니다.',
     backHome: '홈으로 이동',
@@ -49,65 +41,64 @@ const dict = {
   hero: {
     name: '유재영',
     altName: 'Ted Ryu',
-    role: 'Kalron에서 테크리드를 맡고 있는 백엔드 개발자',
+    headline: 'AI가 답하고 사람이 넘겨받는 지점까지 설계합니다',
+    role: '백엔드 개발자 · Kalron 테크리드',
     careerYears: '경력 {years}년+',
-    tagline: 'SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
-    ctaProjects: '주요 작업 보기',
-    ctaContact: '연락하기',
+    contractLabel: '계약',
     availability: {
-      open: '프리랜서 계약 가능 · 원격 위주',
+      open: '프리랜서 계약 가능',
       limited: '한정 프로젝트만 가능',
       closed: '현재 신규 문의 비공개',
     },
-    availabilityBadge: {
-      open: '가능',
-      limited: '한정',
-      closed: '마감',
-    },
+    workLabel: '근무',
+    workValue: '원격 위주, 필요하면 미팅 참석',
+    scopeLabel: '맡는 일',
+    scopeValue: '백엔드 설계 · 구현, AWS 배포 · 운영, LLM 기능 연동',
   },
-  about: {
-    sectionTitle: '소개',
-    eyebrow: 'About',
-    impact:
-      '처음부터 거창한 플랫폼을 말하기보다, 사람들이 실제로 쓰고 팀이 끝까지 운영할 수 있는 제품을 만드는 일을 오래 해 왔습니다. 핀테크, 블록체인, SaaS, AI를 오가며 결국 같은 일을 반복해 왔습니다. 복잡한 흐름을 단순한 시스템으로 정리하고, 프로토타입에서 프로덕션까지 거리를 좁히는 일입니다.',
-    philosophyTitle: '일에 대한 태도',
-    philosophy1:
-      '이력서에는 숫자가 남지만, 제가 더 중요하게 보는 건 그 숫자를 버티게 하는 구조입니다. 당황하지 않고 롤백할 수 있는 배포 체계, 실패 상황에서도 어긋나지 않는 결제·정산 흐름, 사람이 마지막 판단을 내릴 수 있게 남겨둔 운영 화면. 이런 것들을 꾸준히 설계해 왔습니다.',
-    philosophy2:
-      'LinkedIn과 이력서에는 역할과 숫자가 남고, GitHub와 글에는 사고방식이 남는다고 생각합니다. 그래서 공개된 코드와 문서도 무엇을 만들었는지뿐 아니라, 왜 그런 구조를 택했는지가 드러나길 바랍니다. 새 도구는 빠르게 받아들이되, 책임 경계와 관측 가능성은 더 엄격하게 챙기는 편입니다.',
-    philosophy3:
-      '최근에는 LLM과 에이전트를 제품과 백오피스에 연결하는 일을 자주 합니다. 다만 자동화를 과장하지는 않습니다. 시스템이 안전하게 반복할 수 있는 일과 사람이 끝까지 판단해야 하는 일을 분리하는 쪽을 선호합니다. 빨리 만드는 것보다, 빨리 만들고도 오래 운영할 수 있는 상태를 남기는 개발자이고 싶습니다.',
+  now: {
+    sectionTitle: '지금 하는 일',
+    lede:
+      'Kalron의 LINE 챗봇에 상담원 인계와 상담 요약, 응답 평가를 붙였습니다. 보험 백오피스의 에이전트 흐름과 AI CRM의 일정 자동 등록도 만들었습니다.',
+    flowTitle: 'Kalron · LINE 상담 흐름',
+    existing: '기존',
+    built: '직접 만듦',
+    // `when` is the condition line drawn above a step; `mine` marks the parts Ted built.
+    steps: [
+      { key: 'inquiry', label: 'LINE 문의', mine: false },
+      { key: 'auto-reply', label: '자동 응답', mine: false },
+      { key: 'send', label: '답변 전송', mine: false },
+      { key: 'handoff', label: '상담원 인계', mine: true, when: '자동 응답이 어려울 때' },
+      { key: 'absence', label: '부재 처리', mine: true, note: '상담원 부재 시' },
+      { key: 'summary', label: '상담 요약', mine: true },
+      { key: 'evaluation', label: '응답 평가', mine: true, when: '따로 도는 점검' },
+    ],
+    flowNote: '운영 중이던 봇 3개를 이어받아 붙인 부분',
+    flowStack: 'NestJS · LINE API · Gemini',
   },
-  manifesto: {
-    sectionTitle: 'AI 작업 방식',
-    eyebrow: 'Approach',
+  approach: {
+    sectionTitle: '일하는 방식',
     thesis:
       'AI로 속도를 높이되, 구조와 가드레일, 최종 검증은 사람이 책임져야 한다고 믿습니다.',
-    mindsetTitle: 'Principles',
-    actionsTitle: 'In practice',
-    mindset: [
+    principles: [
       {
         key: 'structure',
-        title: '구조를 먼저 설계합니다',
-        note:
-          '에이전트와 자동화는 프롬프트보다 아키텍처, 가드레일, 감사 가능성이 먼저라고 봅니다.',
+        title: '구조부터 정합니다',
+        note: '에이전트와 자동화도 프롬프트보다 경계, 가드레일, 감사 기록을 먼저 설계합니다.',
       },
       {
-        key: 'verify',
-        title: '도메인 지식으로 검증합니다',
-        note:
-          '알고 있는 만큼 더 정확히 요청할 수 있고, 더 빨리 결과를 걸러낼 수 있습니다.',
+        key: 'judgment',
+        title: '사람이 판단할 자리를 남깁니다',
+        note: '시스템이 반복할 일과 사람이 끝까지 판단할 일을 나눕니다.',
       },
-    ],
-    actions: [
-      '반복 업무와 운영 병목을 자동화할 수 있는 워크플로우로 바꿉니다.',
-      '작게 프로토타입을 만들고, 지표와 사용자 피드백을 보며 다음 단계를 정합니다.',
-      '새 도구는 빠르게 받아들이되, 프로덕션 품질 기준은 더 엄격하게 봅니다.',
+      {
+        key: 'rollback',
+        title: '되돌릴 수 있게 배포합니다',
+        note: '당황하지 않고 롤백할 수 있는 배포 체계를 먼저 갖춥니다.',
+      },
     ],
   },
   experience: {
     sectionTitle: '경력',
-    eyebrow: 'Experience',
     items: {
       kalron: {
         company: 'Kalron',
@@ -165,15 +156,10 @@ const dict = {
     },
   },
   projects: {
-    sectionTitle: '프로젝트',
-    eyebrow: 'Selected Work',
-    description: '공개된 제품과 비공개 주요 작업을 함께 정리.',
+    sectionTitle: '대표 작업',
     viewSite: '사이트 열기',
     viewCaseStudy: '상세 보기',
     backToProjects: '프로젝트로 돌아가기',
-    publicGroup: '공개 제품',
-    publicGroupDesc: '프리랜서 포지션으로 작업한 서비스',
-    internalGroup: '비공개 프로젝트',
     status: {
       live: '운영 중',
       internal: '비공개',
@@ -183,11 +169,14 @@ const dict = {
         title: 'Randibot',
         desc:
           'RCMS · K-Startup 연구비 관리 SaaS. 국책 사업 예산집행 데이터를 자동 수집 · 변환 · 저장하는 ETL 파이프라인과 멀티테넌트 백엔드.',
+        // Home row meta lines, from the case study's timeline.
+        meta: ['2024.02 – 04', '2024.09 – 12'],
       },
       momentir: {
         title: 'Momentir',
         desc:
           'AI 기반 보험 GA 고객관리 SaaS. LLM으로 고객 노트를 요약하고 일정을 자동 등록.',
+        meta: ['DIO 프리랜서 프로젝트'],
       },
       nursevillage: {
         title: 'Nursevillage',
@@ -202,6 +191,7 @@ const dict = {
         title: 'FLFI 핀테크 플랫폼',
         desc:
           'NestJS + Vue 3 + AWS 기반 서비스 아키텍처 전체 설계 · 무중단 Blue-Green · 이미지 CDN · Web3 DApp.',
+        meta: ['2021.04 – 2023.04', 'Tech Lead'],
       },
       'ontoh-vision': {
         title: 'Ontoh Vision',
@@ -215,16 +205,16 @@ const dict = {
   },
   skills: {
     sectionTitle: '기술',
-    eyebrow: 'Craft',
-    description:
-      '"시그니처 스택"과, 필요에 따라 선택해 쓰는 보조 도구로 나누어 정리.',
-    signaturesTitle: '시그니처 스택',
-    othersTitle: '그 외 익숙한 도구',
     signatures: [
       {
         key: 'backend-ts',
         title: 'Node.js · NestJS · TypeScript',
         note: 'SaaS · 핀테크 백엔드의 주력. RESTful · 이벤트 기반 · 멀티테넌시까지.',
+      },
+      {
+        key: 'ai',
+        title: 'LLM · RAG',
+        note: 'OpenAI API + LangChain 으로 RAG/에이전트 플로우 구축.',
       },
       {
         key: 'cloud',
@@ -235,11 +225,6 @@ const dict = {
         key: 'data',
         title: 'PostgreSQL · Redis',
         note: '스키마 설계 · 인덱싱 · 캐싱 · 이벤트 큐로 읽기/쓰기 경로를 분리.',
-      },
-      {
-        key: 'ai',
-        title: 'LLM · RAG',
-        note: 'OpenAI API + LangChain 으로 RAG/에이전트 플로우 구축.',
       },
       {
         key: 'blockchain',
@@ -288,42 +273,11 @@ const dict = {
       },
     },
   },
-  reading: {
-    sectionTitle: '요즘 참고',
-    eyebrow: 'Reading · Tools',
-    booksTitle: '읽고 있는 책',
-    toolsTitle: '도구',
-  },
-  interests: {
-    sectionTitle: '관심사',
-    eyebrow: 'Interests',
-    items: {
-      infra: {
-        title: '인프라 안정성',
-        desc: 'SDLC · CI/CD · 무중단 배포 · 관측성(모니터링/로깅/알림).',
-      },
-      ai: {
-        title: 'AI / LLM 응용',
-        desc: 'RAG 파이프라인 · Vector DB · Agent 워크플로우 설계.',
-      },
-      blockchain: {
-        title: '블록체인',
-        desc: 'DApp · 스마트 컨트랙트 · Web3 프론트엔드.',
-      },
-      network: {
-        title: '네트워크 · 보안',
-        desc: 'WebSocket · RTSP 실시간 통신, 인증/권한 설계.',
-      },
-    },
-  },
   contact: {
-    sectionTitle: '연락처',
-    eyebrow: 'Contact',
-    headline: '다음 프로젝트를 함께 만들어봅시다.',
-    cta: '새로운 기회나 협업을 환영합니다. 아래 채널로 편하게 연락 주세요.',
+    sectionTitle: '프로젝트 문의',
+    cta: '만들려는 것과 일정, 계약 형태를 적어 보내 주세요. 가능한 범위와 시작 시점을 알려 드립니다.',
     locationLabel: '위치',
     locationValue: 'Seoul, Korea',
-    emailLabel: '이메일',
     freelanceLabel: '프리랜서 소개',
     freelanceValue: 'heyted.dev',
     githubLabel: 'GitHub',

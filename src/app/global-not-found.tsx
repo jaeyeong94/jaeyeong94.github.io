@@ -20,12 +20,12 @@ export default function GlobalNotFound() {
       <body>
         <script dangerouslySetInnerHTML={{ __html: legacyLocaleRedirect }} />
         <main className="section-frame flex min-h-screen flex-col items-center justify-center gap-4 py-24 text-center">
-          <p className="text-sm uppercase tracking-widest text-fg-subtle">404</p>
-          <h1 className="text-3xl font-bold text-fg">{dict.common.notFoundTitle}</h1>
+          <p className="font-mono text-[0.8125rem] text-fg-subtle">404</p>
+          <h1 className="text-[1.875rem] font-semibold leading-[1.3] text-fg">{dict.common.notFoundTitle}</h1>
           <p className="max-w-[38rem] text-fg-muted">{dict.common.notFoundDescription}</p>
           <Link
             href={`/${defaultLocale}/`}
-            className="text-accent-1 underline underline-offset-4"
+            className="underline underline-offset-4"
           >
             {dict.common.backHome}
           </Link>

@@ -54,7 +54,7 @@ test('redirects root requests using the browser locale', async ({ page }) => {
 
   await page.waitForURL('**/en/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('link', { name: en.meta.brandName })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: en.hero.headline })).toBeVisible();
   await expect(page.getByRole('button', { name: en.common.commandPaletteOpen })).toBeVisible();
 });
 
@@ -69,20 +69,43 @@ test.describe('with a Japanese-only browser', () => {
   });
 });
 
-test('renders localized navigation affordances on the Korean homepage', async ({ page }) => {
+test('renders the rail and the evidence sections on the Korean homepage', async ({ page }) => {
   await page.goto('/ko/');
 
-  const about = page.locator('#about');
+  const rail = page.getByRole('banner');
+  const sectionNav = page.getByRole('navigation', { name: ko.common.sectionNavigation });
   await expect(page.getByText(ko.common.skipToContent)).toBeVisible();
-  await expect(page.getByRole('button', { name: ko.common.commandPaletteOpen })).toBeVisible();
-  await expect(page.getByText(ko.hero.role)).toBeVisible();
-  await expect(page.getByText(careerYearsText.ko)).toBeVisible();
-  await expect(about.getByText(ko.about.impact)).toBeVisible();
-  await expect(about.getByText(ko.about.philosophy2).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: ko.hero.ctaProjects })).toBeVisible();
-  await expect(page.getByRole('link', { name: ko.nav.manifesto })).toBeVisible();
-  // Scoped: the Kalron bullet in the print-only list also contains this phrase.
-  await expect(page.locator('#projects').getByText(ko.projects.status.live).first()).toBeVisible();
+  await expect(rail.getByRole('heading', { level: 1, name: ko.hero.headline })).toBeVisible();
+  await expect(rail.getByText(`${ko.hero.role} · ${careerYearsText.ko}`)).toBeVisible();
+  await expect(rail.getByText(ko.hero.availability[resume.availability])).toBeVisible();
+  await expect(rail.getByRole('link', { name: ko.contact.sectionTitle })).toHaveAttribute(
+    'href',
+    '#contact',
+  );
+  await expect(rail.getByRole('button', { name: ko.common.commandPaletteOpen })).toBeVisible();
+  await expect(sectionNav.getByRole('link', { name: ko.now.sectionTitle })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+
+  const now = page.locator('#now');
+  await expect(now.getByText(ko.now.lede)).toBeVisible();
+  await expect(now.getByText(ko.now.flowTitle)).toBeVisible();
+  await expect(now.getByText(ko.now.built, { exact: true })).toHaveCount(
+    ko.now.steps.filter((step) => step.mine).length,
+  );
+  for (const slug of Object.keys(projectCaseStudies) as ProjectCaseStudyId[]) {
+    await expect(
+      page.locator('#work').getByRole('link', { name: ko.projects.items[slug].title, exact: true }),
+    ).toHaveAttribute('href', `/ko/projects/${slug}/`);
+  }
+  await expect(page.locator('#work').getByText(ko.projects.status.live).first()).toBeVisible();
+  await expect(page.locator('#approach').getByText(ko.approach.thesis)).toBeVisible();
+  await expect(page.getByRole('heading', { name: ko.contact.sectionTitle })).toBeVisible();
+  for (const removed of ['#about', '#reading', '#interests']) {
+    await expect(page.locator(removed), removed).toHaveCount(0);
+  }
+
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${site}/og.png`);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
@@ -104,15 +127,48 @@ test('renders localized navigation affordances on the Korean homepage', async ({
     ),
   ).toBe(true);
   await expect(
-    page.locator('#experience').getByText(ko.experience.items.masblue.summary).last(),
+    page.locator('#career').getByText(ko.experience.items.masblue.summary).last(),
   ).toBeVisible();
+});
+
+test('marks the section in view in the rail', async ({ page }) => {
+  await page.goto('/ko/');
+
+  const sectionNav = page.getByRole('navigation', { name: ko.common.sectionNavigation });
+  await sectionNav.getByRole('link', { name: ko.experience.sectionTitle }).click();
+  await expect(sectionNav.getByRole('link', { name: ko.experience.sectionTitle })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+  await expect(sectionNav.locator('[aria-current]')).toHaveCount(1);
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('swaps the rail navigation for the top bar menu', async ({ page }) => {
+    await page.goto('/ko/');
+
+    await expect(page.getByRole('navigation', { name: ko.common.sectionNavigation })).toBeHidden();
+    await expect(page.getByRole('heading', { level: 1, name: ko.hero.headline })).toBeVisible();
+    const menu = page.getByRole('button', { name: ko.common.openMenu });
+    await menu.click();
+    const mobileNav = page.getByRole('navigation', { name: ko.common.mobileNavigation });
+    await expect(mobileNav.getByRole('link', { name: ko.approach.sectionTitle })).toBeVisible();
+    await mobileNav.getByRole('link', { name: ko.approach.sectionTitle }).click();
+    await expect(mobileNav).toBeHidden();
+    // The step panel stacks vertically; nothing may scroll sideways.
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  });
 });
 
 test('renders a print-friendly resume view on the Korean homepage', async ({ page }) => {
   await page.goto('/ko/');
   await page.emulateMedia({ media: 'print' });
 
-  const experience = page.locator('#experience');
+  const experience = page.locator('#career');
   const { items } = ko.experience;
   await expect(
     page.locator('.resume-print-only').locator(`a[href="${resume.profile.github}"]`),
@@ -128,9 +184,10 @@ test('renders a print-friendly resume view on the Korean homepage', async ({ pag
   expect(printedText).toContain(careerYearsText.ko);
   expect(printedText.replaceAll(careerYearsText.ko, '')).not.toMatch(careerYearsClaim);
   expect(printedText).not.toContain('(측정');
-  await expect(page.getByRole('link', { name: ko.hero.ctaProjects })).toBeHidden();
+  await expect(page.getByRole('link', { name: ko.contact.sectionTitle })).toBeHidden();
   await expect(page.getByRole('heading', { name: ko.contact.sectionTitle })).toBeHidden();
-  await expect(page.getByRole('heading', { name: ko.manifesto.sectionTitle })).toBeHidden();
+  await expect(page.getByRole('heading', { name: ko.approach.sectionTitle })).toBeHidden();
+  await expect(page.getByRole('heading', { name: ko.hero.headline })).toBeVisible();
 
   for (const locale of locales) {
     await page.goto(`/${locale}/`);
@@ -140,26 +197,33 @@ test('renders a print-friendly resume view on the Korean homepage', async ({ pag
   }
 });
 
-test('orders experience rows by start date, newest first, within each group', async ({ page }) => {
+test('orders experience rows by start date, newest first', async ({ page }) => {
   await page.goto('/ko/');
 
-  const groups = page.locator('#experience ol[reversed]');
+  const rows = page.locator('#career ol[reversed] article');
   const expectNewestFirst = async () => {
-    await expect(groups.first()).toBeVisible();
-    for (const group of await groups.all()) {
-      const starts = await group
-        .locator('article')
-        .evaluateAll((rows) => rows.map((row) => row.querySelector('time')?.getAttribute('datetime')));
-      expect(starts.length).toBeGreaterThan(0);
-      expect(starts.every(Boolean)).toBe(true);
-      expect(starts).toEqual([...starts].sort().reverse());
-    }
+    await expect(rows.first()).toBeVisible();
+    const starts = await rows.evaluateAll((items) =>
+      items.map((row) => row.querySelector('time')?.getAttribute('datetime')),
+    );
+    expect(starts.length).toBeGreaterThan(0);
+    expect(starts.every(Boolean)).toBe(true);
+    expect(starts).toEqual([...starts].sort().reverse());
+    return starts.length;
   };
 
-  await expectNewestFirst();
-  await page.getByRole('button', { name: ko.common.showOlder }).click();
-  await expect(page.getByRole('button', { name: ko.common.hideOlder })).toBeVisible();
-  await expectNewestFirst();
+  const legacy = resume.experiences.filter((e) => e.legacy).length;
+  expect(await expectNewestFirst()).toBe(resume.experiences.length - legacy);
+  const toggle = page.getByRole('button', {
+    name: ko.common.showOlder.replace('{count}', String(legacy)),
+  });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(page.getByRole('button', { name: ko.common.hideOlder })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  expect(await expectNewestFirst()).toBe(resume.experiences.length);
 });
 
 // Every post is unlisted until the owner rewrites it (src/content/writing/index.ts).
@@ -172,8 +236,8 @@ test('hides writing while no post is listed', async ({ page }) => {
   await expect(page.locator('#writing')).toHaveCount(0);
   await expect(page.locator('a[href="/ko/#writing"]')).toHaveCount(0);
   await page.getByRole('button', { name: ko.common.commandPaletteOpen }).click();
-  await expect(page.getByRole('option', { name: ko.nav.about, exact: true })).toBeVisible();
-  await expect(page.getByRole('option', { name: ko.nav.writing, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('option', { name: ko.now.sectionTitle, exact: true })).toBeVisible();
+  await expect(page.getByRole('option', { name: ko.writing.sectionTitle, exact: true })).toHaveCount(0);
 });
 
 test('renders the Randibot case study page', async ({ page }) => {

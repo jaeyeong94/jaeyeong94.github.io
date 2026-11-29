@@ -1,7 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { cn } from '@/lib/utils';
+import { useEffect, useRef, useState } from 'react';
 
 interface Props {
   user: string;
@@ -12,28 +11,23 @@ interface Props {
 
 export function ObfuscatedEmail({ user, domain, revealLabel, className }: Props) {
   const [revealed, setRevealed] = useState(false);
-  const addr = useMemo(() => `${user}@${domain}`, [user, domain]);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const addr = `${user}@${domain}`;
+
+  // The button unmounts on click; hand focus to the link that replaces it.
+  useEffect(() => {
+    if (revealed) linkRef.current?.focus();
+  }, [revealed]);
 
   if (!revealed) {
     return (
-      <button
-        type="button"
-        onClick={() => setRevealed(true)}
-        className={cn(
-          className,
-          'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1 focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
-        )}
-        aria-label={revealLabel}
-      >
-        {user}
-        <span aria-hidden> [at] </span>
-        <span className="sr-only">@</span>
-        {domain}
+      <button type="button" onClick={() => setRevealed(true)} className={className}>
+        {revealLabel}
       </button>
     );
   }
   return (
-    <a href={`mailto:${addr}`} className={className}>
+    <a ref={linkRef} href={`mailto:${addr}`} className={className}>
       {addr}
     </a>
   );

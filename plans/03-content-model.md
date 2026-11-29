@@ -21,7 +21,6 @@ export type ProjectId = 'randibot' | 'momentir' | 'nursevillage' | 'flfi-exchang
   | 'flfi-lending' | 'ontoh-vision' | 'rootstone-trading';
 export type ProjectStatus = 'live' | 'internal';
 export type SkillCategoryId = 'backend' | 'frontend' | 'db' | 'infra' | 'ai' | 'blockchain';
-export type InterestId = 'infra' | 'ai' | 'blockchain' | 'network';
 export type AvailabilityStatus = 'open' | 'limited' | 'closed';
 export type WritingId = 'this-site' | 'multi-tenant-saas' | 'agent-orchestration' | 'blue-green';
 
@@ -63,14 +62,18 @@ export interface ResumeData {
   experiences: Experience[];
   projects: Project[];
   skills: SkillCategory[];
-  interests: InterestId[];
   writingIds: WritingId[];
-  books: Array<{ title: string; author: string }>;   // Reading 섹션
-  tools: string[];
 }
 ```
 
-- 회사명 · 요약 · 프로젝트 설명 같은 문장은 사전에 있다: `experience.items[id]` (`company` · `summary`. 불릿은 2026-11에 없앴다), `projects.items[id]` (`title` · `desc`), `writing.items[slug]` (`title` · `summary` · `date`).
+- 회사명 · 요약 · 프로젝트 설명 같은 문장은 사전에 있다: `experience.items[id]` (`company` · `summary`. 불릿은 2026-11에 없앴다), `projects.items[id]` (`title` · `desc`, 케이스 스터디 3건은 홈 행 왼쪽 칸에 쓰는 `meta: string[]` 도 있다. 값은 케이스 스터디의 기간 · 컨텍스트에서 옮겼다), `writing.items[slug]` (`title` · `summary` · `date`).
+- 2026-11 홈 재설계로 사전 구성이 바뀌었다
+  - 지움: `nav` (내비게이션 라벨은 각 섹션의 `sectionTitle` 을 쓴다, `src/lib/sections.ts` 의 `homeSections`), `about` · `manifesto` · `reading` · `interests`, `hero` 의 `tagline` · `ctaProjects` · `ctaContact` · `availabilityBadge`, 섹션마다 있던 `eyebrow` (글 페이지가 쓰는 `writing.eyebrow` 는 남김), `projects` 의 `description` · 그룹 라벨, `skills` 의 `description` · `signaturesTitle` · `othersTitle`, `contact` 의 `eyebrow` · `headline` · `emailLabel`
+  - 추가: `hero.headline` · `contractLabel` · `workLabel/Value` · `scopeLabel/Value`, `now` (리드 · 상담 흐름 `steps[]` · `flowNote` · `flowStack`), `approach` (`thesis` · `principles[]`), `common.sectionNavigation`
+  - `now.steps[]` 는 `{ key, label, mine, when?, note? }`. `mine: true` 인 단계만 amber로 칠한다(소유자가 직접 만든 부분). `when` 은 그 단계 위에 그리는 조건 줄이다
+  - `common.showOlder` 는 `{count}` 를 받는다 (ko "이전 경력 보기 · {count}개"). 수치 가드는 이 계산값만 허용한다
+  - `hero.availability` 값은 계약 칸 하나만 말한다 (ko "프리랜서 계약 가능"). 근무 방식은 `hero.workValue` 로 나눴다
+- `resume.ts` 의 `interests` · `books` · `tools` 와 `InterestId` 는 화면에서 지우며 함께 지웠다 (2026-11)
 - 2026-11 stage 0에서 출처 없는 수치를 지우며 다음을 삭제했다: `profile.careerStart` · `domains` · `DomainId`, `totalCareerMonths` · `yearsFromMonths` · `formatYearMonth`, 사전의 `experience.items.*.metric` · `projects.items.*.proof` · `skills.signatures[].years`, `hero` 의 masthead · proof · Now · keywords 키, `about` 의 통계 · 도메인 연차 · 성과 키. 경력 불릿의 `(측정: …)` 도구 표기도 4개 언어에서 지웠다. 새 수치는 넣지 않았다
 - 같은 stage 0에서 경력 불릿과 케이스 스터디의 수치 절을 4개 언어에서 지웠다. 케이스 스터디의 `결과` 하이라이트와 수치 문단도 지웠고, 이어서 일부 성과 문장(fact-sheet E49–E54)과 `결과` 섹션을 세 케이스 스터디 모두에서 지웠다(섹션은 문제 · 구현 두 개). 같은 팀 관계(`teamKey` · `common.sameTeamLabel`)도 근거가 없어 지웠다. 지운 원문과 유입 커밋은 비공개 `docs/fact-sheet.md` E에 있고, 사실이 확인된 것만 되살린다
 - `skills.others` 는 `infra` 에 Terraform · RabbitMQ, `data` 에 Pinecone 이 추가됐다 (대표 스택 제목에서 내린 항목)
@@ -85,25 +88,25 @@ export interface ResumeData {
 - `next.config.ts` 의 `env.BUILD_TIME = new Date().toISOString()` 이 서버 · 클라이언트 번들에 같은 값으로 인라인된다
 - `src/lib/date.ts`: `BUILD_MONTH = (BUILD_TIME || 현재 ISO).slice(0, 7)` (UTC 연-월)
 - UTC 연-월만 읽으므로 SSR과 hydration 결과가 방문자 타임존과 관계없이 같다
-- 사용처: `careerMonths` 의 기본 `now` (경력 행 기간과 Hero 연차 모두 끝 월 포함), `Experience` 의 `present` 종료 `<time dateTime>`
+- 사용처: `careerMonths` 의 기본 `now` (경력 행 기간과 레일 연차 모두 끝 월 포함), `Experience` 의 `present` 종료 `<time dateTime>`
 - Footer `©` 연도는 서버 컴포넌트의 `new Date()`, 홈 2개 URL의 sitemap `lastModified` 는 `BUILD_TIME` 을 직접 읽는다. 둘 다 결국 빌드 시점 값이다
 - 그래서 재직 기간 · 경력 연차 · ©는 재빌드해야 바뀐다. 월 1회 schedule 빌드가 이를 갱신한다 ([07](./07-ci-cd.md))
 
 ## 경력 연차 (`careerMonths`)
 
-Hero의 "경력 N년+" 는 `resume.ts` 의 `careerMonths(resume.experiences)` 를 12로 나눠 내림한 값이다.
+레일 역할 줄의 "경력 N년+" 는 `resume.ts` 의 `careerMonths(resume.experiences)` 를 12로 나눠 내림한 값이다.
 
 - 경력 구간을 월 단위로 합집합한다. 겹치는 달은 한 번만 센다
 - 끝 월을 포함한다 (`2020-01 ~ 2020-01` 은 1개월). `present` 는 `BUILD_MONTH` 까지
 - 경력 사이 공백은 세지 않는다
 - 테스트: `tests/career.test.ts` (고정 입력), `tests/export.test.ts` · `tests/e2e/smoke.spec.ts` 의 연차 가드는 같은 함수로 만든 문자열만 허용하고 다른 "N년+ / N+ years" 는 막는다
-- 시각 회귀 기준 스냅샷 `ko-home-hero-darwin.png` 에도 이 값이 찍힌다. 2026-11 빌드는 140개월(11년+)이고, Kalron이 `present` 인 동안 2027-03 빌드부터 12년+가 되어 `pnpm test:e2e:visual` 이 코드 변경 없이 실패한다. 그때 새 스크린샷을 열어 연차 숫자만 바뀐 것을 확인하고 `--update-snapshots` 로 갱신한다
+- 시각 회귀 기준 스냅샷 `ko-home-hero-darwin.png` (홈 1440×900 첫 화면) 에도 이 값이 찍힌다. 2026-11 빌드는 140개월(11년+)이고, Kalron이 `present` 인 동안 2027-03 빌드부터 12년+가 되어 `pnpm test:e2e:visual` 이 코드 변경 없이 실패한다. 그때 새 스크린샷을 열어 연차 숫자만 바뀐 것을 확인하고 `--update-snapshots` 로 갱신한다
 
 ## 실제 데이터 매핑 (원본 → ID)
 
 ### Experiences (`resume.experiences` 배열 순서)
 
-UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime → contract)로 묶는다. 요약 목록 · 그룹 행 · 인쇄 목록이 같은 정렬을 쓴다.
+UI는 시작일 역순 한 줄 목록이다 (2026-11 재설계로 고용형태 그룹을 없애고, 형태는 행의 역할 옆에 붙인다). 화면 행과 인쇄 목록이 같은 정렬을 쓴다.
 
 | ID | 회사 (ko 사전) | 기간 | 타입 | 비고 |
 |----|------|------|------|------|
@@ -178,9 +181,9 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 
 | 규칙 | 대상 |
 |------|------|
-| **Projects 상단 그룹 카드** | `status: 'live'` (공개 URL이 있는 제품) — 현재 Momentir, Randibot, Nursevillage |
-| **Projects 하단 그룹 카드** | `status: 'internal'` (공개 URL 없음). 서비스 종료 상태(`discontinued`)는 종료를 확인한 프로젝트가 없어 타입에서 뺐다 |
-| **케이스 스터디 링크** | `projectCaseStudies` 에 있으면 카드에서 `/{locale}/projects/{id}/` 로 연결 |
+| **대표 작업 행** | `projectCaseStudies` 에 있는 프로젝트만 (`resume.projects` 순서: Momentir · Randibot · FLFI 핀테크 플랫폼). 행 전체가 `/{locale}/projects/{id}/` 링크 |
+| **운영 중 표시** | 그 행의 `status: 'live'` 일 때만 초록 점 + "운영 중". 서비스 종료 상태(`discontinued`)는 종료를 확인한 프로젝트가 없어 타입에서 뺐다 |
+| **화면에 안 나오는 프로젝트** | Nursevillage · FLFI 파생 거래소 · Ontoh Vision · Rootstone Trading 은 데이터만 있다 (DIO · FLFI · 온토 · Rootstone 경력 행 요약이 다룬다) |
 | **Experience 내부에만 노출** | 위 Project 목록에 없는 하위 업무 |
 | Experience 요약에서 언급되더라도 | Projects 카드로 이미 등장한 제품은 **제목 수준으로만 간단 언급** |
 

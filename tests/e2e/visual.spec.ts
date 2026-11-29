@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-test('matches the Korean homepage hero snapshot', async ({ page }) => {
+// First screen of the home page: the rail and the top of "지금 하는 일".
+test('matches the Korean homepage first-screen snapshot', async ({ page }) => {
   test.skip(process.platform !== 'darwin', 'Visual baseline is currently maintained on macOS.');
 
-  await page.setViewportSize({ width: 1440, height: 1200 });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/ko/');
   await page.waitForLoadState('networkidle');
 
-  await expect(page.locator('main > section').first()).toHaveScreenshot('ko-home-hero.png', {
+  await expect(page).toHaveScreenshot('ko-home-hero.png', {
     animations: 'disabled',
     caret: 'hide',
   });

@@ -25,8 +25,8 @@ jaeyeong94.github.io/
 │  │  │  ├─ page.tsx                ← 브라우저 언어 감지 후 /{locale}/ 로 replace (noindex)
 │  │  │  └─ og.png/route.ts         ← out/og.png
 │  │  ├─ (site)/[locale]/           ← 루트 레이아웃 2: ko · en
-│  │  │  ├─ layout.tsx              ← <html lang={locale}>, 메타 · hreflang · Nav · Footer
-│  │  │  ├─ page.tsx                ← 홈 (전체 섹션)
+│  │  │  ├─ layout.tsx              ← <html lang={locale}>, 메타 · hreflang · skip link (헤더는 페이지마다)
+│  │  │  ├─ page.tsx                ← 홈 (Nav 상단 바 · Rail · 섹션 · Footer)
 │  │  │  ├─ projects/[slug]/
 │  │  │  │  ├─ page.tsx             ← 케이스 스터디
 │  │  │  │  └─ og.png/route.ts
@@ -38,10 +38,9 @@ jaeyeong94.github.io/
 │  │  ├─ robots.ts
 │  │  └─ sitemap.ts
 │  ├─ components/
-│  │  ├─ layout/                    ← Nav · LocaleSwitcher · LocaleRedirect · Footer · ThemeToggle ·
-│  │  │                                ThemeScript · PrintButton · CommandPalette(+Dialog)
-│  │  ├─ sections/                  ← Hero · About · Experience · Projects · Skills ·
-│  │  │                                Writing · Manifesto · Reading · Interests · Contact
+│  │  ├─ layout/                    ← Rail(+RailNav) · Nav · LocaleSwitcher · LocaleRedirect · Footer ·
+│  │  │                                ThemeToggle · ThemeScript · PrintButton · CommandPalette(+Dialog)
+│  │  ├─ sections/                  ← Now · Projects · Experience · Skills · Writing · Approach · Contact
 │  │  ├─ ui/                        ← JsonLd · ObfuscatedEmail
 │  │  └─ writing/PostLayout.tsx
 │  ├─ content/
@@ -49,7 +48,7 @@ jaeyeong94.github.io/
 │  │  ├─ i18n/{index,ko,en}.ts
 │  │  ├─ projects/index.ts          ← 케이스 스터디 본문 (locale별)
 │  │  └─ writing/{index.ts,posts/*.tsx}
-│  ├─ lib/                          ← date · i18n · og-image · seo · utils
+│  ├─ lib/                          ← date · i18n · og-image · sections · seo · utils
 │  └─ styles/globals.css
 ├─ public/                          ← CNAME · favicon.svg · favicon-32x32.png · apple-touch-icon.png · icon-192/512.png
 ├─ scripts/                         ← check-bundle-budget · check-i18n-literals · qa-print-pdf (.mjs)
@@ -68,7 +67,7 @@ jaeyeong94.github.io/
 └─ CLAUDE.md                        ← 로컬 전용 에이전트 지침 (gitignore, 커밋하지 않음)
 ```
 
-삭제된 항목 (2026-11): `components/ui/{Card,Chip,GradientOrb,SectionHeading}.tsx` (참조 없음), `app/(site)/[locale]/not-found.tsx` (404는 `global-not-found.tsx` 가 담당), `scripts/stabilize-metadata-images.mjs` 와 `postbuild` (OG 이미지가 `og.png` route handler로 바뀜), `public/og-image.png`, `public/.nojekyll` ([07](./07-ci-cd.md) 참조).
+삭제된 항목 (2026-11 홈 재설계): `sections/{Hero,About,Manifesto,Reading,Interests}.tsx` (Hero는 `layout/Rail.tsx`, Manifesto는 `sections/Approach.tsx` 가 대신함). 그 전 (2026-11): `components/ui/{Card,Chip,GradientOrb,SectionHeading}.tsx` (참조 없음), `app/(site)/[locale]/not-found.tsx` (404는 `global-not-found.tsx` 가 담당), `scripts/stabilize-metadata-images.mjs` 와 `postbuild` (OG 이미지가 `og.png` route handler로 바뀜), `public/og-image.png`, `public/.nojekyll` ([07](./07-ci-cd.md) 참조).
 
 ## next.config.ts 핵심 설정
 

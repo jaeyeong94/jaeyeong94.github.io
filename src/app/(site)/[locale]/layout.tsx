@@ -3,11 +3,8 @@ import '@/styles/globals.css';
 import { notFound } from 'next/navigation';
 import { locales, isLocale } from '@/lib/i18n';
 import { getDictionary } from '@/content/i18n';
-import { Nav } from '@/components/layout/Nav';
-import { Footer } from '@/components/layout/Footer';
 import { ThemeScript } from '@/components/layout/ThemeScript';
 import { resume } from '@/content/resume';
-import { listedWritingIds } from '@/content/writing';
 import { JsonLdPerson, JsonLdWebsite } from '@/components/ui/JsonLd';
 import {
   absoluteUrl,
@@ -103,9 +100,8 @@ export default async function LocaleLayout({
         <a href="#main-content" className="skip-link">
           {dict.common.skipToContent}
         </a>
-        <Nav locale={locale} dict={dict} showWriting={listedWritingIds.length > 0} />
+        {/* Each page renders its own header: the home rail, or the top bar on inner pages. */}
         {children}
-        <Footer dict={dict} />
       </body>
     </html>
   );

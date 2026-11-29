@@ -4,6 +4,8 @@ import { locales, isLocale } from '@/lib/i18n';
 import { resume } from '@/content/resume';
 import { getDictionary } from '@/content/i18n';
 import { JsonLdBlogPosting, JsonLdBreadcrumbList } from '@/components/ui/JsonLd';
+import { Nav } from '@/components/layout/Nav';
+import { Footer } from '@/components/layout/Footer';
 import { isWritingSlug, listedWritingIds, writingPosts } from '@/content/writing';
 import {
   absoluteUrl,
@@ -99,9 +101,11 @@ export default async function WritingPostPage({
           { name: item.title, url: absoluteUrl(`/${locale}/writing/${slug}/`) },
         ]}
       />
+      <Nav locale={locale} dict={dict} showWriting={listedWritingIds.length > 0} />
       <main id="main-content">
         <Component locale={locale} />
       </main>
+      <Footer dict={dict} className="section-frame" />
     </>
   );
 }
