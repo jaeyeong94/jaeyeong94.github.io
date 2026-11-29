@@ -110,7 +110,7 @@ live 제품 메모:
 
 `<address>` 블록 안에 다음 항목:
 
-- **위치**: Seoul, Korea (한/영/중/일 현지화)
+- **위치**: Seoul, Korea (ko · en 같은 표기)
 - **이메일**: `fksak80[at]gmail.com` — `<ObfuscatedEmail>` 로 렌더, 클릭 시 `mailto:` 실행
 - **LinkedIn**: linkedin.com/in/ted-ryu
 - **GitHub**: github.com/jaeyeong94

@@ -97,6 +97,7 @@ Hero의 "경력 N년+" 는 `resume.ts` 의 `careerMonths(resume.experiences)` �
 - 끝 월을 포함한다 (`2020-01 ~ 2020-01` 은 1개월). `present` 는 `BUILD_MONTH` 까지
 - 경력 사이 공백은 세지 않는다
 - 테스트: `tests/career.test.ts` (고정 입력), `tests/export.test.ts` · `tests/e2e/smoke.spec.ts` 의 연차 가드는 같은 함수로 만든 문자열만 허용하고 다른 "N년+ / N+ years" 는 막는다
+- 시각 회귀 기준 스냅샷 `ko-home-hero-darwin.png` 에도 이 값이 찍힌다. 2026-11 빌드는 140개월(11년+)이고, Kalron이 `present` 인 동안 2027-03 빌드부터 12년+가 되어 `pnpm test:e2e:visual` 이 코드 변경 없이 실패한다. 그때 새 스크린샷을 열어 연차 숫자만 바뀐 것을 확인하고 `--update-snapshots` 로 갱신한다
 
 ## 실제 데이터 매핑 (원본 → ID)
 

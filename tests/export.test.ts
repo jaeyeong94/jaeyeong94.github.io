@@ -113,21 +113,6 @@ function homeClaimText(markup: string, locale: Locale) {
   );
 }
 
-// Posts also carry numbered headings ("2. i18n"), and a few figures that
-// describe this repository or are idiom rather than career claims. Exact phrases, so any other
-// figure in a post still fails.
-const postFigureExemptions = [
-  '4개의 TypeScript', // the dictionary files when the post was written
-  '나머지 3개 locale',
-  '0에서 구축', // "from scratch"
-];
-
-function postClaimText(markup: string) {
-  return postFigureExemptions
-    .reduce((text, phrase) => text.replaceAll(phrase, ''), claimText(markup))
-    .replace(/^[ \t]*\d+\. /gm, '');
-}
-
 // Owner decision (fact sheet F30): no page, meta tag, JSON-LD, skill, stack or og.png names
 // Kubernetes or its tooling. Acronyms are case-sensitive so hashed chunk names cannot match.
 const kubernetesClaim = /[Kk]ubernetes|[Kk]arpenter|Argo ?CD|\bK8s\b|\bEKS\b|\bHelm\b/;
@@ -248,7 +233,7 @@ describe('static export smoke', () => {
       ).toBe('05');
       // Every page's RSC payload carries the whole dictionary, unlisted entries included.
       for (const { title, summary } of Object.values(writing.items)) {
-        expect(postClaimText(`${title}\n${summary}`), title).not.toMatch(quantitativeClaim);
+        expect(claimText(`${title}\n${summary}`), title).not.toMatch(quantitativeClaim);
       }
     }
     expect(readExportedHtml('sitemap.xml')).not.toContain('/writing/');
