@@ -6,6 +6,7 @@ import type { Dictionary } from '@/content/i18n';
 import { Reveal } from '@/components/ui/Reveal';
 import { TimelineScroller } from '@/components/sections/TimelineScroller';
 import { cn } from '@/lib/utils';
+import { BUILD_DATE } from '@/lib/date';
 
 interface Props {
   dict: Dictionary;
@@ -39,7 +40,7 @@ type ActiveTooltip = {
 export function CareerTimeline({ dict, showLegacy = false }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [activeTooltip, setActiveTooltip] = useState<ActiveTooltip | null>(null);
-  const now = new Date();
+  const now = BUILD_DATE;
   const startYear = 2012;
   const endYear = now.getFullYear();
   const endMonth = now.getMonth() + 1;
@@ -155,26 +156,27 @@ export function CareerTimeline({ dict, showLegacy = false }: Props) {
     setActiveTooltip((current) => (current?.id === id ? null : current));
   }, []);
 
+  const activeTooltipId = activeTooltip?.id;
+
   useEffect(() => {
-    if (!activeTooltip) return;
+    if (!activeTooltipId) return;
     const wrapper = wrapperRef.current;
     const scroller = wrapper?.querySelector<HTMLElement>('[data-timeline-scroller]');
     if (!wrapper || !scroller) return;
 
     const update = () => {
       const target = wrapper.querySelector<HTMLElement>(
-        `[data-bar-id="${activeTooltip.id}"] [data-bar-trigger="true"]`,
+        `[data-bar-id="${activeTooltipId}"] [data-bar-trigger="true"]`,
       );
       if (!target) return;
       const wrapperRect = wrapper.getBoundingClientRect();
       const targetRect = target.getBoundingClientRect();
+      const left = targetRect.left - wrapperRect.left + targetRect.width / 2;
+      const top = targetRect.top - wrapperRect.top - 32;
+      // Return the same object when nothing moved so React bails out of the re-render.
       setActiveTooltip((current) =>
-        current && current.id === activeTooltip.id
-          ? {
-              ...current,
-              left: targetRect.left - wrapperRect.left + targetRect.width / 2,
-              top: targetRect.top - wrapperRect.top - 32,
-            }
+        current && current.id === activeTooltipId && (current.left !== left || current.top !== top)
+          ? { ...current, left, top }
           : current,
       );
     };
@@ -190,7 +192,7 @@ export function CareerTimeline({ dict, showLegacy = false }: Props) {
       ro.disconnect();
       window.removeEventListener('resize', update);
     };
-  }, [activeTooltip]);
+  }, [activeTooltipId]);
 
   return (
     <Reveal>
@@ -305,7 +307,7 @@ export function CareerTimeline({ dict, showLegacy = false }: Props) {
                               ? 'bg-fg text-bg shadow-[0_0_0_1px_oklch(var(--accent-1)),0_0_14px_-2px_oklch(var(--accent-1)/0.55)]'
                               : isRemote
                                 ? 'border border-dashed border-accent-2/60 bg-accent-2/20 text-accent-2 hover:bg-accent-2/35'
-                                : 'bg-accent-1/25 text-accent-1 hover:bg-accent-1/35',
+                                : 'bg-accent-1/10 text-accent-1 hover:bg-accent-1/15',
                         )}
                       >
                         <span aria-hidden className="mr-1 font-mono text-[0.6rem]">

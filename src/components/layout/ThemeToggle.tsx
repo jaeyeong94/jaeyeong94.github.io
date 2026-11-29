@@ -26,15 +26,22 @@ function applyTheme(theme: Theme) {
   }
 }
 
+// Fallback when localStorage is blocked (site data disabled): the choice works for this page view only.
+let memoryTheme: Theme = 'system';
+
 function getStoredTheme(): Theme {
   if (typeof window === 'undefined') return 'system';
 
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark' || stored === 'system') {
-    return stored;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark' || stored === 'system') {
+      return stored;
+    }
+  } catch {
+    // Never throw in render (useSyncExternalStore getSnapshot).
   }
 
-  return 'system';
+  return memoryTheme;
 }
 
 function subscribeToTheme(callback: () => void) {
@@ -55,7 +62,12 @@ function subscribeToTheme(callback: () => void) {
 }
 
 function setStoredTheme(theme: Theme) {
-  window.localStorage.setItem(STORAGE_KEY, theme);
+  memoryTheme = theme;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // Storage blocked: keep the in-memory choice.
+  }
   window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 }
 

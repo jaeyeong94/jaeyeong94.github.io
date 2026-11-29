@@ -13,6 +13,11 @@ export function parseDate(value: DateString): Date {
   return new Date(y, m - 1, 1);
 }
 
+// BUILD_TIME is inlined into server and client bundles by next.config.ts, so SSR and hydration
+// read the same month. Taken from the UTC ISO string so every visitor time zone agrees too.
+export const BUILD_MONTH = (process.env.BUILD_TIME || new Date().toISOString()).slice(0, 7) as DateString;
+export const BUILD_DATE = parseDate(BUILD_MONTH);
+
 export function formatYearMonth(
   value: DateString | 'present',
   locale: Locale,
