@@ -1,13 +1,12 @@
 import { getDictionary } from '@/content/i18n';
-import { resume } from '@/content/resume';
-import { isWritingSlug, writingPosts } from '@/content/writing';
+import { isWritingSlug, listedWritingIds, writingPosts } from '@/content/writing';
 import { locales, isLocale } from '@/lib/i18n';
 import { createOgImage } from '@/lib/og-image';
 
 export const dynamic = 'force-static';
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => resume.writingIds.map((slug) => ({ locale, slug })));
+  return locales.flatMap((locale) => listedWritingIds.map((slug) => ({ locale, slug })));
 }
 
 export async function GET(

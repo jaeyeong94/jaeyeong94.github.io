@@ -3,10 +3,15 @@ import en from '../../src/content/i18n/en';
 import ko from '../../src/content/i18n/ko';
 import { projectCaseStudies, type ProjectCaseStudyId } from '../../src/content/projects';
 import { resume, type ExperienceId } from '../../src/content/resume';
+import { locales } from '../../src/lib/i18n';
 
 // Copy comes from the dictionaries so editing a string does not break these tests.
 // Same fallback as src/lib/seo.ts.
 const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://jaeyeong.me';
+
+// Career totals such as "13년+", "11+ years" or "10年以上" were unsourced and are gone; per-role
+// durations stay.
+const careerYearsClaim = /\d+\s*(?:년|年|years?|yrs?)\s*(?:\+|以上)|\d+\+\s*(?:년|年|years?|yrs?)/i;
 
 function stackOf(id: ExperienceId) {
   const experience = resume.experiences.find((item) => item.id === id);
@@ -55,8 +60,8 @@ test('renders localized navigation affordances on the Korean homepage', async ({
   await expect(page.getByText(ko.common.skipToContent)).toBeVisible();
   await expect(page.getByRole('button', { name: ko.common.commandPaletteOpen })).toBeVisible();
   await expect(page.getByRole('heading', { name: ko.writing.sectionTitle, exact: true })).toBeVisible();
-  await expect(about.getByText(ko.about.outcomesTitle).last()).toBeVisible();
-  await expect(about.getByText(ko.about.outcomes[0].value, { exact: true }).last()).toBeVisible();
+  await expect(page.getByText(ko.hero.role)).toBeVisible();
+  await expect(about.getByText(ko.about.impact)).toBeVisible();
   await expect(about.getByText(ko.about.philosophy2).first()).toBeVisible();
   await expect(page.getByRole('link', { name: ko.hero.ctaProjects })).toBeVisible();
   await expect(page.getByRole('link', { name: ko.nav.manifesto })).toBeVisible();
@@ -103,28 +108,40 @@ test('renders a print-friendly resume view on the Korean homepage', async ({ pag
   await expect(experience.getByText(items.miso.bullets[0]).first()).toBeVisible();
   await expect(experience.getByText(stackOf('dio')).first()).toBeVisible();
   await expect(experience.getByText(stackOf('miso')).first()).toBeVisible();
-  await expect(page.getByText(ko.about.outcomesTitle)).toBeHidden();
-  await expect(page.getByText(ko.hero.proofLabel)).toBeHidden();
+  // Print expands collapsed bullets, so it must not bring back claims the screen dropped.
+  const printedText = await page.locator('body').innerText();
+  expect(printedText).not.toMatch(careerYearsClaim);
+  expect(printedText).not.toContain('(측정');
   await expect(page.getByRole('link', { name: ko.hero.ctaProjects })).toBeHidden();
   await expect(page.getByRole('heading', { name: ko.contact.sectionTitle })).toBeHidden();
   await expect(page.getByRole('heading', { name: ko.manifesto.sectionTitle })).toBeHidden();
+
+  for (const locale of locales) {
+    await page.goto(`/${locale}/`);
+    expect(await page.locator('body').innerText(), locale).not.toMatch(careerYearsClaim);
+  }
 });
 
-test('shows a full custom tooltip above the career timeline without clipping', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1200 });
+test('orders experience rows by start date, newest first, within each group', async ({ page }) => {
   await page.goto('/ko/');
 
-  const bar = page.locator('[data-bar-id="rootstone"]');
-  const trigger = page.locator('[data-bar-id="rootstone"] [data-bar-trigger="true"]');
-  await expect(bar).toBeVisible();
-  await trigger.focus();
+  const groups = page.locator('#experience ol[reversed]');
+  const expectNewestFirst = async () => {
+    await expect(groups.first()).toBeVisible();
+    for (const group of await groups.all()) {
+      const starts = await group
+        .locator('article')
+        .evaluateAll((rows) => rows.map((row) => row.querySelector('time')?.getAttribute('datetime')));
+      expect(starts.length).toBeGreaterThan(0);
+      expect(starts.every(Boolean)).toBe(true);
+      expect(starts).toEqual([...starts].sort().reverse());
+    }
+  };
 
-  const tooltip = page.locator('[data-tooltip-id="rootstone"]');
-  await expect(tooltip).toBeVisible();
-  await expect(tooltip).toContainText(ko.experience.items.rootstone.company);
-
-  const barBox = await bar.boundingBox();
-  expect(barBox).not.toBeNull();
+  await expectNewestFirst();
+  await page.getByRole('button', { name: ko.common.showOlder }).click();
+  await expect(page.getByRole('button', { name: ko.common.hideOlder })).toBeVisible();
+  await expectNewestFirst();
 });
 
 test('emits article metadata and structured data for writing detail pages', async ({ page }) => {

@@ -5,7 +5,6 @@ import { getDictionary } from '@/content/i18n';
 export const meta = {
   slug: 'multi-tenant-saas',
   date: '2026-05-10',
-  readTimeMin: 11,
 };
 
 export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
@@ -18,7 +17,6 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
       title={dict.writing.items['multi-tenant-saas'].title}
       summary={dict.writing.items['multi-tenant-saas'].summary}
       date={meta.date}
-      readTimeMin={meta.readTimeMin}
     >
       <p>
         여러 기관이 각자의 규칙으로 쓰는 백오피스 SaaS를 0에서 구축할 때 가장 먼저 부딪히는 벽은
@@ -68,9 +66,8 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
         적용합니다.
       </p>
       <p>
-        신규 기관 온보딩 시 필요한 작업은 <em>워크스페이스 생성</em> 과 <em>설정 row 작성</em>
-        두 가지뿐입니다. 코드 수정이 일어나지 않으므로 배포도 필요 없습니다. 5개 워크스페이스까지
-        같은 이미지로 운영 중입니다.
+        신규 기관 온보딩 시 필요한 작업은 <em>워크스페이스 생성</em> 과 <em>설정 row 작성</em>{' '}
+        두 가지뿐입니다. 코드 수정이 일어나지 않으므로 배포도 필요 없습니다.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">

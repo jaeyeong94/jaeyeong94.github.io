@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { projectCaseStudies } from '@/content/projects';
-import { resume } from '@/content/resume';
-import { writingPosts } from '@/content/writing';
+import { listedWritingIds, writingPosts } from '@/content/writing';
 import { locales } from '@/lib/i18n';
 import { absoluteUrl, writingLocale } from '@/lib/seo';
 
@@ -18,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Non-Korean writing variants canonicalize to the Korean URL, so only that one is listed.
-  const writings = resume.writingIds.map((slug) => ({
+  const writings = listedWritingIds.map((slug) => ({
     url: absoluteUrl(`/${writingLocale}/writing/${slug}/`),
     lastModified: toIsoDate(writingPosts[slug].meta.date),
     changeFrequency: 'yearly' as const,

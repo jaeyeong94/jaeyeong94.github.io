@@ -4,7 +4,7 @@ import { locales, isLocale } from '@/lib/i18n';
 import { resume } from '@/content/resume';
 import { getDictionary } from '@/content/i18n';
 import { JsonLdBlogPosting, JsonLdBreadcrumbList } from '@/components/ui/JsonLd';
-import { isWritingSlug, writingPosts } from '@/content/writing';
+import { isWritingSlug, listedWritingIds, writingPosts } from '@/content/writing';
 import {
   absoluteUrl,
   getOgImage,
@@ -18,7 +18,7 @@ import {
 export function generateStaticParams() {
   const params: Array<{ locale: string; slug: string }> = [];
   for (const locale of locales) {
-    for (const slug of resume.writingIds) {
+    for (const slug of listedWritingIds) {
       params.push({ locale, slug });
     }
   }

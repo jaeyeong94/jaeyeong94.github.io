@@ -4,7 +4,7 @@ import { isLocale } from '@/lib/i18n';
 import { absoluteUrl, writingLocale } from '@/lib/seo';
 import { getDictionary } from '@/content/i18n';
 import { projectCaseStudies } from '@/content/projects';
-import { writingPosts } from '@/content/writing';
+import { listedWritingIds } from '@/content/writing';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { Manifesto } from '@/components/sections/Manifesto';
@@ -37,8 +37,8 @@ export default async function LocalePage({
       type: 'Article' as const,
     };
   });
-  const writingItems = Object.entries(writingPosts).map(([slug]) => {
-    const item = dict.writing.items[slug as keyof typeof dict.writing.items];
+  const writingItems = listedWritingIds.map((slug) => {
+    const item = dict.writing.items[slug];
     return {
       name: item.title,
       description: item.summary,

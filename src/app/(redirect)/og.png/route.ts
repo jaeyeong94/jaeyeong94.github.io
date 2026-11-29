@@ -5,10 +5,10 @@ export const dynamic = 'force-static';
 export function GET() {
   return createOgImage({
     eyebrow: 'Jaeyeong You · Ted Ryu',
-    title: 'Backend-first full-stack developer',
+    title: 'Backend engineer',
     summary:
-      'Designing and operating 0→1 SaaS, AI orchestration, and fintech systems with AWS and Kubernetes.',
-    meta: '13+ years · AWS · Kubernetes · Terraform · Next.js · NestJS',
+      'Former tech lead on the FLFI fintech platform. I have built SaaS and AI orchestration backends.',
+    meta: 'AWS · Kubernetes · Next.js · NestJS',
     siteName: 'jaeyeong.me',
   });
 }

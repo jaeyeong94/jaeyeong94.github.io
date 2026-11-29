@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import type { Dictionary } from '@/content/i18n';
 import type { Locale } from '@/lib/i18n';
-import { resume } from '@/content/resume';
-import { Reveal } from '@/components/ui/Reveal';
+import { listedWritingIds } from '@/content/writing';
 
 interface Props {
   dict: Dictionary;
@@ -10,32 +9,30 @@ interface Props {
 }
 
 export function Writing({ dict, locale }: Props) {
-  const posts = resume.writingIds.map((id) => ({ id, ...dict.writing.items[id] }));
+  const posts = listedWritingIds.map((id) => ({ id, ...dict.writing.items[id] }));
   return (
     <section
       id="writing"
       aria-labelledby="writing-heading"
       className="resume-print-hidden section-frame section-pad relative scroll-mt-24"
     >
-      <Reveal>
-        <div className="flex items-center gap-4">
-          <span className="font-mono text-sm text-fg-subtle">05</span>
-          <span className="h-px flex-1 bg-border" />
-          <span className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
-            {dict.writing.eyebrow}
-          </span>
-        </div>
-        <h2
-          id="writing-heading"
-          className="mt-5 text-3xl font-bold tracking-tight text-fg md:text-4xl"
-        >
-          {dict.writing.sectionTitle}
-        </h2>
-      </Reveal>
+      <div className="flex items-center gap-4">
+        <span className="font-mono text-sm text-fg-subtle">05</span>
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
+          {dict.writing.eyebrow}
+        </span>
+      </div>
+      <h2
+        id="writing-heading"
+        className="mt-5 text-3xl font-bold tracking-tight text-fg md:text-4xl"
+      >
+        {dict.writing.sectionTitle}
+      </h2>
 
       <ol className="mt-10 divide-y divide-border border-y border-border">
         {posts.map((p) => (
-          <Reveal key={p.id} as="li">
+          <li key={p.id}>
             <Link
               href={`/${locale}/writing/${p.id}/`}
               className="group block transition-colors hover:bg-bg-subtle/40"
@@ -61,7 +58,7 @@ export function Writing({ dict, locale }: Props) {
                 </span>
               </article>
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ol>
     </section>

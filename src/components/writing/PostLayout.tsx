@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, CalendarDays, Clock3 } from 'lucide-react';
+import { ArrowLeft, CalendarDays } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import type { Dictionary } from '@/content/i18n';
 import { writingLocale } from '@/lib/seo';
@@ -10,11 +10,10 @@ interface Props {
   title: string;
   summary: string;
   date: string;
-  readTimeMin: number;
   children: React.ReactNode;
 }
 
-export function PostLayout({ locale, dict, title, summary, date, readTimeMin, children }: Props) {
+export function PostLayout({ locale, dict, title, summary, date, children }: Props) {
   return (
     <article className="section-frame relative scroll-mt-24 py-24 md:py-28">
       <div className="mx-auto max-w-6xl">
@@ -48,12 +47,6 @@ export function PostLayout({ locale, dict, title, summary, date, readTimeMin, ch
               <time dateTime={date} className="text-sm font-medium text-fg">
                 {date}
               </time>
-            </div>
-            <div className="mt-3 flex items-start gap-3 rounded-2xl border border-border bg-bg-subtle/40 px-4 py-3">
-              <Clock3 className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
-              <span className="text-sm font-medium text-fg">
-                {dict.writing.readTime.replace('{n}', String(readTimeMin))}
-              </span>
             </div>
           </aside>
         </div>

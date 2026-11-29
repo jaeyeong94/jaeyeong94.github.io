@@ -2,11 +2,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import en from '../src/content/i18n/en';
+import ja from '../src/content/i18n/ja';
 import ko from '../src/content/i18n/ko';
+import zh from '../src/content/i18n/zh';
 import { projectCaseStudies } from '../src/content/projects';
 import { locales } from '../src/lib/i18n';
 
 const outDir = resolve(process.cwd(), 'out');
+const dictionaries = { ko, en, zh, ja };
 // Same fallback as src/lib/seo.ts.
 const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://jaeyeong.me';
 // Route suffixes that exist in every locale: the home page and each project case study.
@@ -69,6 +72,82 @@ function renderedMarkup(html: string) {
   return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
 }
 
+// Career totals such as "13년+", "11+ years" or "10年以上" were unsourced and are gone; per-role
+// durations ("2년 7개월") carry no "+" and stay.
+const careerYearsClaim = /\d+\s*(?:년|年|years?|yrs?)\s*(?:\+|以上)|\d+\+\s*(?:년|年|years?|yrs?)/i;
+
+// Stage 0 removed every unverified figure from experience bullets and case studies; a number may
+// come back only once the fact sheet confirms it. Each alternative is one kind of figure.
+const quantitativeClaim = new RegExp(
+  [
+    String.raw`(?<![\w.])\d[\d,.]*[ ]?(?:%|％|ms\b|rps\b|[kmg]i?b\b|[x×](?![a-z]))`, // 80%, 45ms, 3,000 RPS, 100kB, 3×
+    String.raw`(?<![\w.])\d[\d,.]*(?:\+|[km]\b)`, // 500+, 120K, 5M
+    String.raw`\bp(?:50|75|9\d)\b`, // p95 latency
+    String.raw`\d[^\n→]{0,8}→[ ]?[^\n\d]{0,3}\d`, // 20분 → 4분, 주 1회 → 일 3회
+    String.raw`~[ ]?\d|\bn[ ]?=[ ]?\d`, // ~30%, (n=12)
+    String.raw`\bzero\b(?![ -]downtime)|零(?!停机)`, // zero code changes, 零代码 (not "zero-downtime")
+    String.raw`[$₩€¥][ ]?\d`, // money
+    // ko / zh / ja units, optionally after 만/万 and 多/余: 50건, 12만명, 50万张, 500多次, 5つ
+    String.raw`(?<![\w.])\d[\d,.]*[ ]?(?:만|천|万|千)?[ ]?(?:多|余)?(?:개월|년간|시간|건|명|회|개|대|곳|배|초|분|일|주|원|만|个月|ヶ月|か月|年間|年间|小时|時間|分钟|件|名|人|台|家|个|条|次|单|笔|张|社|回|秒|分|週|周|天|日|つ|倍|万|円|元)`,
+    String.raw`(?<![\w.])\d[\d,.]*[\p{sc=Hangul}\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]`, // 5ワークスペース
+    // en units and counted nouns: 24h, 0s, 8 weeks, 6-person, 50 pilot cases, 1,200 ETL runs
+    String.raw`(?<![\w.])\d[\d,.]*[ -]?(?:s|secs?|seconds?|mins?|minutes?|h|hrs?|hours?|days?|weeks?|months?|years?)\b`,
+    String.raw`(?<![\w.])\d[\d,.]*[ -][a-z]`,
+  ].join('|'),
+  'iu',
+);
+
+// Text a reader sees, one element per line, minus what is not a claim: dates, versions, the
+// qualitative "0→1", and per-role durations, which render as their own element ("2년 7개월").
+function claimText(markup: string) {
+  return markup
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&#x([\da-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&amp;/g, '&')
+    .replace(/\b\d{4}[.-]\d{2}(?:[.-]\d{2})?\b|\b\d{2}-\d{2} — (?:\d{2}-\d{2}\b)?/g, '')
+    .replace(/\b(?:Vue|PHP|Next\.js|Node\.js|OAuth|React|Tailwind|Python|Java) ?v?\d+(?:\.\d+)*/gi, '')
+    .replace(/0→1/g, '')
+    .replace(/^ *(?:\d+ ?(?:년|年|yr) ?)?(?:\d+ ?(?:개월|个月|ヶ月|mo))? *$/gm, '');
+}
+
+// Posts also carry numbered headings ("2. i18n"), and a few figures that
+// describe this repository or are idiom rather than career claims. Exact phrases, so any other
+// figure in a post still fails.
+const postFigureExemptions = [
+  '4개 언어', // ko/en/zh/ja, the site's own locales (summary and body)
+  '4-locale',
+  '4语言',
+  '4言語',
+  '4개의 TypeScript', // src/content/i18n/{ko,en,zh,ja}.ts
+  '나머지 3개 locale',
+  '0에서 구축', // "from scratch"
+];
+
+function postClaimText(markup: string) {
+  return postFigureExemptions
+    .reduce((text, phrase) => text.replaceAll(phrase, ''), claimText(markup))
+    .replace(/^[ \t]*\d+\. /gm, '');
+}
+
+// Slugs the Korean home page lists, in list order. The export must hold exactly these posts.
+function listedWritingSlugs() {
+  const markup = renderedMarkup(readExportedHtml('ko/index.html'));
+  const list = extract(markup, /<section id="writing"[\s\S]*?(<ol[\s\S]*?<\/ol>)/, 'writing list');
+  return [...list.matchAll(/href="\/ko\/writing\/([^/"]+)\/"/g)].map((m) => m[1]);
+}
+
+function mainOf(relativePath: string) {
+  return extract(readExportedHtml(relativePath), /(<main[\s\S]*?<\/main>)/, `${relativePath} main`);
+}
+
+// Tags and React's <!-- --> text separators removed, so "13<!-- -->년+" or "13<span>년+" still match.
+function textOf(html: string) {
+  return html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '');
+}
+
 function expectCaseStudyBody(html: string, slug: keyof typeof projectCaseStudies) {
   const markup = renderedMarkup(html);
 
@@ -98,10 +177,10 @@ describe('static export smoke', () => {
 
     for (const text of [
       ko.common.skipToContent,
-      ko.hero.mastheadLabel,
+      ko.hero.role,
+      ko.hero.tagline,
       ko.experience.timelineLabel,
-      ko.about.outcomesTitle,
-      ko.about.outcomes[0].value,
+      ko.about.impact,
       ko.hero.ctaProjects,
       ko.nav.manifesto,
       ko.projects.status.live,
@@ -119,6 +198,70 @@ describe('static export smoke', () => {
     expect(html).toContain('/ko/projects/flfi-lending/');
     expect(html.indexOf('id="skills"')).toBeLessThan(html.indexOf('id="writing"'));
     expect(html.indexOf('id="writing"')).toBeLessThan(html.indexOf('id="manifesto"'));
+  });
+
+  it('renders no career-total years claim or measurement-tool annotation on the home page', () => {
+    for (const locale of locales) {
+      const html = readExportedHtml(`${locale}/index.html`);
+      // Scripts kept on purpose: the RSC payload carries the whole dictionary, hidden copy included.
+      expect(textOf(html), locale).not.toMatch(careerYearsClaim);
+    }
+    expect(readExportedHtml('ko/index.html')).not.toContain('(측정');
+  });
+
+  it('renders no unverified figure on the home page, case studies or listed posts', () => {
+    const posts = listedWritingSlugs();
+    expect(posts.length).toBeGreaterThan(0);
+    for (const locale of locales) {
+      // The writing list repeats post titles and summaries, which the post pages below cover.
+      const home = mainOf(`${locale}/index.html`).replace(
+        /<section id="writing"[\s\S]*?<\/section>/,
+        '',
+      );
+      const pages = [
+        [`${locale} home`, claimText(home)],
+        ...Object.keys(projectCaseStudies).map((slug) => [
+          `${locale} ${slug}`,
+          claimText(mainOf(`${locale}/projects/${slug}/index.html`)),
+        ]),
+        ...posts.map((slug) => [
+          `${locale} writing/${slug}`,
+          postClaimText(mainOf(`${locale}/writing/${slug}/index.html`)),
+        ]),
+      ];
+      expect(home).toContain('id="experience"');
+      for (const [label, text] of pages) {
+        expect(text, label).not.toMatch(quantitativeClaim);
+      }
+    }
+  });
+
+  it('lists writing posts newest first and leaves out unlisted ones', () => {
+    const markup = renderedMarkup(readExportedHtml('ko/index.html'));
+    const list = extract(markup, /<section id="writing"[\s\S]*?(<ol[\s\S]*?<\/ol>)/, 'writing list');
+    const slugs = listedWritingSlugs();
+    const dates = [...list.matchAll(/<time dateTime="([^"]+)"/g)].map((m) => m[1]);
+    const listed = Object.keys(ko.writing.items).filter((slug) => slug !== 'blue-green');
+
+    expect([...slugs].sort()).toEqual([...listed].sort());
+    expect(dates).toHaveLength(slugs.length);
+    expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it('exports no page for the unlisted blue-green post', () => {
+    for (const locale of locales) {
+      expect(existsSync(resolve(outDir, `${locale}/writing/blue-green`)), locale).toBe(false);
+      expect(readExportedHtml(`${locale}/index.html`), locale).not.toContain(
+        '/writing/blue-green/',
+      );
+      expect(readdirSync(resolve(outDir, `${locale}/writing`)).sort(), locale).toEqual(
+        listedWritingSlugs().sort(),
+      );
+      // Every page's RSC payload carries the whole dictionary, unlisted entries included.
+      const { title, summary } = dictionaries[locale].writing.items['blue-green'];
+      expect(`${title}\n${summary}`, locale).not.toMatch(quantitativeClaim);
+    }
+    expect(readExportedHtml('sitemap.xml')).not.toContain('blue-green');
   });
 
   it('emits refreshed homepage metadata for the English locale', () => {

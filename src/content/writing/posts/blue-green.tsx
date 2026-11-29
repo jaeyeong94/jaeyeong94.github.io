@@ -5,7 +5,6 @@ import { getDictionary } from '@/content/i18n';
 export const meta = {
   slug: 'blue-green',
   date: '2026-07-02',
-  readTimeMin: 9,
 };
 
 export default function BlueGreenPost({ locale }: { locale: Locale }) {
@@ -18,7 +17,6 @@ export default function BlueGreenPost({ locale }: { locale: Locale }) {
       title={dict.writing.items['blue-green'].title}
       summary={dict.writing.items['blue-green'].summary}
       date={meta.date}
-      readTimeMin={meta.readTimeMin}
     >
       <p>
         FLFI에서 서비스가 본격적으로 성장하던 시기에 가장 공격받기 쉬운 포인트는 배포였습니다. 주 1회

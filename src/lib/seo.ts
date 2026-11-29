@@ -6,7 +6,7 @@ const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
 export const siteUrl = configuredSiteUrl || 'https://jaeyeong.me';
 export const personName = 'Jaeyeong You';
 export const personAlternateNames = ['유재영', 'Ted Ryu'] as const;
-export const personJobTitle = 'Full-stack Developer';
+export const personJobTitle = 'Backend Engineer';
 export const publisherName = 'Ted Ryu';
 // Writing bodies are Korean-only; other locales translate just the post header.
 export const writingLocale = 'ko' satisfies Locale;
