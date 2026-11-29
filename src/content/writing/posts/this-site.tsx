@@ -24,7 +24,7 @@ export default function ThisSitePost({ locale }: { locale: Locale }) {
         결정을 정리합니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">1. SSR이 아니라 SSG로</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">1. SSR이 아니라 SSG로</h2>
       <p>
         GitHub Pages는 정적 파일만 호스팅하므로 선택지는 하나뿐입니다. <code>output: &apos;export&apos;</code> 로
         빌드 시점에 모든 라우트를 HTML로 pre-render 합니다. 라우트마다 완성된 HTML이 나오므로 SEO, 초기
@@ -32,7 +32,7 @@ export default function ThisSitePost({ locale }: { locale: Locale }) {
         React가 가져가고, 첫 로드는 오롯이 HTML/CSS로 해결합니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         2. i18n — 경량 자체 구현
       </h2>
       <p>
@@ -46,7 +46,7 @@ export default function ThisSitePost({ locale }: { locale: Locale }) {
         번역 누락을 컴파일 타임에 막아주는 장치인 셈입니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">3. shadcn이 아니라 Radix</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">3. shadcn이 아니라 Radix</h2>
       <p>
         Command Palette(⌘K) 가 필요했습니다. 처음엔 shadcn init로 통합하려 했지만,
         <code> base-nova</code> 프리셋이 Tailwind v4를 전제로 하고 우리 OKLCH 팔레트와 충돌하면서
@@ -59,7 +59,7 @@ export default function ThisSitePost({ locale }: { locale: Locale }) {
         전혀 다른 비용입니다. 이미 디자인 언어가 서 있다면 후자가 압도적으로 유리합니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">마치며</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">마치며</h2>
       <p>
         &ldquo;이력서 사이트&rdquo; 가 반드시 화려해야 할 이유는 없습니다. 오히려 필요한 정보 단위가
         정확히 어디 있고, 어떤 신호를 읽을 수 있는지가 훨씬 중요합니다. 이번 사이트는 그

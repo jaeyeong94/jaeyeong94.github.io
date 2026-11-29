@@ -61,7 +61,7 @@ export function LocaleSwitcher({ currentLocale }: { currentLocale: Locale }) {
         aria-controls={menuId}
         className={cn(
           'inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-2 text-sm text-fg transition-colors hover:border-fg/20 hover:bg-bg-subtle',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1',
+          'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-1',
           open && 'border-accent-1/40',
         )}
       >
@@ -74,7 +74,7 @@ export function LocaleSwitcher({ currentLocale }: { currentLocale: Locale }) {
       <ul
         id={menuId}
         hidden={!open}
-        className="absolute right-0 z-50 mt-2 min-w-[10rem] overflow-hidden rounded-xl border border-border bg-surface shadow-lg"
+        className="absolute right-0 z-50 mt-2 min-w-40 overflow-hidden rounded-xl border border-border bg-surface shadow-lg"
       >
         {locales.map((loc) => {
           const active = loc === currentLocale;
@@ -87,7 +87,7 @@ export function LocaleSwitcher({ currentLocale }: { currentLocale: Locale }) {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'flex items-center justify-between gap-3 px-4 py-2.5 text-sm hover:bg-bg-subtle',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-1',
+                  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-1',
                   active ? 'text-fg' : 'text-fg-muted',
                 )}
                 onClick={() => setOpen(false)}

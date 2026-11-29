@@ -8,7 +8,7 @@
 | 패키지 매니저 | pnpm | 디스크 효율, 빠른 설치 |
 | 빌드 모드 | `output: 'export'` (SSG) | GitHub Pages 정적 호스팅 |
 | 언어 | TypeScript strict | 타입 안정성 |
-| 스타일 | TailwindCSS **v3.4** | 안정성·생태계 호환 우선 |
+| 스타일 | TailwindCSS **v4** (`@tailwindcss/postcss`) | 설정은 `src/styles/globals.css` 의 `@theme` (설정 파일 없음). 2026-11 v3.4에서 이전 |
 | 아이콘 | lucide-react | 가볍고 일관된 디자인 |
 | 폰트 | 시스템 폰트 스택 ([04](./04-design-system.md) 참조) | 웹폰트를 로드하지 않음 |
 | 애니메이션 | **CSS @keyframes + IntersectionObserver 커스텀 훅** | 외부 의존성 0, 번들 절감 |
@@ -61,7 +61,7 @@ jaeyeong94.github.io/
 ├─ .github/
 │  ├─ workflows/nextjs.yml
 │  └─ dependabot.yml
-├─ next.config.ts · tsconfig.json · tailwind.config.ts · postcss.config.mjs · eslint.config.mjs
+├─ next.config.ts · tsconfig.json · postcss.config.mjs · eslint.config.mjs
 ├─ playwright.config.ts · vitest.config.mts
 ├─ package.json · pnpm-lock.yaml · .prettierrc · .gitignore
 ├─ README.md
@@ -91,12 +91,9 @@ export default withBundleAnalyzer(nextConfig);      // ANALYZE=true 일 때만 �
 ## 설치 순서
 
 ```bash
-# 1. Next.js 스캐폴딩 (pnpm). Tailwind는 v4가 기본이므로 별도 강제 설치
+# 1. Next.js 스캐폴딩 (pnpm). Tailwind v4 + @tailwindcss/postcss 가 기본으로 들어온다
 pnpm create next-app@latest . --ts --app --src-dir --eslint --import-alias "@/*" --use-pnpm --no-turbo
-# Tailwind v3 강제
-pnpm remove tailwindcss @tailwindcss/postcss 2>/dev/null || true
-pnpm add -D tailwindcss@^3.4 postcss autoprefixer
-pnpm dlx tailwindcss init -p
+# postcss.config.mjs 의 플러그인은 '@tailwindcss/postcss' 하나 (autoprefixer 불필요)
 
 # 2. 런타임 의존성 (애니메이션 라이브러리 없음 — CSS + IntersectionObserver)
 pnpm add lucide-react clsx tailwind-merge
@@ -104,6 +101,8 @@ pnpm add lucide-react clsx tailwind-merge
 # 3. dev 의존성
 pnpm add -D prettier prettier-plugin-tailwindcss
 ```
+
+`prettier-plugin-tailwindcss` 는 v4에서 설정 파일 대신 CSS를 읽으므로 `.prettierrc` 에 `"tailwindStylesheet": "./src/styles/globals.css"` 를 둔다.
 
 ## 체크리스트
 

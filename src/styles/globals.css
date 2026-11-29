@@ -1,257 +1,51 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Scan only src/, as v3's content glob did; plans/ and README mention class names too. */
+@import 'tailwindcss' source('..');
 
-:root {
-  --bg: 99% 0.004 85;
-  --bg-subtle: 96% 0.008 85;
-  --surface: 100% 0 0;
-  --border: 91% 0.012 85;
-  --text: 18% 0.015 260;
-  --text-muted: 42% 0.015 260;
-  --text-subtle: 53% 0.012 260;
-  --accent-1: 50% 0.2 270;
-  --accent-2: 66% 0.17 195;
-  --accent-ring: 60% 0.17 260;
+@theme {
+  --font-sans:
+    Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Noto Sans SC', 'Noto Sans JP', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: oklch(var(--bg));
+  --color-bg-subtle: oklch(var(--bg-subtle));
+  --color-surface: oklch(var(--surface));
+  --color-border: oklch(var(--border));
+  --color-fg: oklch(var(--text));
+  --color-fg-muted: oklch(var(--text-muted));
+  --color-fg-subtle: oklch(var(--text-subtle));
+  --color-accent-1: oklch(var(--accent-1));
+  --color-accent-2: oklch(var(--accent-2));
+  --color-accent-primary: oklch(var(--accent-1));
+  --color-accent-secondary: oklch(var(--accent-2));
+
+  --container-readable: 42rem;
+  --container-wide: 100rem;
+
+  /* v3 line heights were lengths, so a smaller child (text-[0.65rem] inside text-sm) kept the
+     parent's 20px. v4 ships ratios, which shrink with the child, so pin the v3 lengths. */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
 }
 
-:root[data-theme='dark'] {
-  --bg: 10% 0.01 280;
-  --bg-subtle: 13% 0.014 280;
-  --surface: 16% 0.017 280;
-  --border: 24% 0.018 280;
-  --text: 96% 0.005 85;
-  --text-muted: 72% 0.015 85;
-  --text-subtle: 60% 0.02 280;
-  --accent-1: 78% 0.22 285;
-  --accent-2: 86% 0.16 190;
-  --accent-ring: 72% 0.2 280;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: 10% 0.01 280;
-    --bg-subtle: 13% 0.014 280;
-    --surface: 16% 0.017 280;
-    --border: 24% 0.018 280;
-    --text: 96% 0.005 85;
-    --text-muted: 72% 0.015 85;
-    --text-subtle: 60% 0.02 280;
-    --accent-1: 78% 0.22 285;
-    --accent-2: 86% 0.16 190;
-    --accent-ring: 72% 0.2 280;
+/* v4 preflight dropped the pointer cursor on buttons; keep v3's. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: clip;
-}
-
-body {
-  @apply bg-bg text-fg font-sans antialiased;
-  font-feature-settings: 'cv11', 'ss01', 'ss03';
-  background-image:
-    radial-gradient(
-      ellipse 80% 50% at 50% -10%,
-      oklch(var(--accent-1) / 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 60% 40% at 100% 20%,
-      oklch(var(--accent-2) / 0.06),
-      transparent 60%
-    );
-  background-attachment: fixed;
-}
-
-:root[data-theme='dark'] body,
-:root:not([data-theme='light']) body {
-  background-image:
-    radial-gradient(
-      ellipse 80% 50% at 50% -10%,
-      oklch(var(--accent-1) / 0.12),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 60% 50% at 100% 20%,
-      oklch(var(--accent-2) / 0.08),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 0% 80%,
-      oklch(var(--accent-1) / 0.06),
-      transparent 55%
-    );
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) body {
-    background-image:
-      radial-gradient(
-        ellipse 80% 50% at 50% -10%,
-        oklch(var(--accent-1) / 0.08),
-        transparent 60%
-      ),
-      radial-gradient(
-        ellipse 60% 40% at 100% 20%,
-        oklch(var(--accent-2) / 0.06),
-        transparent 60%
-      );
-  }
-}
-
-:lang(ko) {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-
-/* The base stack lists Korean fonts first, so ja/zh pages would render kana/hanzi with Korean glyphs. */
-body:lang(ja),
-[lang]:lang(ja) {
-  font-family:
-    Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
-    'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Apple SD Gothic Neo',
-    'Noto Sans KR', sans-serif;
-}
-body:lang(zh),
-[lang]:lang(zh) {
-  font-family:
-    Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC',
-    'Microsoft YaHei', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-}
-
-@layer components {
-  .section-frame {
-    @apply mx-auto w-full max-w-[90rem] px-6 md:px-10 lg:px-14;
-  }
-  .section-pad {
-    @apply py-20 md:py-24;
-  }
-}
-
+/* v3 emitted plain CSS after `@tailwind utilities`, so it stays in that layer: unlayered rules
+   would beat every utility regardless of specificity, which v3 never did. */
 @layer utilities {
-  .skip-link {
-    position: absolute;
-    inset-inline-start: 1rem;
-    top: 0.5rem;
-    z-index: 100;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    background: oklch(var(--surface));
-    color: oklch(var(--text));
-    border: 1px solid oklch(var(--accent-1));
-    transform: translateY(-150%);
-    transition: transform 0.2s ease;
-  }
-  .skip-link:focus-visible {
-    transform: translateY(0);
-    outline: 2px solid oklch(var(--accent-ring));
-    outline-offset: 2px;
-  }
-  /* Below xl the inline nav is hidden and the menu toggle needs JS, so show the mobile nav. */
-  @media (scripting: none) and (max-width: 1279.98px) {
-    header > nav[hidden] {
-      display: block;
-    }
-  }
-
-  .timeline-dot {
-    transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-  .group:hover .timeline-dot {
-    transform: scale(1.35);
-    box-shadow: 0 0 0 8px oklch(var(--accent-1) / 0.14);
-  }
-
-  .tick-rule {
-    background-image: repeating-linear-gradient(
-      90deg,
-      oklch(var(--border)) 0 1px,
-      transparent 1px 12px
-    );
-  }
-
-  .resume-print-only {
-    display: none;
-  }
-
-  .grain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
-  }
-
-  /* Radix Dialog (CommandPalette) — fade + compositor pop */
-  .cmdk-overlay[data-state='open'] {
-    animation: cmdk-fade-in 160ms ease-out;
-  }
-  .cmdk-overlay[data-state='closed'] {
-    animation: cmdk-fade-out 140ms ease-in;
-  }
-  .cmdk-content[data-state='open'] {
-    animation: cmdk-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .cmdk-content[data-state='closed'] {
-    animation: cmdk-pop-out 140ms ease-in;
-  }
-  @keyframes cmdk-fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes cmdk-fade-out {
-    to {
-      opacity: 0;
-    }
-  }
-  @keyframes cmdk-pop-in {
-    from {
-      opacity: 0;
-      transform: translateX(-50%) translateY(8px) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-    }
-  }
-  @keyframes cmdk-pop-out {
-    to {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.98);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .cmdk-overlay,
-  .cmdk-content {
-    animation: none !important;
-  }
-}
-
-@media print {
-  @page {
-    margin: 12mm;
-  }
-
-  /* Print with the light palette even when the dark theme is active. */
-  :root,
-  :root[data-theme='dark'],
-  :root:not([data-theme='light']) {
-    color-scheme: light;
+  :root {
     --bg: 99% 0.004 85;
     --bg-subtle: 96% 0.008 85;
     --surface: 100% 0 0;
@@ -264,96 +58,327 @@ body:lang(zh),
     --accent-ring: 60% 0.17 260;
   }
 
-  .no-print {
-    display: none !important;
+  :root[data-theme='dark'] {
+    --bg: 10% 0.01 280;
+    --bg-subtle: 13% 0.014 280;
+    --surface: 16% 0.017 280;
+    --border: 24% 0.018 280;
+    --text: 96% 0.005 85;
+    --text-muted: 72% 0.015 85;
+    --text-subtle: 60% 0.02 280;
+    --accent-1: 78% 0.22 285;
+    --accent-2: 86% 0.16 190;
+    --accent-ring: 72% 0.2 280;
   }
-  .resume-print-hidden {
-    display: none !important;
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg: 10% 0.01 280;
+      --bg-subtle: 13% 0.014 280;
+      --surface: 16% 0.017 280;
+      --border: 24% 0.018 280;
+      --text: 96% 0.005 85;
+      --text-muted: 72% 0.015 85;
+      --text-subtle: 60% 0.02 280;
+      --accent-1: 78% 0.22 285;
+      --accent-2: 86% 0.16 190;
+      --accent-ring: 72% 0.2 280;
+    }
   }
-  .resume-print-trim {
-    display: none !important;
-  }
-  .resume-print-only {
-    display: block !important;
-  }
+
   html {
-    overflow: visible;
+    scroll-behavior: smooth;
+    overflow-x: clip;
   }
+
   body {
-    background: white;
-    color: black;
-    background-image: none;
-    font-size: 10.5pt;
-    line-height: 1.45;
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 50% -10%,
+        oklch(var(--accent-1) / 0.08),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 100% 20%,
+        oklch(var(--accent-2) / 0.06),
+        transparent 60%
+      );
+    background-attachment: fixed;
   }
-  .section-frame {
-    max-width: none !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+
+  :root[data-theme='dark'] body,
+  :root:not([data-theme='light']) body {
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 50% -10%,
+        oklch(var(--accent-1) / 0.12),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 100% 20%,
+        oklch(var(--accent-2) / 0.08),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 0% 80%,
+        oklch(var(--accent-1) / 0.06),
+        transparent 55%
+      );
   }
-  .section-pad {
-    padding-top: 1rem !important;
-    padding-bottom: 0 !important;
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) body {
+      background-image:
+        radial-gradient(
+          ellipse 80% 50% at 50% -10%,
+          oklch(var(--accent-1) / 0.08),
+          transparent 60%
+        ),
+        radial-gradient(
+          ellipse 60% 40% at 100% 20%,
+          oklch(var(--accent-2) / 0.06),
+          transparent 60%
+        );
+    }
   }
-  #main-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+
+  :lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
-  #main-content > section:first-child .section-frame {
-    padding-top: 0 !important;
-    padding-bottom: 0.5rem !important;
+
+  /* The base stack lists Korean fonts first, so ja/zh pages would render kana/hanzi with Korean glyphs. */
+  body:lang(ja),
+  [lang]:lang(ja) {
+    font-family:
+      Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
+      'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Apple SD Gothic Neo',
+      'Noto Sans KR', sans-serif;
   }
-  #main-content > section:first-child h1 > span:first-child {
-    font-size: 22pt !important;
+  body:lang(zh),
+  [lang]:lang(zh) {
+    font-family:
+      Pretendard, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC',
+      'Microsoft YaHei', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   }
-  #main-content > section:first-child h1 > span:last-child {
-    font-size: 11pt !important;
-    color: #4b5563 !important;
+}
+
+@utility section-frame {
+  @apply mx-auto w-full max-w-360 px-6 md:px-10 lg:px-14;
+}
+@utility section-pad {
+  @apply py-20 md:py-24;
+}
+
+@utility skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: oklch(var(--surface));
+  color: oklch(var(--text));
+  border: 1px solid oklch(var(--accent-1));
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+  &:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid oklch(var(--accent-ring));
+    outline-offset: 2px;
   }
-  #about .mt-10,
-  #about .mt-14,
-  #about .mt-16,
-  #projects .mt-12,
-  #projects .mt-16,
-  #contact .mt-10,
-  #contact .mt-12 {
-    margin-top: 1rem !important;
+}
+
+/* Below xl the inline nav is hidden and the menu toggle needs JS, so show the mobile nav.
+   Preflight hides [hidden] with !important in the base layer, so this override lives there too. */
+@layer base {
+  @media (scripting: none) and (max-width: 1279.98px) {
+    header > nav[hidden] {
+      display: block !important;
+    }
   }
-  #experience article {
-    grid-template-columns: 5.5rem minmax(0, 1fr) !important;
-    gap: 0.75rem 1rem !important;
+}
+
+@utility resume-print-only {
+  display: none;
+}
+
+/* Radix Dialog (CommandPalette) — fade + compositor pop */
+@utility cmdk-overlay {
+  &[data-state='open'] {
+    animation: cmdk-fade-in 160ms ease-out;
   }
-  .resume-experience-main {
-    border-left: 0 !important;
-    padding-left: 0 !important;
+  &[data-state='closed'] {
+    animation: cmdk-fade-out 140ms ease-in;
   }
-  .resume-experience-summary {
-    margin-top: 0.35rem !important;
-    border: 0 !important;
-    background: transparent !important;
-    padding: 0 !important;
+}
+@utility cmdk-content {
+  &[data-state='open'] {
+    animation: cmdk-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .resume-skill-row {
-    padding-top: 0.45rem !important;
-    padding-bottom: 0.45rem !important;
+  &[data-state='closed'] {
+    animation: cmdk-pop-out 140ms ease-in;
   }
-  #projects ul.grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+@keyframes cmdk-fade-in {
+  from {
+    opacity: 0;
   }
-  #contact address {
-    grid-template-columns: 1fr !important;
+  to {
+    opacity: 1;
   }
-  a {
-    color: inherit !important;
-    text-decoration: none !important;
+}
+@keyframes cmdk-fade-out {
+  to {
+    opacity: 0;
   }
-  .resume-print-keep,
-  article,
-  li,
-  dd,
-  dt {
-    break-inside: avoid;
-    page-break-inside: avoid;
+}
+/* v4 -translate-x-1/2 sets `translate`, which stacks with `transform`, so these no longer add translateX(-50%). */
+@keyframes cmdk-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes cmdk-pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* Same layer as the block at the top: in v3 these rules came last and won only on specificity,
+   e.g. the dark/light body gradients (0,2,1) still beat the print `body` reset (0,0,1). */
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .cmdk-overlay,
+    .cmdk-content {
+      animation: none !important;
+    }
+  }
+
+  @media print {
+    @page {
+      margin: 12mm;
+    }
+
+    /* Print with the light palette even when the dark theme is active. */
+    :root,
+    :root[data-theme='dark'],
+    :root:not([data-theme='light']) {
+      color-scheme: light;
+      --bg: 99% 0.004 85;
+      --bg-subtle: 96% 0.008 85;
+      --surface: 100% 0 0;
+      --border: 91% 0.012 85;
+      --text: 18% 0.015 260;
+      --text-muted: 42% 0.015 260;
+      --text-subtle: 53% 0.012 260;
+      --accent-1: 50% 0.2 270;
+      --accent-2: 66% 0.17 195;
+      --accent-ring: 60% 0.17 260;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+    .resume-print-hidden {
+      display: none !important;
+    }
+    .resume-print-trim {
+      display: none !important;
+    }
+    .resume-print-only {
+      display: block !important;
+    }
+    html {
+      overflow: visible;
+    }
+    body {
+      background: white;
+      color: black;
+      background-image: none;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+    .section-frame {
+      max-width: none !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .section-pad {
+      padding-top: 1rem !important;
+      padding-bottom: 0 !important;
+    }
+    #main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    #main-content > section:first-child .section-frame {
+      padding-top: 0 !important;
+      padding-bottom: 0.5rem !important;
+    }
+    #main-content > section:first-child h1 > span:first-child {
+      font-size: 22pt !important;
+    }
+    #main-content > section:first-child h1 > span:last-child {
+      font-size: 11pt !important;
+      color: #4b5563 !important;
+    }
+    #about .mt-10,
+    #about .mt-14,
+    #about .mt-16,
+    #projects .mt-12,
+    #projects .mt-16,
+    #contact .mt-10,
+    #contact .mt-12 {
+      margin-top: 1rem !important;
+    }
+    #experience article {
+      grid-template-columns: 5.5rem minmax(0, 1fr) !important;
+      gap: 0.75rem 1rem !important;
+    }
+    .resume-experience-main {
+      border-left: 0 !important;
+      padding-left: 0 !important;
+    }
+    .resume-experience-summary {
+      margin-top: 0.35rem !important;
+      border: 0 !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .resume-skill-row {
+      padding-top: 0.45rem !important;
+      padding-bottom: 0.45rem !important;
+    }
+    #projects ul.grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    #contact address {
+      grid-template-columns: 1fr !important;
+    }
+    a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+    .resume-print-keep,
+    article,
+    li,
+    dd,
+    dt {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
   }
 }

@@ -6,7 +6,7 @@ Next.js 16 기반의 정적 export 포트폴리오이며, 온라인 이력서 ·
 ## 현재 구성
 
 - **URL**: [https://jaeyeong.me](https://jaeyeong.me)
-- **Stack**: Next.js 16 · React 19 · TypeScript · Tailwind CSS 3 · pnpm
+- **Stack**: Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · pnpm
 - **배포**: GitHub Actions → GitHub Pages
 - **언어**: `ko` · `en` · `ja` · `zh`
 - **특징**:

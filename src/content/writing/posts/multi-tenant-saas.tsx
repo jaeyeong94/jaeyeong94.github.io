@@ -25,7 +25,7 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
         시스템이 됩니다. 이 글은 Randibot 백엔드 MVP를 만들면서 선택한 구조적 결정을 정리합니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         1. <code>tenancyId = workspaceId</code> 의 원칙
       </h2>
       <p>
@@ -40,7 +40,7 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
         접근하려면 명시적으로 <em>스위치</em> 하도록 강제했습니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         2. Postgres RLS vs 애플리케이션 레이어 필터
       </h2>
       <p>
@@ -56,7 +56,7 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
         팀이 익숙해지면 도입 가능한 <em>강화 옵션</em> 으로 남겼습니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         3. 기관별 설정 — 코드 변경 없이 온보딩
       </h2>
       <p>
@@ -70,7 +70,7 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
         두 가지뿐입니다. 코드 수정이 일어나지 않으므로 배포도 필요 없습니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">
         4. 구독 · 결제 — Stripe를 워크스페이스 레벨에서
       </h2>
       <p>
@@ -84,7 +84,7 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
         이관이 가능합니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">5. 집계와 감사 로그</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">5. 집계와 감사 로그</h2>
       <p>
         관리자 대시보드에서 &ldquo;전체 워크스페이스&rdquo; 집계가 필요할 때는 테넌시 필터를 <em>
           의도적으로 우회</em> 해야 합니다. 이를 위해 내부 Admin 토큰을 별도 발급하고, 해당 토큰으로만
@@ -93,7 +93,7 @@ export default function MultiTenantSaasPost({ locale }: { locale: Locale }) {
         가능합니다.
       </p>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg md:text-2xl">마치며</h2>
+      <h2 className="text-xl font-semibold text-fg md:text-2xl">마치며</h2>
       <p>
         멀티테넌트 SaaS는 <strong>데이터 격리</strong>, <strong>설정 외부화</strong>,
         <strong> 구독 단위</strong> 이 세 축의 합집합입니다. 세 축을 각자 최소한으로 해결하는 방향이

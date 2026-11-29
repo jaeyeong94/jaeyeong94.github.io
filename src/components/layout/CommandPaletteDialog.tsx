@@ -28,7 +28,7 @@ export function CommandPaletteDialog({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="cmdk-overlay fixed inset-0 z-50 bg-black/50 backdrop-blur-sm" />
+        <Dialog.Overlay className="cmdk-overlay fixed inset-0 z-50 bg-black/50 backdrop-blur-xs" />
         <Dialog.Content
           className="cmdk-content fixed left-1/2 top-[20vh] z-50 w-[92vw] max-w-lg -translate-x-1/2 rounded-xl border border-border bg-surface p-2 shadow-2xl"
           onOpenAutoFocus={(event) => {
@@ -50,7 +50,7 @@ export function CommandPaletteDialog({
               <Search className="size-4 shrink-0 text-fg-subtle" aria-hidden />
               <Command.Input
                 placeholder={searchPlaceholder}
-                className="flex-1 bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-hidden"
               />
               <kbd className="font-mono text-[0.6rem] text-fg-subtle">ESC</kbd>
             </div>
@@ -60,7 +60,7 @@ export function CommandPaletteDialog({
               </Command.Empty>
               <Command.Group
                 heading={heading}
-                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[0.65rem] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-fg-subtle"
+                className="**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-[0.65rem] **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:uppercase **:[[cmdk-group-heading]]:tracking-[0.2em] **:[[cmdk-group-heading]]:text-fg-subtle"
               >
                 {items.map((item) => (
                   <Command.Item
