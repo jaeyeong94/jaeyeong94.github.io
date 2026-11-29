@@ -8,11 +8,8 @@ export const personName = 'Jaeyeong You';
 export const personAlternateNames = ['유재영', 'Ted Ryu'] as const;
 export const personJobTitle = 'Full-stack Developer';
 export const publisherName = 'Ted Ryu';
-export const sharedOgImage = {
-  url: '/opengraph-image',
-  width: 1200,
-  height: 630,
-} as const;
+// Writing bodies are Korean-only; other locales translate just the post header.
+export const writingLocale = 'ko' satisfies Locale;
 
 export const openGraphLocaleMap: Record<Locale, string> = {
   ko: 'ko_KR',
@@ -27,16 +24,13 @@ export function absoluteUrl(path: string) {
   return new URL(path, siteUrl).toString();
 }
 
-export function getOgImage(alt: string) {
-  return [{ ...sharedOgImage, url: getAbsoluteOgImageUrl(), alt }];
+// GitHub Pages picks Content-Type from the file extension, so image routes end in .png.
+export function getOgImage(alt: string, path = '/og.png') {
+  return [{ url: absoluteUrl(path), width: 1200, height: 630, type: 'image/png', alt }];
 }
 
 export function getAbsoluteOgImageUrl() {
-  return absoluteUrl(sharedOgImage.url);
-}
-
-export function getAbsoluteTwitterImageUrl() {
-  return absoluteUrl('/twitter-image');
+  return absoluteUrl('/og.png');
 }
 
 export function getPublisher() {

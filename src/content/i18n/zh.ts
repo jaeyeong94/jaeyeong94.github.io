@@ -23,14 +23,11 @@ const dict: Dictionary = {
     months: '个月',
     showOlder: '显示早期经历',
     hideOlder: '收起',
-    comingSoon: '即将推出',
-    readMore: '阅读更多',
     theme: '主题',
     themeLight: '浅色',
     themeDark: '深色',
     themeSystem: '系统',
     skipToContent: '跳转到正文',
-    redirecting: '正在跳转...',
     openMenu: '打开菜单',
     closeMenu: '关闭菜单',
     primaryNavigation: '主导航',
@@ -151,13 +148,6 @@ const dict: Dictionary = {
       '把重复工作和运维瓶颈改造成可自动化的工作流。',
       '先做小型原型,再让指标和用户反馈决定下一步。',
       '快速吸收新工具,但对生产质量设更高标准。',
-    ],
-    lookingForTitle: '正在寻找的团队',
-    lookingFor: [
-      '欢迎多元视角的工程文化',
-      '尊重快速决策与执行的组织',
-      '基于指标的反馈闭环',
-      '开拓AI时代新市场的产品',
     ],
   },
   experience: {
@@ -373,21 +363,13 @@ const dict: Dictionary = {
       data: 'Data',
       infra: 'Infra',
     },
-    categories: {
-      backend: 'Backend',
-      frontend: 'Frontend',
-      db: 'Database',
-      infra: 'Infra & DevOps',
-      ai: 'AI / LLM',
-      blockchain: 'Blockchain',
-    },
   },
   writing: {
     sectionTitle: '文章',
     eyebrow: 'Writing',
-    empty: '第一篇文章准备中。',
     backToList: '文章列表',
     readTime: '约 {n} 分钟',
+    writtenInKorean: '本文以韩语撰写。',
     items: {
       'this-site': {
         title: '打造本站的故事',
@@ -457,8 +439,6 @@ const dict: Dictionary = {
   },
   footer: {
     credit: 'Ted Ryu · Jaeyeong You',
-    updated: '最后更新',
-    builtWith: 'Built with Next.js',
   },
 };
 

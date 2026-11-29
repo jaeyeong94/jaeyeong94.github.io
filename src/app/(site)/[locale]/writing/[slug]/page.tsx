@@ -5,7 +5,15 @@ import { resume } from '@/content/resume';
 import { getDictionary } from '@/content/i18n';
 import { JsonLdBlogPosting, JsonLdBreadcrumbList } from '@/components/ui/JsonLd';
 import { isWritingSlug, writingPosts } from '@/content/writing';
-import { absoluteUrl, openGraphLocaleMap, personName, publisherName, siteUrl } from '@/lib/seo';
+import {
+  absoluteUrl,
+  getOgImage,
+  openGraphLocaleMap,
+  personName,
+  publisherName,
+  siteUrl,
+  writingLocale,
+} from '@/lib/seo';
 
 export function generateStaticParams() {
   const params: Array<{ locale: string; slug: string }> = [];
@@ -28,10 +36,9 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
   const item = dict.writing.items[slug];
   const post = writingPosts[slug];
-  const url = absoluteUrl(`/${locale}/writing/${slug}/`);
-  const languageAlternates = Object.fromEntries(
-    locales.map((lang) => [lang, absoluteUrl(`/${lang}/writing/${slug}/`)]),
-  );
+  // Every locale variant shares the Korean body, so it canonicalizes to the Korean URL.
+  const url = absoluteUrl(`/${writingLocale}/writing/${slug}/`);
+  const ogImage = getOgImage(item.title, `/${locale}/writing/${slug}/og.png`);
   return {
     metadataBase: new URL(siteUrl),
     title: item.title,
@@ -40,30 +47,23 @@ export async function generateMetadata({
     authors: [{ name: personName }],
     creator: personName,
     publisher: publisherName,
-    alternates: {
-      canonical: url,
-      languages: {
-        ...languageAlternates,
-        'x-default': absoluteUrl(`/ko/writing/${slug}/`),
-      },
-    },
+    alternates: { canonical: url },
     openGraph: {
       title: item.title,
       description: item.summary,
       url,
       siteName: dict.meta.siteName,
       locale: openGraphLocaleMap[locale],
-      alternateLocale: locales
-        .filter((lang) => lang !== locale)
-        .map((lang) => openGraphLocaleMap[lang]),
       type: 'article',
       publishedTime: post.meta.date,
       authors: [personName],
+      images: ogImage,
     },
     twitter: {
       card: 'summary_large_image',
       title: item.title,
       description: item.summary,
+      images: ogImage,
     },
   };
 }
@@ -81,15 +81,18 @@ export default async function WritingPostPage({
   const item = dict.writing.items[slug];
   return (
     <>
-      <JsonLdBlogPosting
-        locale={locale}
-        slug={slug}
-        title={item.title}
-        description={item.summary}
-        datePublished={writingPosts[slug].meta.date}
-        siteName={dict.meta.siteName}
-        keywords={[item.title, ...resume.keywords]}
-      />
+      {/* Only the canonical Korean page describes the article; other locales canonicalize to it. */}
+      {locale === writingLocale && (
+        <JsonLdBlogPosting
+          locale={locale}
+          slug={slug}
+          title={item.title}
+          description={item.summary}
+          datePublished={writingPosts[slug].meta.date}
+          siteName={dict.meta.siteName}
+          keywords={[item.title, ...resume.keywords]}
+        />
+      )}
       <JsonLdBreadcrumbList
         items={[
           { name: dict.meta.brandName, url: absoluteUrl(`/${locale}/`) },

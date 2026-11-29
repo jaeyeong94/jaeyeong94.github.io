@@ -2,11 +2,9 @@ import { getDictionary } from '@/content/i18n';
 import { projectCaseStudies, isProjectCaseStudySlug } from '@/content/projects';
 import { resume } from '@/content/resume';
 import { locales, isLocale } from '@/lib/i18n';
-import { createOgImage, ogImageContentType, ogImageSize } from '@/lib/og-image';
+import { createOgImage } from '@/lib/og-image';
 
-export const size = ogImageSize;
-export const contentType = ogImageContentType;
-export const alt = 'Project case study preview image';
+export const dynamic = 'force-static';
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -14,20 +12,13 @@ export function generateStaticParams() {
   );
 }
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ locale: string; slug: string }> },
+) {
   const { locale, slug } = await params;
   if (!isLocale(locale) || !isProjectCaseStudySlug(slug)) {
-    return createOgImage({
-      eyebrow: 'Portfolio',
-      title: 'Ted Ryu',
-      summary: '0→1 SaaS, AI orchestration, and fintech systems.',
-      meta: 'Project case study',
-      siteName: 'Ted Ryu',
-    });
+    return new Response(null, { status: 404 });
   }
 
   const dict = getDictionary(locale);

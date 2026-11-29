@@ -1,11 +1,8 @@
-import { createOgImage, ogImageContentType, ogImageSize } from '@/lib/og-image';
+import { createOgImage } from '@/lib/og-image';
 
 export const dynamic = 'force-static';
-export const size = ogImageSize;
-export const contentType = ogImageContentType;
-export const alt = 'Ted Ryu portfolio preview image';
 
-export default function Image() {
+export function GET() {
   return createOgImage({
     eyebrow: 'Jaeyeong You · Ted Ryu',
     title: 'Backend-first full-stack developer',
