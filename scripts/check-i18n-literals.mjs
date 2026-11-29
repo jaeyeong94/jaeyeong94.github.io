@@ -1,13 +1,14 @@
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 
-const trackedTsxFiles = execSync('git ls-files src/app src/components', {
-  cwd: process.cwd(),
-  encoding: 'utf8',
-})
+// Include untracked files and skip ones deleted in the working tree but still in the index.
+const tsxFiles = execSync(
+  'git ls-files --cached --others --exclude-standard src/app src/components',
+  { cwd: process.cwd(), encoding: 'utf8' },
+)
   .split('\n')
-  .filter((file) => file.endsWith('.tsx'));
+  .filter((file) => file.endsWith('.tsx') && existsSync(file));
 
 const excludedFiles = new Set([
   'src/components/layout/ThemeScript.tsx',
@@ -58,7 +59,7 @@ function visit(sourceFile, node) {
   ts.forEachChild(node, (child) => visit(sourceFile, child));
 }
 
-for (const file of trackedTsxFiles) {
+for (const file of tsxFiles) {
   if (excludedFiles.has(file)) continue;
 
   const source = readFileSync(file, 'utf8');
@@ -74,4 +75,4 @@ if (findings.length) {
   process.exit(1);
 }
 
-console.log('No hardcoded UI literals found in tracked app/components TSX files.');
+console.log('No hardcoded UI literals found in app/components TSX files.');
