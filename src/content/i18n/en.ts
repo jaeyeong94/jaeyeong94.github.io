@@ -192,7 +192,7 @@ const dict: Dictionary = {
         summary: 'Operated business messaging APIs and queue infrastructure',
         bullets: [
           'Operated a Vanilla PHP 7 business-messaging dispatch API and server. Per-customer queues + weighted round-robin improved fairness; retries use exponential backoff on isolated queues to spread load.',
-          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. A shared dashboard for templates and their review status reduced integration effort for downstream vendors and cut CX back-office workload.',
+          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. A single dashboard for shared templates and whether each is approved reduced integration effort for downstream vendors and cut CX back-office workload.',
         ],
       },
       'studio-bloom': {
