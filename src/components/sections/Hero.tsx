@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Github, Linkedin, Globe } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Globe } from 'lucide-react';
+import { Github, Linkedin } from '@/components/ui/BrandIcons';
 import type { Dictionary } from '@/content/i18n';
 import type { Locale } from '@/lib/i18n';
 import { resume } from '@/content/resume';
