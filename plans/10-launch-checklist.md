@@ -6,11 +6,10 @@
 - [ ] `pnpm typecheck` pass
 - [ ] `pnpm lint` pass
 - [ ] `pnpm build` 성공 → `out/` 생성
-- [ ] `out/.nojekyll` 존재
 - [ ] `out/ko/index.html`, `out/en/index.html`, `out/zh/index.html`, `out/ja/index.html` 생성
-- [ ] `out/404.html` 생성 (Next `not-found.tsx` → 정적 export)
+- [ ] `out/404.html` 생성 (`app/global-not-found.tsx` → 정적 export)
 - [ ] GitHub Actions 워크플로우 실행 성공
-- [ ] https://jaeyeong94.github.io 접속 시 브라우저 언어에 따라 `/{ko|en|zh|ja}/` 로 리디렉트 동작
+- [ ] https://jaeyeong.me 접속 시 브라우저 언어에 따라 `/{ko|en|zh|ja}/` 로 리디렉트 동작 (`jaeyeong94.github.io` 는 `jaeyeong.me` 로 301)
 - [ ] Footer에 Last Updated (빌드 시점 `process.env.BUILD_TIME` 주입) 표시
 
 ## 콘텐츠
@@ -25,9 +24,9 @@
 ## 개인정보 노출 정책
 
 - [ ] 이메일: `ObfuscatedEmail` 로만 렌더링 (raw 텍스트 · `mailto:` 링크 직접 노출 금지)
-- [ ] 전화번호: **UI 미노출** (데이터에만 보존, JSON-LD에도 포함 금지)
+- [ ] 전화번호: **저장소에 두지 않음** (`docs/` 에만, UI · JSON-LD 미포함)
 - [ ] 위치: 도시/국가 수준만 (`Seoul, Korea`), 상세 주소 금지
-- [ ] `docs/` 원본 PDF는 `.gitignore` 검토 (이미 커밋되어 있다면 공개 범위 재검토)
+- [ ] `docs/` 원본 자료는 `.gitignore` 처리됨 (비공개 항목은 여기에만)
 
 ## UX
 

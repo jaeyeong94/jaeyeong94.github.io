@@ -6,7 +6,7 @@ Ted Ryu(유재영)의 공개용 온라인 이력서 · 포트폴리오 사이트
 
 ## 성공 기준
 
-- [ ] `https://jaeyeong94.github.io` 에서 사이트가 정상 렌더링됨
+- [ ] `https://jaeyeong.me` 에서 사이트가 정상 렌더링됨 (`jaeyeong94.github.io` 는 301 리디렉트)
 - [ ] 한국어 · 영어 · 중국어 · 일본어 4개 언어 전환 동작
 - [ ] LinkedIn · dio.so · Wanted 자료의 핵심 경력/프로젝트가 반영됨
 - [ ] 모바일/태블릿/데스크톱 반응형 동작
@@ -17,10 +17,9 @@ Ted Ryu(유재영)의 공개용 온라인 이력서 · 포트폴리오 사이트
 
 ## 비 목표 (out of scope)
 
-- 블로그 / CMS
-- 다크모드 토글 (추후 확장)
+- CMS (글은 `src/content/writing/posts/*.tsx` 코드로 관리)
 - 댓글 / 방명록
-- 애널리틱스 세부 대시보드 (GA4 태그만 삽입)
+- 애널리틱스 (미도입, [09](./09-seo-analytics.md) 참조)
 
 ## 작업 단계 (문서 링크)
 
@@ -53,5 +52,5 @@ Ted Ryu(유재영)의 공개용 온라인 이력서 · 포트폴리오 사이트
 | D6 | About = 간결 impact + **Philosophy 서브섹션** | 기능성 + 개성 양립 |
 | D7 | PDF = **브라우저 인쇄만** (`@media print`) | 관리 비용 0 |
 | D8 | 전화번호 **UI 비노출** / 이메일 난독화 / 위치(도시+국가)만 공개 | 개인정보 보호 |
-| D9 | OG 이미지 = 정적 PNG (`public/og-image.png`) | static export 제약 |
+| D9 | OG 이미지 = `og.png/route.ts` route handler(`force-static`, `next/og`)가 빌드 때 `out/**/og.png` 로 출력 | GitHub Pages는 확장자로 Content-Type을 정함 → `.png` 로 끝나야 `image/png` 로 서빙. 파일 규약(`opengraph-image.tsx`)은 확장자 없는 파일을 출력 |
 

@@ -7,8 +7,8 @@
 ## 1. 프로젝트 개요
 
 - **목적**: Ted Ryu(유재영)의 공개용 온라인 이력서 · 포트폴리오 (Next.js + GitHub Pages)
-- **URL**: https://jaeyeong94.github.io
-- **기술 스택**: Next.js 15 (App Router, `output: 'export'`) · TypeScript · TailwindCSS · pnpm
+- **URL**: https://jaeyeong.me (`jaeyeong94.github.io` 는 이 도메인으로 301 리디렉트)
+- **기술 스택**: Next.js 16 (App Router, `output: 'export'`) · TypeScript · TailwindCSS · pnpm
 - **다국어**: 한국어(ko) · 영어(en) · 중국어(zh) · 일본어(ja)
 - **배포**: GitHub Actions → GitHub Pages
 
@@ -108,4 +108,4 @@
 ### 개인정보 취급
 
 - 이메일 · 전화번호는 공개 페이지에 노출되므로, 스팸 방지용 렌더링(예: 이미지화, JS 기반 난독화)을 고려합니다.
-- 비공개로 요청된 항목은 데이터 파일에 주석으로만 남기고 UI에 렌더링하지 않습니다.
+- 비공개로 요청된 항목은 gitignore 된 `docs/` 에만 둡니다. 저장소가 공개라서 `src/` · `plans/` 에는 주석으로도 남기지 않습니다.

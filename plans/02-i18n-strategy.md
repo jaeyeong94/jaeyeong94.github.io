@@ -49,93 +49,65 @@ export default {
 export type Dictionary = typeof import('./ko').default;
 ```
 
-`en/zh/ja.ts` 는 `ko.ts` 의 타입(`Dictionary`)을 `satisfies` 로 강제하여 키 누락을 컴파일 타임에 감지한다.
+`en/zh/ja.ts` 는 `const dict: Dictionary = { … }` 로 `ko.ts` 의 타입을 강제해 키 누락을 컴파일 타임에 잡는다.
 
 ## 라우팅
 
+공통 `app/layout.tsx` 는 없다. route group 두 개가 각자 루트 레이아웃을 가진다.
+
 ```
 src/app/
-├─ layout.tsx                  ← 최소 패스스루. <html lang="ko"> 기본 + body 렌더
-├─ page.tsx                    ← / : 브라우저 언어 감지 후 matching locale로 replace
-└─ [locale]/
-   ├─ layout.tsx               ← [locale] 진입 시 <html lang> 를 Client에서 갱신, 딕셔너리 주입
-   └─ page.tsx
+├─ (redirect)/
+│  ├─ layout.tsx               ← <html lang="ko">
+│  └─ page.tsx                 ← / : 브라우저 언어 감지 후 redirect
+├─ (site)/[locale]/
+│  ├─ layout.tsx               ← <html lang={locale}>, generateStaticParams(4개 locale), 메타
+│  ├─ page.tsx
+│  ├─ projects/[slug]/page.tsx
+│  └─ writing/[slug]/page.tsx
+└─ global-not-found.tsx        ← 404 (ko 사전)
 ```
 
-### generateStaticParams
-
-```ts
-// src/app/[locale]/page.tsx
-import { locales } from '@/lib/i18n';
-export function generateStaticParams() {
-  return locales.map(locale => ({ locale }));
-}
-```
+- `[locale]` 은 레이아웃의 `generateStaticParams` 로 `ko/en/zh/ja` 만 생성한다. 그 밖의 값은 `isLocale` 가드에서 `notFound()`.
+- `<html lang>` 은 각 루트 레이아웃이 서버에서 바로 렌더링한다. 클라이언트 스크립트로 바꾸지 않는다.
 
 ### 루트 / 리디렉트 (브라우저 언어 감지)
 
-`output: 'export'` 환경에서 서버 redirect 불가 → 클라이언트에서 언어 감지.
+`output: 'export'` 라 서버 redirect가 불가능하므로 클라이언트에서 처리한다 (`components/layout/LocaleRedirect.tsx`).
 
-```tsx
-// src/app/page.tsx — Client Component
-'use client';
-import { useEffect } from 'react';
+- `navigator.languages` 를 순서대로 보고, 하이픈 앞 기본 언어(`zh-TW` → `zh`)가 지원 locale이면 `location.replace('/{locale}/')`
+- 일치가 없으면 `ko`. JS가 없으면 `<noscript><meta http-equiv="refresh" content="0; url=/ko/">`
+- 루트 페이지는 `robots: { index: false, follow: true }`
 
-const SUPPORTED = ['ko', 'en', 'zh', 'ja'] as const;
-const FALLBACK = 'ko';
-
-function detectLocale(): string {
-  if (typeof navigator === 'undefined') return FALLBACK;
-  for (const lang of navigator.languages ?? [navigator.language]) {
-    const base = lang.toLowerCase().split('-')[0];
-    if (SUPPORTED.includes(base as any)) return base;
-  }
-  return FALLBACK;
-}
-
-export default function RootPage() {
-  useEffect(() => {
-    location.replace(`/${detectLocale()}/`);
-  }, []);
-  return (
-    <>
-      <noscript>
-        <meta httpEquiv="refresh" content={`0; url=/${FALLBACK}/`} />
-      </noscript>
-      <p style={{ padding: 24 }}>Redirecting…</p>
-    </>
-  );
-}
-```
-
-SEO 보조: 정적 HTML 내 `<link rel="alternate" hreflang>` 는 `[locale]/layout` 의 `metadata.alternates.languages` 에서 생성.
-
-### `<html lang>` 동적화
-
-루트 `app/layout.tsx` 는 `lang="ko"` 로 기본 설정. `[locale]/layout.tsx` 에서 클라이언트 `useEffect` 로 `document.documentElement.lang = locale` 갱신 (정적 HTML에서는 `<script>` 로 즉시 주입):
-
-```tsx
-// src/app/[locale]/layout.tsx
-export default async function LocaleLayout({ params, children }) {
-  const { locale } = await params;
-  return (
-    <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(locale)}`
-        }}
-      />
-      {children}
-    </>
-  );
-}
-```
+SEO 보조: hreflang `<link rel="alternate">` 는 `[locale]/layout` 과 프로젝트 상세의 `metadata.alternates.languages` (4개 locale + `x-default` = `/ko/…`) 에서 생성한다. 글 상세에는 없다 (아래 참조).
 
 ## LocaleSwitcher UX
 
-- Nav 우측에 드롭다운 (현재 locale 표시 + 전체 목록)
-- 현재 경로의 섹션 앵커(`#experience`)가 있다면 유지
-- 모바일에서는 햄버거 메뉴 안에 포함
+- Nav 우측 disclosure 버튼 + 목록 (현재 locale 표시 + 전체 목록). 모든 뷰포트에서 헤더에 있고 햄버거 메뉴에는 넣지 않는다
+- `usePathname()` 의 첫 세그먼트만 새 locale로 바꾼다. hash(`#experience`)는 유지하지 않는다
+- 구현 세부는 [05](./05-components.md) 참조
+
+## 글(Writing) 본문 언어
+
+글 본문은 한국어로만 쓴다. 기준값은 `writingLocale = 'ko'` (`src/lib/seo.ts`).
+
+- `/{ko,en,zh,ja}/writing/{slug}/` 4개 변형은 모두 생성한다 (404 없음)
+- 헤더(eyebrow · 제목 · 요약 · 읽는 시간)는 페이지 locale, 본문 컨테이너는 `lang="ko"`
+- `ko` 가 아닌 페이지는 요약 아래에 `dict.writing.writtenInKorean` 안내문을 보여준다
+- canonical · `og:url` 은 4개 변형 모두 `/ko/writing/{slug}/`. `alternates` 에 canonical만 두므로 hreflang이 없고 `og:locale:alternate` 도 없다. `og:locale` 은 OG 제목·설명이 그 언어라서 페이지 locale을 쓴다
+- sitemap에는 `/ko/writing/{slug}/` 만 넣는다
+- BlogPosting JSON-LD는 canonical인 `/ko/` 페이지에만 넣는다 (`inLanguage: 'ko'`, `url` · `mainEntityOfPage` = canonical). 비 ko 변형에는 BreadcrumbList만 있다
+- 홈의 CollectionPage · ItemList 도 글 항목 URL을 `/ko/writing/{slug}/` 로 가리킨다
+
+## Fallback 정책 (현재 구현)
+
+| 대상 | 동작 |
+|------|------|
+| UI 사전 | 런타임 fallback 없음. `Dictionary` 타입이라 키가 빠지면 `pnpm typecheck` 가 실패한다 |
+| 프로젝트 케이스 스터디 | `content: Record<Locale, …>` 로 4개 locale 본문 필수. fallback 없음 |
+| 글 본문 | 번역하지 않고 ko 본문을 공유 (위 절) |
+| 루트 `/` | 브라우저 언어 → 일치가 없거나 JS가 없으면 `/ko/` |
+| 404 | `global-not-found.tsx` 하나, ko 사전으로 렌더링 |
 
 ## 번역 작업 원칙
 
