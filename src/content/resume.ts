@@ -28,7 +28,7 @@ export type ProjectId =
   | 'ontoh-vision'
   | 'rootstone-trading';
 
-export type ProjectStatus = 'live' | 'discontinued' | 'internal';
+export type ProjectStatus = 'live' | 'internal';
 
 export type SkillCategoryId = 'backend' | 'frontend' | 'db' | 'infra' | 'ai' | 'blockchain';
 
@@ -357,7 +357,7 @@ export function monthsBetween(start: DateString, end: DateString | 'present', no
   );
 }
 
-// Total career length as Wanted counts it: a month counts once however many roles overlap it,
+// Total career length: a month counts once however many roles overlap it,
 // each role's end month counts, and gaps between roles do not. 'present' runs through `now`.
 export function careerMonths(
   experiences: ReadonlyArray<Pick<Experience, 'start' | 'end'>>,

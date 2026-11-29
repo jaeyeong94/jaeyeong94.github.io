@@ -63,9 +63,9 @@
 - `legacy: true` 경력은 "이전 경력 보기" 토글(`aria-expanded`)로 표시. 인쇄 시에는 전체 경력을 시작일 역순으로 출력
 
 ### `<Projects>` (#projects)
-- 제목 계층: `h2` 섹션 > `h3` 그룹(en 기준 "Live products" · "Closed & internal work", 장식 글리프 ❖/✕는 `aria-hidden`) > `h4` 카드 제목
+- 제목 계층: `h2` 섹션 > `h3` 그룹(en 기준 "Live products" · "Private work", 장식 글리프 ❖/✕는 `aria-hidden`) > `h4` 카드 제목
 - live 그룹: 3열 그리드 카드(status 배지 · 호스트 · 설명 · 스택 · 케이스 스터디/사이트 링크). proof 박스는 stage 0에서 삭제
-- internal 그룹: 점선 카드(`status: internal | discontinued`)
+- internal 그룹: 점선 카드(`status: internal`, 배지 ko "비공개" · en "Private")
 - 케이스 스터디가 있으면 `h4` 안의 `<Link>` 와 버튼으로 `/{locale}/projects/{id}/` 연결
 - `featured` 는 쓰지 않는다
 

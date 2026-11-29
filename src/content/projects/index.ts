@@ -218,7 +218,7 @@ export const projectCaseStudies = {
             title: '구현',
             paragraphs: [
               '백엔드는 NestJS, 프론트는 Vue 3, 인프라는 AWS 기준으로 다시 경계를 나눴습니다. 도메인별 책임을 정리하고 공통 인프라 규칙을 맞췄습니다.',
-              '배포 쪽은 EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포와 GitHub Actions CI/CD를 설계 · 구축하고 운영했습니다.',
+              '배포 쪽은 EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포를 설계 · 구축하고 운영했고, CI/CD에는 GitHub Actions를 활용했습니다.',
               '동시에 Lambda@Edge + CloudFront 이미지 CDN과 Web3 연동 흐름도 정리했습니다.',
             ],
           },
@@ -256,7 +256,7 @@ export const projectCaseStudies = {
             title: 'What I changed',
             paragraphs: [
               "I redrew the boundaries with NestJS for the backend, Vue 3 for the frontend, and AWS for infrastructure. I clarified each domain's responsibilities and aligned the shared infrastructure rules.",
-              'On the delivery side, I designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling, with GitHub Actions CI/CD.',
+              'On the delivery side, I designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling, and used GitHub Actions for CI/CD.',
               'At the same time, I also organized the Lambda@Edge + CloudFront image CDN and Web3 integration flows.',
             ],
           },

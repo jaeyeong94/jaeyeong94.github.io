@@ -116,8 +116,6 @@ function homeClaimText(markup: string, locale: Locale) {
 // describe this repository or are idiom rather than career claims. Exact phrases, so any other
 // figure in a post still fails.
 const postFigureExemptions = [
-  '4개 언어', // the site's locales when the post was written (summary and body)
-  '4-locale',
   '4개의 TypeScript', // the dictionary files when the post was written
   '나머지 3개 locale',
   '0에서 구축', // "from scratch"

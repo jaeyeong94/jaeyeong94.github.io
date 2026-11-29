@@ -19,7 +19,7 @@ export type ExperienceId = 'kalron' | 'masblue' | 'onto' | 'rootstone' | 'dio' |
   | 'miso' | 'flfi-okx' | 'flfi' | 'aligo' | 'studio-bloom' | 'ninefive' | '4depth';
 export type ProjectId = 'randibot' | 'momentir' | 'nursevillage' | 'flfi-exchange'
   | 'flfi-lending' | 'ontoh-vision' | 'rootstone-trading';
-export type ProjectStatus = 'live' | 'discontinued' | 'internal';
+export type ProjectStatus = 'live' | 'internal';
 export type SkillCategoryId = 'backend' | 'frontend' | 'db' | 'infra' | 'ai' | 'blockchain';
 export type InterestId = 'infra' | 'ai' | 'blockchain' | 'network';
 export type AvailabilityStatus = 'open' | 'limited' | 'closed';
@@ -91,7 +91,7 @@ export interface ResumeData {
 
 ## 경력 연차 (`careerMonths`)
 
-Hero의 "경력 N년+" 는 `resume.ts` 의 `careerMonths(resume.experiences)` 를 12로 나눠 내림한 값이다. 원티드와 같은 방식으로 센다.
+Hero의 "경력 N년+" 는 `resume.ts` 의 `careerMonths(resume.experiences)` 를 12로 나눠 내림한 값이다.
 
 - 경력 구간을 월 단위로 합집합한다. 겹치는 달은 한 번만 센다
 - 끝 월을 포함한다 (`2020-01 ~ 2020-01` 은 1개월). `present` 는 `BUILD_MONTH` 까지
@@ -134,7 +134,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 
 ### SubProjects (비공개 / 경력 내부)
 
-> 원본 자료 메모. `SubProject` 타입은 없다. 이 중 일부는 `status: internal | discontinued` 인 Project로, 나머지는 Experience 불릿(사전)으로만 들어가 있다.
+> 원본 자료 메모. `SubProject` 타입은 없다. 이 중 일부는 `status: internal` 인 Project로, 나머지는 Experience 불릿(사전)으로만 들어가 있다.
 
 - 암호화폐 거래소 백엔드 (Node.js · PostgreSQL · Redis · WebSocket · AWS)
 - P2P 대출 플랫폼 (React · Spring Boot · MySQL · AWS)
@@ -178,7 +178,7 @@ UI는 시작일 역순으로 정렬한 뒤 `type` 별(freelance → fulltime →
 | 규칙 | 대상 |
 |------|------|
 | **Projects 상단 그룹 카드** | `status: 'live'` (공개 URL이 있는 제품) — 현재 Momentir, Randibot, Nursevillage |
-| **Projects 하단 그룹 카드** | `status: 'internal' \| 'discontinued'` (공개 URL 없음) |
+| **Projects 하단 그룹 카드** | `status: 'internal'` (공개 URL 없음). 서비스 종료 상태(`discontinued`)는 종료를 확인한 프로젝트가 없어 타입에서 뺐다 |
 | **케이스 스터디 링크** | `projectCaseStudies` 에 있으면 카드에서 `/{locale}/projects/{id}/` 로 연결 |
 | **Experience 내부에만 노출** | 위 Project 목록에 없는 하위 업무 |
 | Experience 불릿에서 언급되더라도 | Projects 카드로 이미 등장한 제품은 **제목 수준으로만 간단 언급** |

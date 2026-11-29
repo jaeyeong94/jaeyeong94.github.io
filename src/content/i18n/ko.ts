@@ -179,7 +179,7 @@ const dict = {
         summary: '핀테크 플랫폼 백엔드와 배포 체계를 팀 단위로 재설계',
         bullets: [
           'Backend Tech Lead — NestJS 백엔드 + Vue 3 프론트엔드 + AWS 인프라를 일관된 도메인 경계로 재설계하고 코드리뷰 문화를 정착.',
-          'EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포와 GitHub Actions CI/CD를 설계 · 구축 · 운영.',
+          'EC2 + ALB + Auto Scaling 기반 무중단 Blue-Green 배포를 설계 · 구축 · 운영하고, CI/CD에 GitHub Actions를 활용.',
           'Lambda@Edge + CloudFront 이미지 CDN 설계.',
           'ethers.js 기반 Blockchain DApp 통합 구축 — 메타마스크 로그인, 트랜잭션 서명, 토큰 잔액 조회.',
         ],
@@ -189,7 +189,7 @@ const dict = {
         summary: '비즈메시징 API와 발송 큐 인프라 운영',
         bullets: [
           'Vanilla PHP 7 기반 비즈메시징 발송 API · 서버 개발·운영. 고객별 큐 분리와 가중 라운드 로빈으로 공정성을 개선하고, 재시도 지수 백오프로 큐 부담을 분산.',
-          '카카오 알림톡 · 친구톡 Open API를 제품화. 공통 템플릿 · 승인 상태 통합 대시보드로 외부 벤더 연동 공수와 CS 운영 부담을 절감.',
+          '카카오 알림톡 · 친구톡 Open API를 제품화. 공통 템플릿 · 승인 상태 통합 대시보드를 구축.',
         ],
       },
       'studio-bloom': {
@@ -218,16 +218,15 @@ const dict = {
   projects: {
     sectionTitle: '프로젝트',
     eyebrow: 'Selected Work',
-    description: '공개된 제품과, 비공개/종료된 주요 작업을 함께 정리.',
+    description: '공개된 제품과 비공개 주요 작업을 함께 정리.',
     viewSite: '사이트 열기',
     viewCaseStudy: '상세 보기',
     backToProjects: '프로젝트로 돌아가기',
     publicGroup: '공개 제품',
     publicGroupDesc: '프리랜서 포지션으로 작업한 서비스',
-    internalGroup: '비공개 · 종료 프로젝트',
+    internalGroup: '비공개 프로젝트',
     status: {
       live: '운영 중',
-      discontinued: '서비스 종료',
       internal: '비공개',
     },
     items: {
@@ -239,7 +238,7 @@ const dict = {
       momentir: {
         title: 'Momentir',
         desc:
-          'AI 기반 보험 GA 고객관리 SaaS. LLM으로 고객 노트를 요약하고 일정을 자동 등록하여 설계사의 운영 공수를 절감.',
+          'AI 기반 보험 GA 고객관리 SaaS. LLM으로 고객 노트를 요약하고 일정을 자동 등록.',
       },
       nursevillage: {
         title: 'Nursevillage',
@@ -320,7 +319,7 @@ const dict = {
     items: {
       'this-site': {
         title: '이 사이트를 만든 이야기',
-        summary: 'Next.js · 4개 언어 i18n · GitHub Pages로 만든 이력서 사이트의 설계 회고.',
+        summary: 'Next.js · i18n · GitHub Pages로 만든 이력서 사이트의 설계 회고.',
         date: '2026-04',
       },
       'multi-tenant-saas': {

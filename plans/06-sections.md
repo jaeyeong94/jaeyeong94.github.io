@@ -33,7 +33,7 @@
 - 불릿의 `(측정: …)` 도구 표기와 metric 줄, 불릿 문장 안의 수치 절은 stage 0에서 삭제했다. 사실 확인된 수치만 되살린다 (`tests/export.test.ts` 가드가 막는다)
 - 상단 요약 목록(회사 · `YYYY.MM – YYYY.MM|현재`)이 gantt 타임라인을 대신한다. md 이상에서는 폭을 `max-w-2xl` 로 제한한다
 - 같은 팀 표시(FLFI ↔ Rootstone)는 근거가 없어 삭제했다
-- FLFI는 두 번 재직했으므로 행이 둘이다: `flfi` (2021-04 ~ 2023-04, 플랫폼 · 배포 · CDN · Web3), `flfi-okx` (2023-09 ~ 2023-11, OKX Broker 거래소). 미소(2023-06 ~ 09)와 겹치지 않는다
+- FLFI는 두 번 재직했으므로 행이 둘이다: `flfi` (2021-04 ~ 2023-04, 플랫폼 · 배포 · CDN · Web3), `flfi-okx` (2023-09 ~ 2023-11, OKX Broker 거래소). 미소(2023-06 ~ 09)와는 2023-09 한 달이 겹치고, 경력 연차는 그 달을 한 번만 센다
 - Randibot MVP(2024-02 ~ 04)는 DIO 행의 불릿이고, 디에스솔브 행(2024-09 ~ 12)은 그 후속 직계약이다
 
 PAR 포맷으로 다듬을 불릿 (측정 근거가 확인된 것만 수치를 단다):
@@ -53,7 +53,7 @@ PAR 포맷으로 다듬을 불릿 (측정 근거가 확인된 것만 수치를 �
 두 그룹으로 나눈다. 제목 계층은 `h2` 섹션 > `h3` 그룹 > `h4` 카드.
 
 - **live** (`status: 'live'`, 공개 URL): Momentir · Randibot · Nursevillage
-- **closed & internal** (`status: 'internal' | 'discontinued'`): FLFI 파생 거래소 · FLFI 핀테크 플랫폼 · Ontoh Vision · Rootstone Trading. 모두 `internal` 이다 (FLFI 거래소의 종료 여부는 확인하지 못해 `discontinued` 를 쓰지 않는다)
+- **비공개** (`status: 'internal'`, 공개 URL 없음): FLFI 파생 거래소 · FLFI 핀테크 플랫폼 · Ontoh Vision · Rootstone Trading. FLFI 거래소의 종료 여부는 확인하지 못해 "서비스 종료" 상태를 두지 않는다
 - 케이스 스터디 상세 페이지: Randibot · Momentir · FLFI 핀테크 플랫폼 (`/{locale}/projects/{id}/`)
 - 스택 표기는 `resume.ts` 가 기준이다 (아래 제품별 메모와 다를 수 있음)
 
@@ -69,7 +69,7 @@ live 제품 메모:
 - AI 기반 보험 GA 고객관리 SaaS
 - 스택: Framer · LLM(OpenAI) · Toss PG · RESTful API
 - 역할: 백엔드 및 AI 플로우 설계
-- 한줄: "LLM 기반 고객 노트 요약과 일정 자동 등록 플로우로 설계사의 운영 공수를 절감한 CRM"
+- 한줄: "LLM 기반 고객 노트 요약과 일정 자동 등록 플로우를 갖춘 CRM" (측정 근거가 없는 "운영 공수 절감"은 지웠다)
 
 ### Nursevillage (nursevillage.com)
 - 간호사 커뮤니티 플랫폼 (iOS/Android), DIO 프로젝트

@@ -182,7 +182,7 @@ const dict: Dictionary = {
         summary: 'Led the backend and deployment redesign of a fintech platform',
         bullets: [
           'Backend Tech Lead — re-cut the NestJS backend, Vue 3 frontend, and AWS infra along coherent domain boundaries and established a code-review culture.',
-          'Designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling, with GitHub Actions CI/CD.',
+          'Designed, built, and operated zero-downtime blue-green deployment on EC2 + ALB + Auto Scaling, and used GitHub Actions for CI/CD.',
           'Designed a Lambda@Edge + CloudFront image CDN.',
           'Delivered an end-to-end Blockchain DApp in ethers.js — MetaMask login, tx signing, token balance lookups.',
         ],
@@ -192,7 +192,7 @@ const dict: Dictionary = {
         summary: 'Operated business messaging APIs and queue infrastructure',
         bullets: [
           'Operated a Vanilla PHP 7 business-messaging dispatch API and server. Per-customer queues + weighted round-robin improved fairness; retries use exponential backoff on isolated queues to spread load.',
-          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. A single dashboard for shared templates and whether each is approved reduced integration effort for downstream vendors and cut CX back-office workload.',
+          'Turned Kakao AlimTalk / FriendTalk into reusable APIs. Built a single dashboard for shared templates and whether each is approved.',
         ],
       },
       'studio-bloom': {
@@ -221,17 +221,16 @@ const dict: Dictionary = {
   projects: {
     sectionTitle: 'Projects',
     eyebrow: 'Selected Work',
-    description: 'A curated mix of shipped public products and closed or internal work.',
+    description: 'Public products alongside key private work.',
     viewSite: 'Open site',
     viewCaseStudy: 'Case study',
     backToProjects: 'Back to projects',
     publicGroup: 'Live products',
     publicGroupDesc: 'Services delivered through freelance engagements',
-    internalGroup: 'Closed & internal work',
+    internalGroup: 'Private work',
     status: {
       live: 'Live',
-      discontinued: 'Shut down',
-      internal: 'Internal',
+      internal: 'Private',
     },
     items: {
       randibot: {
@@ -242,7 +241,7 @@ const dict: Dictionary = {
       momentir: {
         title: 'Momentir',
         desc:
-          'AI-powered CRM for insurance agents. Uses LLMs to summarize client notes and auto-schedule follow-ups, saving operational effort.',
+          'AI-powered CRM for insurance agents. Uses LLMs to summarize client notes and auto-schedule follow-ups.',
       },
       nursevillage: {
         title: 'Nursevillage',
@@ -326,7 +325,7 @@ const dict: Dictionary = {
       'this-site': {
         title: 'Building this site',
         summary:
-          'A retrospective on designing a Next.js · 4-locale · GitHub Pages résumé from scratch.',
+          'A retrospective on designing a résumé site built with Next.js · i18n · GitHub Pages.',
         date: '2026-04',
       },
       'multi-tenant-saas': {
