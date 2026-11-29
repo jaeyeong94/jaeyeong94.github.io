@@ -37,6 +37,9 @@ export default async function LocalePage({
       type: 'Article' as const,
     };
   });
+  const hasWriting = listedWritingIds.length > 0;
+  // Sections after Writing close the numbering gap while it is hidden.
+  const after = (n: number) => String(hasWriting ? n : n - 1).padStart(2, '0');
   const writingItems = listedWritingIds.map((slug) => {
     const item = dict.writing.items[slug];
     return {
@@ -56,22 +59,22 @@ export default async function LocalePage({
         description={dict.meta.description}
         lists={[
           { name: dict.projects.sectionTitle, items: caseStudyItems },
-          { name: dict.writing.sectionTitle, items: writingItems },
+          ...(hasWriting ? [{ name: dict.writing.sectionTitle, items: writingItems }] : []),
         ]}
       />
       <JsonLdItemList name={dict.projects.sectionTitle} items={caseStudyItems} />
-      <JsonLdItemList name={dict.writing.sectionTitle} items={writingItems} />
+      {hasWriting && <JsonLdItemList name={dict.writing.sectionTitle} items={writingItems} />}
       <main id="main-content">
         <Hero locale={locale} dict={dict} />
         <About locale={locale} dict={dict} />
         <Experience locale={locale} dict={dict} />
         <Projects dict={dict} locale={locale} />
         <Skills dict={dict} />
-        <Writing dict={dict} locale={locale} />
-        <Manifesto dict={dict} />
-        <Reading dict={dict} />
-        <Interests dict={dict} />
-        <Contact dict={dict} />
+        {hasWriting && <Writing dict={dict} locale={locale} />}
+        <Manifesto dict={dict} number={after(6)} />
+        <Reading dict={dict} number={after(7)} />
+        <Interests dict={dict} number={after(8)} />
+        <Contact dict={dict} number={after(9)} />
       </main>
     </>
   );

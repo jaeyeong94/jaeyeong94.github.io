@@ -2,7 +2,7 @@
 
 각 섹션이 전달해야 할 메시지와 우선순위.
 
-홈 렌더링 순서: Hero → About → Experience → Projects → Skills → Writing → Manifesto → Reading → Interests → Contact (컴포넌트 구조는 [05](./05-components.md)).
+홈 렌더링 순서: Hero → About → Experience → Projects → Skills → Writing → Manifesto → Reading → Interests → Contact (컴포넌트 구조는 [05](./05-components.md)). Writing은 목록에 있는 글이 있을 때만 나온다 (2026-11 현재 0편이라 숨김).
 
 ## Hero
 
@@ -86,7 +86,8 @@ live 제품 메모:
 
 글 목록(최신순). 본문은 한국어 전용이고 다른 locale은 제목 · 요약만 번역한다 ([02](./02-i18n-strategy.md)).
 
-- `blue-green` 은 canary/Argo Rollouts 서술을 바로잡을 때까지 unlisted: 페이지를 생성하지 않고 목록 · JSON-LD · sitemap에서도 빠진다 ([09](./09-seo-analytics.md))
+- 2026-11 현재 4편 모두 unlisted: 소유자가 직접 다시 쓸 때까지 페이지를 생성하지 않고 목록 · 내비게이션 · 커맨드 팔레트 · JSON-LD · sitemap에서도 빠진다. 공개 글이 0편이라 섹션 자체를 숨긴다 ([09](./09-seo-analytics.md))
+- `blue-green` 은 ALB · Auto Scaling 그룹 두 벌 전환 방식으로 다시 쓴다. 헬스체크 · DB 마이그레이션 · 롤백 절차를 소유자에게 받은 뒤에 쓴다
 
 ## Manifesto
 

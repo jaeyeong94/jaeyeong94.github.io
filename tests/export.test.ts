@@ -30,27 +30,6 @@ function extract(html: string, pattern: RegExp, label: string) {
   return match[1];
 }
 
-function collectMetadata(html: string) {
-  return {
-    title: extract(html, /<title>([^<]+)<\/title>/, 'title'),
-    description: extract(html, /<meta name="description" content="([^"]+)"/, 'description'),
-    canonical: extract(html, /<link rel="canonical" href="([^"]+)"/, 'canonical'),
-    ogTitle: extract(html, /<meta property="og:title" content="([^"]+)"/, 'og:title'),
-    ogDescription: extract(
-      html,
-      /<meta property="og:description" content="([^"]+)"/,
-      'og:description',
-    ),
-    ogType: extract(html, /<meta property="og:type" content="([^"]+)"/, 'og:type'),
-    articlePublishedTime: extract(
-      html,
-      /<meta property="article:published_time" content="([^"]+)"/,
-      'article:published_time',
-    ),
-    twitterCard: extract(html, /<meta name="twitter:card" content="([^"]+)"/, 'twitter:card'),
-  };
-}
-
 function extractHtmlLang(html: string) {
   return extract(html, /<html[^>]*lang="([^"]+)"/, 'html lang');
 }
@@ -150,13 +129,6 @@ function postClaimText(markup: string) {
     .replace(/^[ \t]*\d+\. /gm, '');
 }
 
-// Slugs the Korean home page lists, in list order. The export must hold exactly these posts.
-function listedWritingSlugs() {
-  const markup = renderedMarkup(readExportedHtml('ko/index.html'));
-  const list = extract(markup, /<section id="writing"[\s\S]*?(<ol[\s\S]*?<\/ol>)/, 'writing list');
-  return [...list.matchAll(/href="\/ko\/writing\/([^/"]+)\/"/g)].map((m) => m[1]);
-}
-
 function mainOf(relativePath: string) {
   return extract(readExportedHtml(relativePath), /(<main[\s\S]*?<\/main>)/, `${relativePath} main`);
 }
@@ -220,10 +192,8 @@ describe('static export smoke', () => {
     expect(markup).toContain(`aria-label="${escapeHtml(ko.common.commandPaletteOpen)}"`);
     expect(html).toContain('"@type":"CollectionPage"');
     expect(html).toContain(`"name":${JSON.stringify(ko.projects.sectionTitle)}`);
-    expect(html).toContain(`"name":${JSON.stringify(ko.writing.sectionTitle)}`);
     expect(html).toContain('/ko/projects/flfi-lending/');
-    expect(html.indexOf('id="skills"')).toBeLessThan(html.indexOf('id="writing"'));
-    expect(html.indexOf('id="writing"')).toBeLessThan(html.indexOf('id="manifesto"'));
+    expect(html.indexOf('id="skills"')).toBeLessThan(html.indexOf('id="manifesto"'));
   });
 
   it('renders the computed career total and no other years claim on the home page', () => {
@@ -239,24 +209,14 @@ describe('static export smoke', () => {
     expect(readExportedHtml('ko/index.html')).not.toContain('(측정');
   });
 
-  it('renders no unverified figure on the home page, case studies or listed posts', () => {
-    const posts = listedWritingSlugs();
-    expect(posts.length).toBeGreaterThan(0);
+  it('renders no unverified figure on the home page or case studies', () => {
     for (const locale of locales) {
-      // The writing list repeats post titles and summaries, which the post pages below cover.
-      const home = mainOf(`${locale}/index.html`).replace(
-        /<section id="writing"[\s\S]*?<\/section>/,
-        '',
-      );
+      const home = mainOf(`${locale}/index.html`);
       const pages = [
         [`${locale} home`, homeClaimText(home, locale)],
         ...Object.keys(projectCaseStudies).map((slug) => [
           `${locale} ${slug}`,
           claimText(mainOf(`${locale}/projects/${slug}/index.html`)),
-        ]),
-        ...posts.map((slug) => [
-          `${locale} writing/${slug}`,
-          postClaimText(mainOf(`${locale}/writing/${slug}/index.html`)),
         ]),
       ];
       expect(home).toContain('id="experience"');
@@ -266,32 +226,29 @@ describe('static export smoke', () => {
     }
   });
 
-  it('lists writing posts newest first and leaves out unlisted ones', () => {
-    const markup = renderedMarkup(readExportedHtml('ko/index.html'));
-    const list = extract(markup, /<section id="writing"[\s\S]*?(<ol[\s\S]*?<\/ol>)/, 'writing list');
-    const slugs = listedWritingSlugs();
-    const dates = [...list.matchAll(/<time dateTime="([^"]+)"/g)].map((m) => m[1]);
-    const listed = Object.keys(ko.writing.items).filter((slug) => slug !== 'blue-green');
-
-    expect([...slugs].sort()).toEqual([...listed].sort());
-    expect(dates).toHaveLength(slugs.length);
-    expect(dates).toEqual([...dates].sort().reverse());
-  });
-
-  it('exports no page for the unlisted blue-green post', () => {
+  // Every post is unlisted until the owner rewrites it (src/content/writing/index.ts).
+  it('exports no writing page, section, nav entry, JSON-LD or sitemap URL', () => {
     for (const locale of locales) {
-      expect(existsSync(resolve(outDir, `${locale}/writing/blue-green`)), locale).toBe(false);
-      expect(readExportedHtml(`${locale}/index.html`), locale).not.toContain(
-        '/writing/blue-green/',
-      );
-      expect(readdirSync(resolve(outDir, `${locale}/writing`)).sort(), locale).toEqual(
-        listedWritingSlugs().sort(),
-      );
+      const html = readExportedHtml(`${locale}/index.html`);
+      const markup = renderedMarkup(html);
+      const { writing } = dictionaries[locale];
+
+      expect(existsSync(resolve(outDir, `${locale}/writing`)), locale).toBe(false);
+      expect(markup, locale).not.toContain('id="writing"');
+      expect(markup, locale).not.toContain('#writing');
+      expect(markup, locale).not.toContain('/writing/');
+      expect(html, locale).not.toContain(`"name":${JSON.stringify(writing.sectionTitle)}`);
+      // Sections after the hidden Writing section (05) move up one number.
+      expect(
+        extract(markup, /<section id="manifesto"[\s\S]*?font-mono text-sm text-fg-subtle">(\d+)</, 'number'),
+        locale,
+      ).toBe('05');
       // Every page's RSC payload carries the whole dictionary, unlisted entries included.
-      const { title, summary } = dictionaries[locale].writing.items['blue-green'];
-      expect(`${title}\n${summary}`, locale).not.toMatch(quantitativeClaim);
+      for (const { title, summary } of Object.values(writing.items)) {
+        expect(postClaimText(`${title}\n${summary}`), title).not.toMatch(quantitativeClaim);
+      }
     }
-    expect(readExportedHtml('sitemap.xml')).not.toContain('blue-green');
+    expect(readExportedHtml('sitemap.xml')).not.toContain('/writing/');
   });
 
   it('emits refreshed homepage metadata for the English locale', () => {
@@ -305,61 +262,6 @@ describe('static export smoke', () => {
     expect(html).toContain(`<meta name="twitter:image" content="${site}/og.png"/>`);
     expect(html).toContain('<link rel="manifest" href="/manifest.webmanifest"/>');
     expect(html).toContain('/apple-touch-icon.png');
-  });
-
-  it('emits localized metadata for English writing detail pages', () => {
-    const html = readExportedHtml('en/writing/this-site/index.html');
-    const title = escapeHtml(en.writing.items['this-site'].title);
-    const summary = escapeHtml(en.writing.items['this-site'].summary);
-
-    expect(collectMetadata(html)).toEqual({
-      articlePublishedTime: '2026-04-15',
-      canonical: `${site}/ko/writing/this-site/`,
-      description: summary,
-      ogDescription: summary,
-      ogTitle: title,
-      ogType: 'article',
-      title,
-      twitterCard: 'summary_large_image',
-    });
-    expect(html).toContain(
-      `<meta property="og:image" content="${site}/en/writing/this-site/og.png"/>`,
-    );
-    expect(html).toContain(
-      `<meta name="twitter:image" content="${site}/en/writing/this-site/og.png"/>`,
-    );
-    expect(html).toContain(`<meta property="og:image:alt" content="${title}"/>`);
-  });
-
-  it('declares Korean-only writing bodies as Korean, not as translations', () => {
-    const html = readExportedHtml('en/writing/this-site/index.html');
-    const koHtml = readExportedHtml('ko/writing/this-site/index.html');
-
-    expect(extractHtmlLang(html)).toBe('en');
-    expect(html).toMatch(/<div lang="ko" class="mt-12 /);
-    // Match rendered text only; the RSC payload carries the whole dictionary.
-    expect(html).toContain(`>${escapeHtml(en.writing.writtenInKorean)}</p>`);
-    expect(html).toContain(
-      `<meta property="og:url" content="${site}/ko/writing/this-site/"/>`,
-    );
-    expect(html).not.toContain('<link rel="alternate" hrefLang=');
-    expect(html).not.toContain('og:locale:alternate');
-    // Only the canonical /ko/ page carries the BlogPosting entity.
-    expect(html).not.toContain('"@type":"BlogPosting"');
-    expect(koHtml).toMatch(/"@type":"BlogPosting"[^<]*"inLanguage":"ko"/);
-    expect(koHtml).toContain(`"image":"${site}/ko/writing/this-site/og.png"`);
-
-    expect(extract(koHtml, /<link rel="canonical" href="([^"]+)"/, 'canonical')).toBe(
-      `${site}/ko/writing/this-site/`,
-    );
-    expect(koHtml).not.toContain(`>${escapeHtml(ko.writing.writtenInKorean)}</p>`);
-  });
-
-  it('lists only the Korean URL of each writing post in the sitemap', () => {
-    const sitemap = readExportedHtml('sitemap.xml');
-
-    expect(sitemap).toContain(`<loc>${site}/ko/writing/this-site/</loc>`);
-    expect(sitemap).not.toMatch(/\/en\/writing\//);
   });
 
   it('exports the Momentir case study page', () => {

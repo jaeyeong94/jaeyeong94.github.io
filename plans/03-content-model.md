@@ -76,7 +76,7 @@ export interface ResumeData {
 - `skills.others` 는 `infra` 에 Terraform · RabbitMQ, `data` 에 Pinecone 이 추가됐다 (대표 스택 제목에서 내린 항목)
 - 케이스 스터디: `src/content/projects/index.ts` 의 `projectCaseStudies` (`randibot` · `momentir` · `flfi-lending`). 항목마다 `updatedAt` 과 `content: Record<Locale, { eyebrow, summary, highlights[], sections[] }>`. 하이라이트의 `note` 는 선택 항목이다.
 - 글: `src/content/writing/index.ts` 의 `writingPosts: Record<WritingId, { Component, meta: { slug, date }, listed? }>`. 본문은 `posts/{slug}.tsx` (ko 전용, [02](./02-i18n-strategy.md) 참조).
-- `listed: false` 인 글(현재 `blue-green`)은 페이지와 OG 이미지를 생성하지 않고 목록 · 홈 JSON-LD · sitemap에서도 빠진다. 본문 파일과 사전 항목은 남는다(사전은 모든 페이지의 RSC payload에 실리므로 제목 · 요약에 수치를 두지 않는다). 생성 · 목록 순서는 `listedWritingIds` (`resume.writingIds` 에서 unlisted를 빼고 `meta.date` 최신순)
+- `listed: false` 인 글(현재 4편 모두)은 페이지와 OG 이미지를 생성하지 않고 목록 · 홈 JSON-LD · sitemap에서도 빠진다. 목록에 있는 글이 0편이면 홈의 Writing 섹션 · 내비게이션 · 커맨드 팔레트 항목도 숨기고, 글 라우트는 `_writing` private folder에 둔다 ([02](./02-i18n-strategy.md#글writing-본문-언어)). 본문 파일과 사전 항목은 남는다(사전은 모든 페이지의 RSC payload에 실리므로 제목 · 요약에 수치를 두지 않는다). 생성 · 목록 순서는 `listedWritingIds` (`resume.writingIds` 에서 unlisted를 빼고 `meta.date` 최신순)
 
 ## 시간 기준 (BUILD_DATE / BUILD_MONTH)
 

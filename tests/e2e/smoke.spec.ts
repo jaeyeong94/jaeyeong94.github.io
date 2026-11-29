@@ -75,7 +75,6 @@ test('renders localized navigation affordances on the Korean homepage', async ({
   const about = page.locator('#about');
   await expect(page.getByText(ko.common.skipToContent)).toBeVisible();
   await expect(page.getByRole('button', { name: ko.common.commandPaletteOpen })).toBeVisible();
-  await expect(page.getByRole('heading', { name: ko.writing.sectionTitle, exact: true })).toBeVisible();
   await expect(page.getByText(ko.hero.role)).toBeVisible();
   await expect(page.getByText(careerYearsText.ko)).toBeVisible();
   await expect(about.getByText(ko.about.impact)).toBeVisible();
@@ -165,45 +164,18 @@ test('orders experience rows by start date, newest first, within each group', as
   await expectNewestFirst();
 });
 
-test('emits article metadata and structured data for writing detail pages', async ({ page }) => {
-  const title = en.writing.items['this-site'].title;
+// Every post is unlisted until the owner rewrites it (src/content/writing/index.ts).
+test('hides writing while no post is listed', async ({ page }) => {
+  for (const slug of Object.keys(ko.writing.items)) {
+    expect((await page.request.get(`/ko/writing/${slug}/`)).status(), slug).toBe(404);
+  }
 
-  await page.goto('/en/writing/this-site/');
-
-  await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
-  await expect(page.getByText(en.writing.writtenInKorean)).toBeVisible();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    'href',
-    `${site}/ko/writing/this-site/`,
-  );
-  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
-  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-    'content',
-    `${site}/en/writing/this-site/og.png`,
-  );
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
-    'content',
-    `${site}/en/writing/this-site/og.png`,
-  );
-  const ogImage = await page.request.get('/en/writing/this-site/og.png');
-  expect(ogImage.ok()).toBe(true);
-  expect(ogImage.headers()['content-type']).toBe('image/png');
-
-  const jsonLd = () => page.locator('script[type="application/ld+json"]').allTextContents();
-  // Non-ko variants canonicalize to /ko/, which alone carries the BlogPosting entity.
-  expect((await jsonLd()).some((entry) => entry.includes('"@type":"BlogPosting"'))).toBe(false);
-
-  await page.goto('/ko/writing/this-site/');
-  expect(
-    (await jsonLd()).some(
-      (entry) =>
-        entry.includes('"@type":"BlogPosting"') &&
-        entry.includes(`"headline":${JSON.stringify(ko.writing.items['this-site'].title)}`) &&
-        entry.includes('"inLanguage":"ko"') &&
-        entry.includes('/ko/writing/this-site/og.png'),
-    ),
-  ).toBe(true);
+  await page.goto('/ko/');
+  await expect(page.locator('#writing')).toHaveCount(0);
+  await expect(page.locator('a[href="/ko/#writing"]')).toHaveCount(0);
+  await page.getByRole('button', { name: ko.common.commandPaletteOpen }).click();
+  await expect(page.getByRole('option', { name: ko.nav.about, exact: true })).toBeVisible();
+  await expect(page.getByRole('option', { name: ko.nav.writing, exact: true })).toHaveCount(0);
 });
 
 test('renders the Randibot case study page', async ({ page }) => {

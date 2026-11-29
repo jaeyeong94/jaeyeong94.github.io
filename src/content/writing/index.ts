@@ -22,17 +22,23 @@ export interface WritingPostDefinition {
   listed?: boolean;
 }
 
+// Every post is unlisted until the owner rewrites it (blue-green also needs its canary/Argo
+// Rollouts description replaced). While none is listed, the home page hides the Writing section
+// and nav entries, and the route sits in the private folder app/(site)/[locale]/_writing because
+// output: 'export' rejects an empty generateStaticParams. Listing a post again means renaming
+// that folder back to `writing`.
 export const writingPosts: Record<WritingId, WritingPostDefinition> = {
-  'this-site': { Component: ThisSite, meta: thisSiteMeta as WritingPostMeta },
+  'this-site': { Component: ThisSite, meta: thisSiteMeta as WritingPostMeta, listed: false },
   'multi-tenant-saas': {
     Component: MultiTenantSaas,
     meta: multiTenantMeta as WritingPostMeta,
+    listed: false,
   },
   'agent-orchestration': {
     Component: AgentOrchestration,
     meta: agentMeta as WritingPostMeta,
+    listed: false,
   },
-  // Unlisted until the canary/Argo Rollouts description is corrected.
   'blue-green': { Component: BlueGreen, meta: blueGreenMeta as WritingPostMeta, listed: false },
 };
 

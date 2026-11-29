@@ -62,7 +62,7 @@ src/app/
 │  ├─ layout.tsx               ← <html lang={locale}>, generateStaticParams(ko · en), 메타
 │  ├─ page.tsx
 │  ├─ projects/[slug]/page.tsx
-│  └─ writing/[slug]/page.tsx
+│  └─ _writing/[slug]/page.tsx  ← 글. 목록에 있는 글이 0편인 동안은 private folder(라우트 아님)
 └─ global-not-found.tsx        ← 404 (ko 사전) + 옛 /zh/ · /ja/ 주소를 /en/ 으로
 ```
 
@@ -89,6 +89,8 @@ SEO 보조: hreflang `<link rel="alternate">` 는 `[locale]/layout` 과 프로�
 ## 글(Writing) 본문 언어
 
 글 본문은 한국어로만 쓴다. 기준값은 `writingLocale = 'ko'` (`src/lib/seo.ts`).
+
+> 2026-11 현재 4편 모두 `listed: false` 다. 소유자가 다시 쓸 때까지 페이지 · 목록 · 내비게이션 · sitemap · JSON-LD 어디에도 나오지 않는다. `output: 'export'` 는 빈 `generateStaticParams` 를 빌드 오류로 막으므로, 그동안 글 라우트 폴더를 `_writing` (Next private folder)으로 두어 라우팅에서 뺀다. 글을 다시 목록에 넣을 때 폴더 이름을 `writing` 으로 되돌린다. 아래는 글이 목록에 있을 때의 규칙이다.
 
 - 목록에 있는 글(`listedWritingIds`)은 `/{ko,en}/writing/{slug}/` 2개 변형을 모두 생성한다 (404 없음). `listed: false` 글은 어느 locale에도 생성하지 않는다
 - 헤더(eyebrow · 제목 · 요약 · 읽는 시간)는 페이지 locale, 본문 컨테이너는 `lang="ko"`
