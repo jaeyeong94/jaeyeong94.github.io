@@ -56,7 +56,7 @@
 ### `<Experience>` (#experience)
 - `next/dynamic` 으로 로드하는 client 컴포넌트
 - 경력은 한 번만 시작일 역순으로 정렬하고, 요약 목록 · 그룹 행 · 인쇄 목록이 모두 그 순서를 쓴다
-- 상단 `<CareerTimeline>`: 모든 폭에서 같은 요약 목록(회사 · `YYYY.MM – YYYY.MM` 또는 `YYYY.MM – 현재`, 줄바꿈 없음) + 범례. md 이상에서는 루트 폭을 `max-w-2xl` 로 묶어 범례도 함께 움직인다. 연도 축 가로 막대(gantt) · 툴팁 · `TimelineScroller` 는 삭제했다
+- 상단 요약 목록(`CareerTimeline`)은 경력 행이 요약 한 줄로 짧아지면서 같은 내용을 되풀이해 삭제했다 (2026-11)
 - 고용형태 그룹(`h3`) > `<ol reversed>` 경력 행: 왼쪽 기간(`<time>` `YYYY.MM – YYYY.MM`, 각 `<time>` 은 줄바꿈 없음, 아래 블록 줄에 `N년 N개월`), `h4` 회사 · 역할 · 요약 한 줄 · 스택. 불릿과 `<details>` 접기는 없다(2026-11, 프리랜서 이력서 형식). 인쇄 목록도 같은 내용
 - 같은 팀 표시(FLFI ↔ Rootstone)는 근거가 없어 stage 0에서 삭제했다 (`teamKey` · `sameTeamLabel` 없음)
 - `legacy: true` 경력은 "이전 경력 보기" 토글(`aria-expanded`)로 표시. 인쇄 시에는 전체 경력을 시작일 역순으로 출력
@@ -108,7 +108,7 @@
 ### 날짜
 - 별도 컴포넌트 없음. `src/lib/date.ts` 의 `formatDuration` + `<time dateTime>`
 
-삭제됨 (2026-11, 참조 없음): `SectionHeading` · `Card` · `Chip` · `GradientOrb`, stage 0 이후 `Reveal` · `useReveal` · `TimelineScroller` (스크롤 진입 애니메이션은 없다, [04](./04-design-system.md)). 계획에 있던 `Timeline` · `LocalizedDate` · `Philosophy` 는 만들지 않았다 (`CareerTimeline` · `lib/date` · `Manifesto` 가 대신함).
+삭제됨 (2026-11, 참조 없음): `SectionHeading` · `Card` · `Chip` · `GradientOrb`, stage 0 이후 `Reveal` · `useReveal` · `TimelineScroller` (스크롤 진입 애니메이션은 없다, [04](./04-design-system.md)). 계획에 있던 `Timeline` · `LocalizedDate` · `Philosophy` 는 만들지 않았다 (`lib/date` · `Manifesto` 가 대신함. `CareerTimeline` 도 2026-11에 삭제).
 
 ## 체크리스트
 

@@ -165,7 +165,6 @@ describe('static export smoke', () => {
       ko.common.skipToContent,
       ko.hero.role,
       ko.hero.tagline,
-      ko.experience.timelineLabel,
       ko.about.impact,
       ko.hero.ctaProjects,
       ko.nav.manifesto,

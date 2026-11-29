@@ -110,7 +110,6 @@ const dict: Dictionary = {
   experience: {
     sectionTitle: 'Experience',
     eyebrow: 'Experience',
-    timelineLabel: 'Career Timeline',
     items: {
       kalron: {
         company: 'Kalron',

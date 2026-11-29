@@ -9,7 +9,6 @@ import {
   type Experience as ExpType,
   type EmploymentType,
 } from '@/content/resume';
-import { CareerTimeline } from './CareerTimeline';
 import { formatDuration, BUILD_MONTH } from '@/lib/date';
 import { ChevronDown } from 'lucide-react';
 
@@ -57,10 +56,6 @@ export function Experience({ locale, dict }: Props) {
         >
           {dict.experience.sectionTitle}
         </h2>
-      </div>
-
-      <div className="resume-print-hidden mt-10">
-        <CareerTimeline dict={dict} experiences={filtered} />
       </div>
 
       <div data-print-experience-list className="resume-print-only mt-10">

@@ -108,7 +108,6 @@ const dict = {
   experience: {
     sectionTitle: '경력',
     eyebrow: 'Experience',
-    timelineLabel: '커리어 타임라인',
     items: {
       kalron: {
         company: 'Kalron',
