@@ -45,9 +45,9 @@ export function Projects({ dict, locale }: Props) {
       <div className="mt-12">
         <Reveal>
           <div className="mb-5">
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
-              ❖ {dict.projects.publicGroup}
-            </p>
+            <h3 className="text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
+              <span aria-hidden>❖</span> {dict.projects.publicGroup}
+            </h3>
             <p className="mt-1.5 text-sm text-fg-muted">
               {dict.projects.publicGroupDesc}
             </p>
@@ -66,9 +66,9 @@ export function Projects({ dict, locale }: Props) {
       {others.length > 0 && (
         <div className="mt-16">
           <Reveal>
-            <p className="mb-5 text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
-              ✕ {dict.projects.internalGroup}
-            </p>
+            <h3 className="mb-5 text-[0.65rem] font-medium uppercase tracking-[0.35em] text-fg-subtle">
+              <span aria-hidden>✕</span> {dict.projects.internalGroup}
+            </h3>
           </Reveal>
           <ul className="grid gap-4 md:grid-cols-2">
             {others.map((p) => (
@@ -122,16 +122,18 @@ function LiveProjectCard({
       </div>
 
       <div className="flex items-start justify-between gap-3">
-        {caseStudyHref ? (
-          <Link
-            href={caseStudyHref}
-            className="text-lg font-semibold text-fg transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
-          >
-            {item.title}
-          </Link>
-        ) : (
-          <h3 className="text-lg font-semibold text-fg">{item.title}</h3>
-        )}
+        <h4 className="text-lg font-semibold text-fg">
+          {caseStudyHref ? (
+            <Link
+              href={caseStudyHref}
+              className="transition-colors hover:text-accent-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-1"
+            >
+              {item.title}
+            </Link>
+          ) : (
+            item.title
+          )}
+        </h4>
         {project.url ? (
           <a
             href={project.url}
