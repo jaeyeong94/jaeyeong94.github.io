@@ -110,18 +110,23 @@ test('renders the rail and the evidence sections on the Korean homepage', async 
   }
 
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${site}/ko/og.png`);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    `${site}/ko/og.png`,
+  );
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     'content',
     `${site}/ko/og.png`,
   );
-  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+    'href',
+    '/manifest.webmanifest',
+  );
   const jsonLdEntries = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(
     jsonLdEntries.some(
       (entry) =>
-        entry.includes('"@type":"CollectionPage"') &&
-        entry.includes('/ko/projects/flfi-lending/'),
+        entry.includes('"@type":"CollectionPage"') && entry.includes('/ko/projects/flfi-lending/'),
     ),
   ).toBe(true);
   expect(
@@ -203,16 +208,25 @@ test('renders a print-friendly resume view on the Korean homepage', async ({ pag
 test('orders experience rows by start date, newest first', async ({ page }) => {
   await page.goto('/ko/');
 
-  const rows = page.locator('#career ol[reversed] article');
+  // Two lists: freelance (in full) first, then employment (compact). Each is newest first.
+  const lists = page.locator('#career ol[reversed]');
+  const freelance = resume.experiences.filter((e) => e.type === 'freelance').length;
   const expectNewestFirst = async () => {
-    await expect(rows.first()).toBeVisible();
-    const starts = await rows.evaluateAll((items) =>
-      items.map((row) => row.querySelector('time')?.getAttribute('datetime')),
+    await expect(lists.first().locator('article').first()).toBeVisible();
+    const groups = await lists.evaluateAll((ols) =>
+      ols.map((ol) =>
+        [...ol.querySelectorAll('article')].map((row) =>
+          row.querySelector('time')?.getAttribute('datetime'),
+        ),
+      ),
     );
-    expect(starts.length).toBeGreaterThan(0);
-    expect(starts.every(Boolean)).toBe(true);
-    expect(starts).toEqual([...starts].sort().reverse());
-    return starts.length;
+    expect(groups).toHaveLength(2);
+    expect(groups[0]).toHaveLength(freelance);
+    for (const starts of groups) {
+      expect(starts.every(Boolean)).toBe(true);
+      expect(starts).toEqual([...starts].sort().reverse());
+    }
+    return groups.flat().length;
   };
 
   const legacy = resume.experiences.filter((e) => e.legacy).length;
@@ -240,7 +254,9 @@ test('hides writing while no post is listed', async ({ page }) => {
   await expect(page.locator('a[href="/ko/#writing"]')).toHaveCount(0);
   await page.getByRole('button', { name: ko.common.commandPaletteOpen }).click();
   await expect(page.getByRole('option', { name: ko.now.sectionTitle, exact: true })).toBeVisible();
-  await expect(page.getByRole('option', { name: ko.writing.sectionTitle, exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole('option', { name: ko.writing.sectionTitle, exact: true }),
+  ).toHaveCount(0);
 });
 
 test('renders the Randibot case study page', async ({ page }) => {
