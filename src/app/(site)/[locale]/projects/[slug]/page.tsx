@@ -131,7 +131,7 @@ export default async function ProjectCaseStudyPage({
           <header className="mt-8 grid gap-8 border-b border-border pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,24rem)] lg:items-start">
             <div className="max-w-4xl">
               <p className="text-sm text-fg-subtle">{content.eyebrow}</p>
-              <h1 className="mt-3 text-[1.875rem] font-semibold leading-[1.3] tracking-[-0.02em] md:text-4xl md:leading-[1.3]">
+              <h1 className="mt-3 font-serif text-[1.875rem] font-medium leading-[1.32] tracking-[-0.01em] md:text-4xl md:leading-[1.32]">
                 {item.title}
               </h1>
               <p className="mt-5 max-w-3xl leading-[1.7] text-fg-muted md:text-lg md:leading-[1.7]">
@@ -148,7 +148,7 @@ export default async function ProjectCaseStudyPage({
 
             <aside className="rounded-2xl border border-border bg-surface p-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-fg-subtle">
+                <span className="inline-flex items-center gap-2 font-mono text-[0.8125rem] tabular-nums text-fg-subtle">
                   <CalendarDays className="size-3.5" aria-hidden />
                   <time dateTime={projectCaseStudies[slug].updatedAt}>
                     {projectCaseStudies[slug].updatedAt}

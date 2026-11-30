@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { locales, isLocale } from '@/lib/i18n';
 import { getDictionary } from '@/content/i18n';
 import { ThemeScript } from '@/components/layout/ThemeScript';
+import { fontVariables } from '@/lib/fonts';
 import { resume } from '@/content/resume';
 import { JsonLdPerson, JsonLdWebsite } from '@/components/ui/JsonLd';
 import {
@@ -88,7 +89,7 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body>
         <ThemeScript />
         <JsonLdPerson description={dict.meta.description} />

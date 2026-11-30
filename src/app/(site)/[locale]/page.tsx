@@ -15,6 +15,7 @@ import { Writing } from '@/components/sections/Writing';
 import { Approach } from '@/components/sections/Approach';
 import { Contact } from '@/components/sections/Contact';
 import { JsonLdCollectionPage, JsonLdItemList } from '@/components/ui/JsonLd';
+import { MarkerFilter } from '@/components/ui/Pencil';
 
 const Experience = dynamic(
   () => import('@/components/sections/Experience').then((mod) => mod.Experience),
@@ -68,8 +69,9 @@ export default async function LocalePage({
         <div className="min-w-0">
           <main
             id="main-content"
-            className="flex flex-col gap-24 pb-24 pt-14 print:gap-4 print:pb-0 print:pt-4"
+            className="flex flex-col gap-24 pb-24 pt-12 lg:pt-18 print:gap-4 print:pb-0 print:pt-4"
           >
+            <MarkerFilter />
             <Now dict={dict} />
             <Projects dict={dict} locale={locale} />
             <Experience locale={locale} dict={dict} />

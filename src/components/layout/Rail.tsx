@@ -42,13 +42,13 @@ export function Rail({ locale, dict, showWriting }: Props) {
   return (
     // overflow-y-auto keeps a tall rail (en copy on a short screen) reachable; -mx-1/px-1 keep focus
     // rings inside that scroll box.
-    <header className="pb-2 pt-10 lg:sticky lg:top-0 lg:-mx-1 lg:max-h-dvh lg:self-start lg:overflow-y-auto lg:px-1 lg:pb-8 lg:pt-14 print:pt-0">
+    <header className="pb-2 pt-12 lg:sticky lg:top-0 lg:-mx-1 lg:max-h-dvh lg:self-start lg:overflow-y-auto lg:px-1 lg:pb-12 lg:pt-18 print:pt-0">
       {/* Below lg the top bar shows the name. */}
       <p className="hidden font-semibold lg:block print:block">
         {hero.name}
-        <span className="ml-1.5 font-normal text-fg-subtle">{hero.altName}</span>
+        <span className="ml-2 font-normal text-fg-subtle">{hero.altName}</span>
       </p>
-      <h1 className="text-[1.875rem] font-semibold leading-[1.3] tracking-[-0.02em] text-balance lg:mt-6 lg:text-4xl lg:leading-[1.3] print:mt-3 print:text-[16pt]">
+      <h1 className="font-serif text-[1.875rem] font-medium leading-[1.32] tracking-[-0.01em] text-balance lg:mt-6 lg:text-4xl lg:leading-[1.32] print:mt-3 print:text-[16pt]">
         {hero.headline}
       </h1>
       <p className="mt-4 text-fg-muted">
@@ -56,7 +56,7 @@ export function Rail({ locale, dict, showWriting }: Props) {
         <span className="whitespace-nowrap">{hero.careerYears.replace('{years}', String(careerYears))}</span>
       </p>
 
-      <dl className="mt-6 grid gap-2.5 text-sm print:mt-3">
+      <dl className="mt-6 grid gap-3 text-sm leading-[1.65] print:mt-3">
         {[
           {
             label: hero.contractLabel,
@@ -82,7 +82,7 @@ export function Rail({ locale, dict, showWriting }: Props) {
         ))}
       </dl>
 
-      <ul className="resume-print-only mt-4 border-y border-border py-2 font-mono text-[0.68rem]">
+      <ul className="resume-print-only mt-4 border-y border-border py-2 text-[0.68rem]">
         {printContacts.map((item) => (
           <li key={item.label} className="mr-4 inline-block">
             {item.href ? <a href={item.href}>{item.label}</a> : item.label}
@@ -98,7 +98,7 @@ export function Rail({ locale, dict, showWriting }: Props) {
         </a>
       </div>
 
-      <div className="no-print mt-5 flex flex-wrap items-center gap-x-5 text-sm">
+      <div className="no-print mt-4 flex flex-wrap items-center gap-x-5 text-sm">
         {links.map(({ href, label }) => (
           <a
             key={href}

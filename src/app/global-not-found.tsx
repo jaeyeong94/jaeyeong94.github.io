@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 import { getDictionary } from '@/content/i18n';
 import { defaultLocale } from '@/lib/i18n';
+import { fontVariables } from '@/lib/fonts';
 
 const dict = getDictionary(defaultLocale);
 // The zh and ja pages were removed. GitHub Pages answers their old URLs with this page (status 404),
@@ -16,12 +17,12 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang={defaultLocale}>
+    <html lang={defaultLocale} className={fontVariables}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: legacyLocaleRedirect }} />
         <main className="section-frame flex min-h-screen flex-col items-center justify-center gap-4 py-24 text-center">
-          <p className="font-mono text-[0.8125rem] text-fg-subtle">404</p>
-          <h1 className="text-[1.875rem] font-semibold leading-[1.3] text-fg">{dict.common.notFoundTitle}</h1>
+          <p className="text-[0.8125rem] text-fg-subtle">404</p>
+          <h1 className="font-serif text-[1.875rem] font-medium leading-[1.32] tracking-[-0.01em] text-fg">{dict.common.notFoundTitle}</h1>
           <p className="max-w-[38rem] text-fg-muted">{dict.common.notFoundDescription}</p>
           <Link
             href={`/${defaultLocale}/`}

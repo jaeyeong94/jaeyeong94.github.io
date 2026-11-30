@@ -12,18 +12,18 @@ export function Skills({ dict }: Props) {
       <h2 id="stack-heading" className="section-title">
         {dict.skills.sectionTitle}
       </h2>
-      <ul className="mt-4 border-t border-border print:mt-2">
+      <ul className="mt-4 print:mt-2">
         {signatures.map((s) => (
           <li
             key={s.key}
-            className="grid gap-0.5 border-b border-border py-3.5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-6 print:py-1.5"
+            className="grid items-baseline gap-1 py-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-6 md:py-4 print:py-1.5"
           >
-            <h3 className="font-semibold">{s.title}</h3>
-            <p className="text-sm text-fg-muted md:pt-0.5">{s.note}</p>
+            <h3 className="font-medium">{s.title}</h3>
+            <p className="text-sm text-fg-muted">{s.note}</p>
           </li>
         ))}
       </ul>
-      <dl className="resume-print-hidden mt-5 grid gap-1.5 text-sm text-fg-muted">
+      <dl className="resume-print-hidden mt-4 grid gap-2 text-sm text-fg-muted">
         {(['backend', 'frontend', 'data', 'infra'] as const).map((key) => (
           <div key={key}>
             <dt className="mr-2 inline font-medium text-fg">{othersLabels[key]}</dt>
