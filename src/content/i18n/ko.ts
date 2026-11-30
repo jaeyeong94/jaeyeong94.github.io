@@ -113,7 +113,7 @@ const dict = {
       },
       rootstone: {
         company: 'Rootstone',
-        summary: '트레이딩 리포트와 차익거래 엔진 운영',
+        summary: 'FLFI 팀과 이어서 트레이딩 리포트와 차익거래·마켓 메이킹 엔진 운영',
       },
       dio: {
         company: 'DIO 플랫폼 프리랜서',
