@@ -28,8 +28,8 @@ export function Lasso({ loop, dashed = false, className, children }: LassoProps)
   );
 }
 
-// The highlighter: Ted built this. The spoken suffix carries that meaning to screen readers;
-// `children` (a step's note) is read before it.
+// The highlighter. `built` is its figure's legend ("직접 만듦" in the Kalron panel, "핵심 설계" in the case
+// sketches), spoken after the label for screen readers; `children` (a step's note) is read before it.
 export function Built({ label, built, children }: { label: string; built: string; children?: ReactNode }) {
   return (
     <>

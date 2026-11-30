@@ -165,6 +165,9 @@ const dict = {
     },
     // Case sketches under the Momentir and Randibot rows. Every label is lifted from that case study.
     sketches: {
+      // The highlighter's legend in both case sketches: the core design, not "built by Ted" as in the
+      // Kalron panel.
+      legend: '핵심 설계',
       momentir: {
         problem: '문제',
         built: '구현',
@@ -173,7 +176,7 @@ const dict = {
         to: '일정 등록 · 별도 흐름',
         pipeline: 'LLM 파이프라인',
         steps: ['고객 노트', '핵심 맥락 요약', '고객 일정 정리', '일정 스케줄러 자동 등록'],
-        caption: '핵심 설계 · 노트 요약 → 일정 자동 등록',
+        caption: '노트 요약 → 일정 자동 등록',
       },
       randibot: {
         sources: ['RCMS', 'K-Startup'],
@@ -186,7 +189,7 @@ const dict = {
         tenancy: 'tenancyId = workspaceId',
         workspace: '워크스페이스',
         boundary: ['데이터 적재', '권한', '운영 화면'],
-        caption: '핵심 설계 · 기관별 설정 · 데이터 경계 분리',
+        caption: '기관별 설정 · 데이터 경계 분리',
       },
     },
     items: {
@@ -195,7 +198,7 @@ const dict = {
         desc:
           'RCMS · K-Startup 연구비 관리 SaaS. 국책 사업 예산집행 데이터를 자동 수집 · 변환 · 저장하는 ETL 파이프라인과 멀티테넌트 백엔드.',
         // Home row meta lines, from the case study's timeline.
-        meta: ['2024.02 – 04', '2024.09 – 12'],
+        meta: ['2024.02 – 2024.04', 'DIO', '2024.09 – 2024.12', '디에스솔브'],
       },
       momentir: {
         title: 'Momentir',
@@ -234,27 +237,27 @@ const dict = {
       {
         key: 'backend-ts',
         title: 'Node.js · NestJS · TypeScript',
-        note: 'SaaS · 핀테크 백엔드의 주력. RESTful · 이벤트 기반 · 멀티테넌시까지',
+        note: 'SaaS·핀테크 백엔드의 주력, RESTful부터 이벤트 기반·멀티테넌시까지',
       },
       {
         key: 'ai',
         title: 'LLM · RAG',
-        note: 'OpenAI API + LangChain 으로 RAG/에이전트 플로우 구축',
+        note: 'OpenAI API와 LangChain으로 RAG·에이전트 플로우 구축',
       },
       {
         key: 'cloud',
         title: 'AWS',
-        note: 'EC2 + ALB + Auto Scaling 무중단 Blue-Green 배포',
+        note: 'EC2·ALB·Auto Scaling으로 무중단 Blue-Green 배포',
       },
       {
         key: 'data',
         title: 'PostgreSQL · Redis',
-        note: '스키마 설계 · 인덱싱 · 캐싱 · 이벤트 큐로 읽기/쓰기 경로를 분리',
+        note: '스키마 설계·인덱싱·캐싱·이벤트 큐로 읽기/쓰기 경로 분리',
       },
       {
         key: 'blockchain',
         title: 'web3.js · Solidity · Ethers.js',
-        note: 'DApp 프론트 + 온체인 이벤트 연동. 메타마스크 로그인 및 서명',
+        note: 'DApp 프론트와 온체인 이벤트 연동, 메타마스크 로그인·서명',
       },
     ],
     others: {
