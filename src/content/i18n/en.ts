@@ -115,7 +115,7 @@ const dict: Dictionary = {
       },
       rootstone: {
         company: 'Rootstone',
-        summary: 'Ran trading reporting and market-making infrastructure',
+        summary: 'Ran trading reports and arbitrage/market-making engines with the team from FLFI',
       },
       dio: {
         company: 'DIO Freelance Platform',
