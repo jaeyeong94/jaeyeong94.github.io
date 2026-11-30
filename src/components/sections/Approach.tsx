@@ -13,10 +13,10 @@ export function Approach({ dict }: Props) {
         {sectionTitle}
       </h2>
       <p className="mt-3 leading-[1.7] md:text-lg md:leading-[1.7]">{thesis}</p>
-      <ul className="mt-4 grid gap-5">
+      <ul className="mt-6 grid gap-5">
         {principles.map((item) => (
           <li key={item.key}>
-            <h3 className="font-semibold">{item.title}</h3>
+            <h3 className="font-medium">{item.title}</h3>
             <p className="text-fg-muted">{item.note}</p>
           </li>
         ))}

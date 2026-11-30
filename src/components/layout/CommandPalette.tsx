@@ -61,7 +61,7 @@ export function CommandPalette({ locale, dict, showWriting }: Props) {
         onMouseEnter={preloadDialog}
         onFocus={preloadDialog}
         aria-label={dict.common.commandPaletteOpen}
-        className="tool font-mono text-[0.8125rem]"
+        className="tool text-[0.8125rem]"
       >
         <Search className="size-4" aria-hidden />
         <span aria-hidden>⌘K</span>

@@ -163,6 +163,32 @@ const dict = {
       live: '운영 중',
       internal: '비공개',
     },
+    // Case sketches under the Momentir and Randibot rows. Every label is lifted from that case study.
+    sketches: {
+      momentir: {
+        problem: '문제',
+        built: '구현',
+        from: '자유형 텍스트 메모',
+        why: '중요한 후속 조치가 빠짐',
+        to: '일정 등록 · 별도 흐름',
+        pipeline: 'LLM 파이프라인',
+        steps: ['고객 노트', '핵심 맥락 요약', '고객 일정 정리', '일정 스케줄러 자동 등록'],
+        caption: '핵심 설계 · 노트 요약 → 일정 자동 등록',
+      },
+      randibot: {
+        sources: ['RCMS', 'K-Startup'],
+        settings: '워크스페이스 설정',
+        settingsNote: '수집 규칙 · 후처리 옵션',
+        noDeploy: '백엔드 배포 없이',
+        jobs: '단계별 잡',
+        // `note` is drawn under its step as a loop back.
+        steps: [{ label: '수집' }, { label: '변환', note: '재실행' }, { label: '저장' }],
+        tenancy: 'tenancyId = workspaceId',
+        workspace: '워크스페이스',
+        boundary: ['데이터 적재', '권한', '운영 화면'],
+        caption: '핵심 설계 · 기관별 설정 · 데이터 경계 분리',
+      },
+    },
     items: {
       randibot: {
         title: 'Randibot',

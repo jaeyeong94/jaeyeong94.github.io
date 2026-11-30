@@ -11,22 +11,23 @@ const ogImageSize = {
 
 // The site's dark tokens (globals.css); satori cannot read CSS variables.
 const color = {
-  bg: '#0b0c10',
-  surface: '#111318',
-  border: 'rgba(236, 238, 243, 0.09)',
-  text: '#eceef3',
-  muted: '#a5abb8',
-  subtle: '#878e9c',
-  mine: '#f0b24a',
-  mineTint: 'rgba(240, 178, 74, 0.1)',
-  live: '#4cc38a',
+  bg: '#161513',
+  surface: '#1c1a18',
+  border: 'rgba(239, 233, 222, 0.09)',
+  text: '#efe9de',
+  muted: '#aaa398',
+  subtle: '#999185',
+  mine: '#76511f',
+  live: '#8fbf7f',
+  liveDot: '#7fae6e',
 } as const;
 
 export interface OgFlow {
   title: string;
   live: string;
   built: string;
-  steps: readonly { label: string; mine: boolean }[];
+  /** A step with `when` opens the next group, as on the home page. */
+  steps: readonly { label: string; mine: boolean; when?: string }[];
 }
 
 interface CreateOgImageParams {
@@ -118,6 +119,8 @@ export function createOgImage({ eyebrow, title, summary, meta, flow }: CreateOgI
 }
 
 function FlowPanel({ flow }: { flow: OgFlow }) {
+  // The last group is the separate check: set apart by a rule, not drawn as the next step.
+  const check = flow.steps.findLastIndex((step) => step.when);
   return (
     <div
       style={{
@@ -142,29 +145,33 @@ function FlowPanel({ flow }: { flow: OgFlow }) {
       >
         <div style={{ display: 'flex' }}>{flow.title}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: color.live }}>
-          <div style={{ width: 8, height: 8, borderRadius: 4, background: color.live }} />
+          <div style={{ width: 8, height: 8, borderRadius: 4, background: color.liveDot }} />
           {flow.live}
         </div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', padding: '8px 0' }}>
         {flow.steps.map((step, index) => (
-          <div
-            key={step.label}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 16,
-              height: 44,
-              padding: '0 20px',
-              fontSize: 20,
-              background: step.mine ? color.mineTint : 'transparent',
-              borderLeft: `3px solid ${step.mine ? color.mine : 'transparent'}`,
-            }}
-          >
-            <div style={{ display: 'flex', width: 28, fontSize: 16, color: color.subtle }}>
-              {String(index + 1).padStart(2, '0')}
+          <div key={step.label} style={{ display: 'flex', flexDirection: 'column' }}>
+            {step.when ? (
+              <div
+                style={{
+                  display: 'flex',
+                  padding: '6px 20px 0',
+                  fontSize: 15,
+                  color: color.subtle,
+                  ...(index === check
+                    ? { marginTop: 12, paddingTop: 12, borderTop: `1px solid ${color.border}` }
+                    : null),
+                }}
+              >
+                {step.when}
+              </div>
+            ) : null}
+            <div style={{ display: 'flex', alignItems: 'center', height: 40, padding: '0 20px' }}>
+              <Marked mine={step.mine} fontSize={20}>
+                {step.label}
+              </Marked>
             </div>
-            {step.label}
           </div>
         ))}
       </div>
@@ -172,16 +179,32 @@ function FlowPanel({ flow }: { flow: OgFlow }) {
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 10,
           padding: '14px 20px',
           borderTop: `1px solid ${color.border}`,
-          fontSize: 16,
-          color: color.mine,
         }}
       >
-        <div style={{ width: 3, height: 16, background: color.mine }} />
-        {flow.built}
+        <Marked mine fontSize={16}>
+          {flow.built}
+        </Marked>
       </div>
+    </div>
+  );
+}
+
+// The site's highlighter, without the ragged edge satori cannot draw.
+function Marked({ mine, fontSize, children }: { mine: boolean; fontSize: number; children: string }) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        fontSize,
+        padding: '2px 6px',
+        margin: '0 -6px',
+        borderRadius: 6,
+        background: mine ? color.mine : 'transparent',
+      }}
+    >
+      {children}
     </div>
   );
 }

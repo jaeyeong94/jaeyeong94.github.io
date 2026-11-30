@@ -91,9 +91,12 @@ test('renders the rail and the evidence sections on the Korean homepage', async 
   const now = page.locator('#now');
   await expect(now.getByText(ko.now.lede)).toBeVisible();
   await expect(now.getByText(ko.now.flowTitle)).toBeVisible();
-  await expect(now.getByText(ko.now.built, { exact: true })).toHaveCount(
+  // The highlighter's legend, then a spoken mark on each step Ted built and on no other.
+  await expect(now.getByText(ko.now.built, { exact: true })).toBeVisible();
+  await expect(now.getByText(`· ${ko.now.built}`, { exact: true })).toHaveCount(
     ko.now.steps.filter((step) => step.mine).length,
   );
+  await expect(now.locator('li .hl')).toHaveCount(ko.now.steps.filter((step) => step.mine).length);
   for (const slug of Object.keys(projectCaseStudies) as ProjectCaseStudyId[]) {
     await expect(
       page.locator('#work').getByRole('link', { name: ko.projects.items[slug].title, exact: true }),
@@ -157,7 +160,7 @@ test.describe('on a phone', () => {
     await expect(mobileNav.getByRole('link', { name: ko.approach.sectionTitle })).toBeVisible();
     await mobileNav.getByRole('link', { name: ko.approach.sectionTitle }).click();
     await expect(mobileNav).toBeHidden();
-    // The step panel stacks vertically; nothing may scroll sideways.
+    // The pencil notes stack vertically; nothing may scroll sideways.
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);

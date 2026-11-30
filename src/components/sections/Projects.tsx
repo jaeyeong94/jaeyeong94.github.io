@@ -3,6 +3,7 @@ import type { Dictionary } from '@/content/i18n';
 import { hasProjectCaseStudy, projectCaseStudies } from '@/content/projects';
 import { resume } from '@/content/resume';
 import type { Locale } from '@/lib/i18n';
+import { Built, Lasso } from '@/components/ui/Pencil';
 
 interface Props {
   dict: Dictionary;
@@ -14,6 +15,8 @@ export function Projects({ dict, locale }: Props) {
   const cases = resume.projects.flatMap((project) =>
     hasProjectCaseStudy(project.id) ? [{ ...project, id: project.id }] : [],
   );
+  const { sketches } = dict.projects;
+  const { built } = dict.now;
 
   return (
     <section id="work" aria-labelledby="work-heading" className="resume-print-hidden scroll-mt-24">
@@ -26,24 +29,28 @@ export function Projects({ dict, locale }: Props) {
           return (
             <li
               key={project.id}
-              className="relative -mx-4 grid gap-2 rounded-xl px-4 py-5 hover:bg-surface md:-mx-6 md:grid-cols-[8.5rem_minmax(0,1fr)] md:gap-6 md:p-6"
+              className="relative -mx-4 grid gap-2 rounded-xl px-4 py-5 hover:bg-bg-subtle md:-mx-6 md:grid-cols-[8.5rem_minmax(0,1fr)] md:gap-6 md:p-6"
             >
-              <p className="font-mono text-[0.8125rem] leading-[1.7] text-fg-subtle">
+              <p className="text-[0.8125rem] leading-[1.7] text-fg-subtle">
                 {project.status === 'live' ? (
-                  <span className="flex items-center gap-2 font-sans text-sm text-live">
+                  <span className="mb-1 flex items-center gap-2 text-sm text-live">
                     <span aria-hidden className="size-2 rounded-full bg-live-dot" />
                     {dict.projects.status.live}
                   </span>
                 ) : null}
                 {item.meta.map((line) => (
-                  <span key={line} className="block">
+                  // Mono is for dates only.
+                  <span
+                    key={line}
+                    className={/^\d{4}\./.test(line) ? 'block whitespace-nowrap font-mono tabular-nums' : 'block'}
+                  >
                     {line}
                   </span>
                 ))}
               </p>
               <div>
                 <h3 className="text-lg font-semibold leading-[1.45]">
-                  {/* The ::after box makes the whole row the link's hit area. */}
+                  {/* The ::after box makes the whole row, sketch included, the link's hit area. */}
                   <Link
                     href={`/${locale}/projects/${project.id}/`}
                     className="after:absolute after:inset-0 after:rounded-xl hover:underline hover:underline-offset-4"
@@ -51,19 +58,139 @@ export function Projects({ dict, locale }: Props) {
                     {item.title}
                   </Link>
                 </h3>
-                <p className="mt-1.5 text-fg-muted">{projectCaseStudies[project.id].content[locale].summary}</p>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {project.stack.map((stack) => (
-                    <li key={stack} className="tag">
-                      {stack}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-1 text-fg-muted">{projectCaseStudies[project.id].content[locale].summary}</p>
+                <p className="mt-2 text-[0.8125rem] leading-[1.7] text-fg-subtle">{project.stack.join(' · ')}</p>
               </div>
+              {project.id === 'momentir' ? <MomentirSketch s={sketches.momentir} built={built} /> : null}
+              {project.id === 'randibot' ? <RandibotSketch s={sketches.randibot} built={built} /> : null}
             </li>
           );
         })}
       </ul>
     </section>
+  );
+}
+
+// pointer-events-none: clicks fall through to the row link underneath.
+const sketchClass = 'paper pointer-events-none rounded-xl px-4 pb-4 pt-4 sm:px-6 sm:pt-5 md:col-span-2';
+const captionClass = 'mt-4 border-t border-border pt-3 text-[0.8125rem] text-fg-subtle';
+const noteClass = 'text-sm text-fg-muted';
+
+function MomentirSketch({ s, built }: { s: Dictionary['projects']['sketches']['momentir']; built: string }) {
+  return (
+    <figure className={sketchClass}>
+      <div className="case-grid">
+        <p className={`case-l-top ${noteClass}`}>{s.problem}</p>
+        <p className="broken text-fg-muted">
+          <span>{s.from}</span>
+          <span className="cut">
+            <svg className="cut-h" width="88" height="16" aria-hidden focusable="false">
+              <path className="pen" d="M2 8h28M58 8h28" strokeDasharray="5 5" />
+              <path className="pen" d="M36 2.5 32 13.5M56 2.5 52 13.5" />
+            </svg>
+            <svg className="cut-v" width="16" height="64" aria-hidden focusable="false">
+              <path className="pen" d="M8 2v18M8 44v18" strokeDasharray="5 5" />
+              <path className="pen" d="M2.5 26 13.5 22M2.5 42 13.5 38" />
+            </svg>
+            <span className={`why ${noteClass}`}>{s.why}</span>
+          </span>
+          <span>{s.to}</span>
+        </p>
+        <p className={`case-l-end mt-3 @min-[36rem]:mt-0 ${noteClass}`}>{s.built}</p>
+        <div className="case-pipe flex flex-col">
+          <p className="mb-2 ml-3 text-sm">
+            <Built label={s.pipeline} built={built} />
+          </p>
+          <Lasso loop="d" className="px-7 py-5">
+            <ol className="seq">
+              {s.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </Lasso>
+        </div>
+      </div>
+      <figcaption className={captionClass}>{s.caption}</figcaption>
+    </figure>
+  );
+}
+
+function RandibotSketch({ s, built }: { s: Dictionary['projects']['sketches']['randibot']; built: string }) {
+  return (
+    <figure className={sketchClass}>
+      {/* DOM order follows the wide layout: settings and its note sit above the sources row. */}
+      <div className="rb">
+        <Lasso loop="b" className="rb-set px-3 py-3 sm:px-6">
+          <p>
+            <Built label={s.settings} built={built} />
+          </p>
+          <p className="text-[0.8125rem] leading-normal text-fg-muted">{s.settingsNote}</p>
+        </Lasso>
+        <p className={`rb-v min-h-12 py-1 leading-snug ${noteClass}`}>
+          <span aria-hidden className="arrow-d" />
+          <span>{s.noDeploy}</span>
+        </p>
+        <ul className="rb-src grid justify-items-center gap-3">
+          {s.sources.map((source) => (
+            <li key={source}>{source}</li>
+          ))}
+        </ul>
+        <span aria-hidden className="rb-a1 flex h-12 items-center justify-center">
+          <span className="arrow-d" />
+        </span>
+        <div className="rb-pipe flex flex-col items-center">
+          <p className="mb-2 text-sm">
+            <Built label={s.jobs} built={built} />
+          </p>
+          <Lasso loop="a" className="px-5 pb-10 pt-4">
+            {/* gap-y-8: a wrapped line clears the rerun note under the step above it. */}
+            <ol className="seq seq-row gap-y-8">
+              {s.steps.map((step) => (
+                <li key={step.label}>
+                  <span className="relative">
+                    {step.label}
+                    {step.note ? (
+                      <span className="absolute left-1/2 top-full mt-1 flex -translate-x-3.5 items-start gap-2 whitespace-nowrap text-[0.8125rem] leading-tight text-fg-muted">
+                        <svg width="28" height="14" aria-hidden focusable="false" className="shrink-0">
+                          <path className="pen" d="M22 1.5c.7 4.6-1.4 8.3-6.4 8.5S6.2 9.7 6 2M3 5l3-3.2 3 3.4" />
+                        </svg>
+                        {step.note}
+                      </span>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </Lasso>
+        </div>
+        <span aria-hidden className="rb-a2 flex h-12 items-center justify-center">
+          <span className="arrow-d" />
+        </span>
+        <div className="rb-ws">
+          <p className="mb-2 text-sm">
+            <Built label={s.tenancy} built={built} />
+          </p>
+          <ul className="grid grid-cols-2 gap-2 @min-[40rem]:grid-cols-1">
+            {/* The second box only shows "one per workspace", so it is read once. */}
+            {(['b', 'd'] as const).map((loop) => (
+              <li key={loop} aria-hidden={loop === 'd' || undefined}>
+                <Lasso loop={loop} className="h-full px-3 pb-3 pt-2">
+                  <p className="text-[0.8125rem] text-fg-subtle">{s.workspace}</p>
+                  <ul className="text-sm leading-normal">
+                    {s.boundary.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </Lasso>
+              </li>
+            ))}
+          </ul>
+          <p aria-hidden className="pl-3 leading-none text-fg-subtle">
+            ⋯
+          </p>
+        </div>
+      </div>
+      <figcaption className={captionClass}>{s.caption}</figcaption>
+    </figure>
   );
 }

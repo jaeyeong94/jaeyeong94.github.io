@@ -190,10 +190,20 @@ describe('static export smoke', () => {
     for (const { title } of ko.approach.principles) {
       expect(markup, title).toContain(escapeHtml(title));
     }
-    // Amber marks only the steps Ted built.
-    expect(markup.split(`>${ko.now.built}<`)).toHaveLength(
-      ko.now.steps.filter((step) => step.mine).length + 1,
+    // The highlighter marks only what Ted built: its legend once, and a spoken mark on each built
+    // Kalron step plus the four marked sketch labels (LLM pipeline, settings, staged jobs, tenancy).
+    expect(markup.split(`>${ko.now.built}<`)).toHaveLength(2);
+    expect(markup.split(`> · ${ko.now.built}<`)).toHaveLength(
+      ko.now.steps.filter((step) => step.mine).length + 4 + 1,
     );
+    // Every Kalron step renders (a stray `when` would drop a group), and both sketches render.
+    for (const { label } of ko.now.steps) expect(markup, label).toContain(escapeHtml(label));
+    for (const label of [
+      ...ko.projects.sketches.momentir.steps,
+      ...ko.projects.sketches.randibot.steps.map((step) => step.label),
+    ]) {
+      expect(markup, label).toContain(escapeHtml(label));
+    }
     expect(markup).toContain(`aria-label="${escapeHtml(ko.common.commandPaletteOpen)}"`);
     expect(markup).toContain(`aria-label="${escapeHtml(ko.common.sectionNavigation)}"`);
     expect(html).toContain('"@type":"CollectionPage"');

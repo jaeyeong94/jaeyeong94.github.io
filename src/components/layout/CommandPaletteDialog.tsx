@@ -52,7 +52,7 @@ export function CommandPaletteDialog({
                 placeholder={searchPlaceholder}
                 className="flex-1 bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-hidden"
               />
-              <kbd className="font-mono text-[0.8125rem] text-fg-subtle">ESC</kbd>
+              <kbd className="font-sans text-[0.8125rem] text-fg-subtle">ESC</kbd>
             </div>
             <Command.List className="max-h-80 overflow-y-auto p-1.5">
               <Command.Empty className="px-3 py-6 text-center text-sm text-fg-muted">
@@ -69,7 +69,7 @@ export function CommandPaletteDialog({
                     onSelect={() => onSelect(item.href)}
                     className="flex min-h-11 cursor-pointer items-center gap-2 rounded-control px-3 text-sm text-fg aria-selected:bg-bg-subtle"
                   >
-                    <span aria-hidden className="font-mono text-[0.8125rem] text-fg-subtle">
+                    <span aria-hidden className="text-[0.8125rem] text-fg-subtle">
                       #
                     </span>
                     {item.label}

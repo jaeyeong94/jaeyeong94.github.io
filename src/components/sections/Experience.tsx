@@ -68,7 +68,7 @@ function Period({ exp, locale, dict }: { exp: ExpType; locale: Locale; dict: Dic
 
   return (
     <>
-      <span className="block whitespace-nowrap">
+      <span className="block whitespace-nowrap font-mono tabular-nums">
         <time dateTime={exp.start}>{dotted(exp.start)}</time>
         {' – '}
         <time dateTime={endIso}>{exp.end === 'present' ? dict.common.present : dotted(exp.end)}</time>
@@ -93,7 +93,7 @@ function PrintExperienceRow({
 
   return (
     <li className="grid grid-cols-[7.5rem_1fr] gap-x-4 border-t border-border pt-3 first:border-t-0 first:pt-0">
-      <p className="font-mono text-[0.68rem] tabular-nums text-fg-subtle">
+      <p className="text-[0.68rem] text-fg-subtle">
         <Period exp={exp} locale={locale} dict={dict} />
       </p>
       <div>
@@ -105,7 +105,7 @@ function PrintExperienceRow({
         </p>
         <p className="mt-0.5 text-[0.82rem]">{item.summary}</p>
         {exp.stack.length > 0 && (
-          <p className="mt-1 font-mono text-[0.64rem] text-fg-subtle">{exp.stack.join(' · ')}</p>
+          <p className="mt-1 text-[0.64rem] text-fg-subtle">{exp.stack.join(' · ')}</p>
         )}
       </div>
     </li>
@@ -126,7 +126,7 @@ function ExperienceRow({
   return (
     <li>
       <article className="-mx-4 grid gap-2 px-4 py-5 md:-mx-6 md:grid-cols-[8.5rem_minmax(0,1fr)] md:gap-6 md:p-6">
-        <p className="font-mono text-[0.8125rem] leading-[1.7] tabular-nums text-fg-subtle">
+        <p className="text-[0.8125rem] leading-[1.7] text-fg-subtle">
           <Period exp={exp} locale={locale} dict={dict} />
         </p>
         <div>
@@ -151,9 +151,9 @@ function ExperienceRow({
               {exp.role} · {dict.employment[exp.type]}
             </span>
           </h3>
-          <p className="mt-1.5 text-fg-muted">{item.summary}</p>
+          <p className="mt-1 text-fg-muted">{item.summary}</p>
           {exp.stack.length > 0 && (
-            <p className="mt-2 font-mono text-[0.8125rem] leading-[1.7] text-fg-subtle">
+            <p className="mt-2 text-[0.8125rem] leading-[1.7] text-fg-subtle">
               {exp.stack.join(' · ')}
             </p>
           )}

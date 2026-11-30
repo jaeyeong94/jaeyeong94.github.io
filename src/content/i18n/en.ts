@@ -165,6 +165,31 @@ const dict: Dictionary = {
       live: 'Live',
       internal: 'Private',
     },
+    sketches: {
+      momentir: {
+        problem: 'Problem',
+        built: 'What I built',
+        from: 'Free-form notes',
+        why: 'Key follow-ups get missed',
+        to: 'Scheduling · separate flow',
+        pipeline: 'LLM pipeline',
+        steps: ['Client notes', 'Summarize key context', "Organize the client's schedule", 'Auto-schedule'],
+        caption: 'Core design · Summarize notes → auto-schedule',
+      },
+      randibot: {
+        sources: ['RCMS', 'K-Startup'],
+        settings: 'Workspace settings',
+        settingsNote: 'Collection rules · post-processing options',
+        noDeploy: 'Without a backend deploy',
+        jobs: 'Staged jobs',
+        steps: [{ label: 'Collect' }, { label: 'Transform', note: 'Rerun' }, { label: 'Store' }],
+        tenancy: 'tenancyId = workspaceId',
+        workspace: 'Workspace',
+        // The en case study's own words: data, permissions, and operations.
+        boundary: ['Data', 'Permissions', 'Operations'],
+        caption: 'Core design · Clear workspace config and data boundaries',
+      },
+    },
     items: {
       randibot: {
         title: 'Randibot',
