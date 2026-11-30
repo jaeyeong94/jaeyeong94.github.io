@@ -27,7 +27,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  const ogImage = getOgImage(`${dict.meta.siteName} — ${dict.meta.description}`);
+  const ogImage = getOgImage(`${dict.meta.siteName} — ${dict.meta.description}`, `/${locale}/og.png`);
   return {
     metadataBase: new URL(siteUrl),
     title: dict.meta.title,

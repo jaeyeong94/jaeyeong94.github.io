@@ -60,7 +60,6 @@ const dict = {
     lede:
       'Kalron의 LINE 챗봇에 상담원 인계와 상담 요약, 응답 평가를 붙였습니다. 보험 백오피스의 에이전트 흐름과 AI CRM의 일정 자동 등록도 만들었습니다.',
     flowTitle: 'Kalron · LINE 상담 흐름',
-    existing: '기존',
     built: '직접 만듦',
     // `when` is the condition line drawn above a step; `mine` marks the parts Ted built.
     steps: [
@@ -209,27 +208,27 @@ const dict = {
       {
         key: 'backend-ts',
         title: 'Node.js · NestJS · TypeScript',
-        note: 'SaaS · 핀테크 백엔드의 주력. RESTful · 이벤트 기반 · 멀티테넌시까지.',
+        note: 'SaaS · 핀테크 백엔드의 주력. RESTful · 이벤트 기반 · 멀티테넌시까지',
       },
       {
         key: 'ai',
         title: 'LLM · RAG',
-        note: 'OpenAI API + LangChain 으로 RAG/에이전트 플로우 구축.',
+        note: 'OpenAI API + LangChain 으로 RAG/에이전트 플로우 구축',
       },
       {
         key: 'cloud',
         title: 'AWS',
-        note: 'EC2 + ALB + Auto Scaling 무중단 Blue-Green 배포.',
+        note: 'EC2 + ALB + Auto Scaling 무중단 Blue-Green 배포',
       },
       {
         key: 'data',
         title: 'PostgreSQL · Redis',
-        note: '스키마 설계 · 인덱싱 · 캐싱 · 이벤트 큐로 읽기/쓰기 경로를 분리.',
+        note: '스키마 설계 · 인덱싱 · 캐싱 · 이벤트 큐로 읽기/쓰기 경로를 분리',
       },
       {
         key: 'blockchain',
         title: 'web3.js · Solidity · Ethers.js',
-        note: 'DApp 프론트 + 온체인 이벤트 연동. 메타마스크 로그인 및 서명.',
+        note: 'DApp 프론트 + 온체인 이벤트 연동. 메타마스크 로그인 및 서명',
       },
     ],
     others: {

@@ -62,7 +62,6 @@ const dict: Dictionary = {
     lede:
       "I added handoff to human agents, conversation summaries and response evaluation to Kalron's LINE chatbot. I also built the agent flow for an insurance back office and automatic schedule entry for an AI CRM.",
     flowTitle: 'Kalron · LINE support flow',
-    existing: 'Existing',
     built: 'Built by me',
     steps: [
       { key: 'inquiry', label: 'LINE inquiry', mine: false },
@@ -212,27 +211,27 @@ const dict: Dictionary = {
       {
         key: 'backend-ts',
         title: 'Node.js · NestJS · TypeScript',
-        note: 'Primary stack for SaaS/fintech backends — REST, event-driven, multi-tenant.',
+        note: 'Primary stack for SaaS/fintech backends — REST, event-driven, multi-tenant',
       },
       {
         key: 'ai',
         title: 'LLM · RAG',
-        note: 'OpenAI API + LangChain for RAG and agent workflows.',
+        note: 'OpenAI API + LangChain for RAG and agent workflows',
       },
       {
         key: 'cloud',
         title: 'AWS',
-        note: 'Zero-downtime blue-green deploys on EC2 + ALB + Auto Scaling.',
+        note: 'Zero-downtime blue-green deploys on EC2 + ALB + Auto Scaling',
       },
       {
         key: 'data',
         title: 'PostgreSQL · Redis',
-        note: 'Schema design, indexing, caching, and queues to separate read/write paths.',
+        note: 'Schema design, indexing, caching, and queues to separate read/write paths',
       },
       {
         key: 'blockchain',
         title: 'web3.js · Solidity · Ethers.js',
-        note: 'DApp frontends with on-chain events; MetaMask login and tx signing.',
+        note: 'DApp frontends with on-chain events; MetaMask login and tx signing',
       },
     ],
     others: {

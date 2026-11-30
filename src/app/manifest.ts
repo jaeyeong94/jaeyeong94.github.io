@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: getDictionary('en').meta.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#0b0f16',
-    theme_color: '#0b0f16',
+    background_color: '#0b0c10',
+    theme_color: '#0b0c10',
     icons: [
       {
         src: '/icon-192.png',

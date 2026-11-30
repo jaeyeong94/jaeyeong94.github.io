@@ -107,10 +107,10 @@ test('renders the rail and the evidence sections on the Korean homepage', async 
   }
 
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${site}/og.png`);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${site}/ko/og.png`);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     'content',
-    `${site}/og.png`,
+    `${site}/ko/og.png`,
   );
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
   const jsonLdEntries = await page.locator('script[type="application/ld+json"]').allTextContents();

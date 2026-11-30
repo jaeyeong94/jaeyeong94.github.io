@@ -30,7 +30,6 @@ export async function GET(
     eyebrow: content.eyebrow,
     title: item.title,
     summary: content.summary,
-    meta: project ? `Case Study · ${project.stack.slice(0, 3).join(' · ')}` : 'Case Study',
-    siteName: dict.meta.siteName,
+    meta: project ? project.stack.slice(0, 3).join(' · ') : '',
   });
 }

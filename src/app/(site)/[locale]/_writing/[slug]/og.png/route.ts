@@ -26,7 +26,6 @@ export async function GET(
     eyebrow: dict.writing.eyebrow,
     title: item.title,
     summary: item.summary,
-    meta: `Writing · ${post.meta.date}`,
-    siteName: dict.meta.siteName,
+    meta: post.meta.date,
   });
 }

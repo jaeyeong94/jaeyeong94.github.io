@@ -49,7 +49,7 @@ export function Experience({ locale, dict }: Props) {
             onClick={() => setShowLegacy((v) => !v)}
             aria-expanded={showLegacy}
             aria-controls={listId}
-            className="inline-flex h-12 items-center rounded-control border border-border-strong bg-surface px-[1.375rem] font-medium hover:border-fg"
+            className="inline-flex h-12 items-center rounded-control border border-border-strong bg-surface px-6 font-medium hover:border-fg"
           >
             {showLegacy
               ? dict.common.hideOlder
@@ -153,13 +153,9 @@ function ExperienceRow({
           </h3>
           <p className="mt-1.5 text-fg-muted">{item.summary}</p>
           {exp.stack.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {exp.stack.map((stack) => (
-                <li key={stack} className="tag">
-                  {stack}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-2 font-mono text-[0.8125rem] leading-[1.7] text-fg-subtle">
+              {exp.stack.join(' · ')}
+            </p>
           )}
         </div>
       </article>
