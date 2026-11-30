@@ -41,8 +41,8 @@ export function PostLayout({ locale, dict, title, summary, date, children }: Pro
               ) : null}
             </header>
           </div>
-          <aside className="rounded-[1.75rem] border border-border bg-surface p-5">
-            <div className="flex items-start gap-3 rounded-2xl border border-border bg-bg-subtle/40 px-4 py-3">
+          <aside className="rounded-2xl border border-border bg-surface p-5">
+            <div className="flex items-start gap-3 rounded-xl border border-border bg-bg-subtle/40 px-4 py-3">
               <CalendarDays className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
               <time dateTime={date} className="text-sm font-medium text-fg">
                 {date}

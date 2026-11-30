@@ -40,7 +40,7 @@ export function RailNav({ items, label }: Props) {
             <a
               href={`#${item.id}`}
               aria-current={item.id === active ? 'location' : undefined}
-              className="flex min-h-11 items-center gap-4 text-sm text-fg-subtle before:block before:h-px before:w-6 before:bg-border-strong before:transition-[width,background-color] before:duration-200 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-fg hover:before:w-14 hover:before:bg-fg aria-[current=location]:text-fg aria-[current=location]:before:w-14 aria-[current=location]:before:bg-fg motion-reduce:before:transition-none"
+              className="flex min-h-11 items-center gap-4 text-sm text-fg-subtle before:block before:h-px before:w-14 before:origin-left before:scale-x-[0.4286] before:bg-border-strong before:transition-[transform,background-color] before:duration-200 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-fg hover:before:scale-x-100 hover:before:bg-fg aria-[current=location]:text-fg aria-[current=location]:before:scale-x-100 aria-[current=location]:before:bg-fg motion-reduce:before:transition-none"
             >
               {item.label}
             </a>

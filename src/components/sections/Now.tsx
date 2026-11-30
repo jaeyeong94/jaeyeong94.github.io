@@ -50,14 +50,11 @@ export function Now({ dict }: Props) {
                   {step.label}
                   {step.note ? <span className="text-sm text-fg-subtle"> · {step.note}</span> : null}
                 </span>
-                <span
-                  className={cn(
-                    'whitespace-nowrap rounded-md border px-2 py-1.5 text-[0.8125rem] leading-none',
-                    step.mine ? 'border-mine-line/50 text-mine' : 'border-transparent bg-bg-subtle text-fg-subtle',
-                  )}
-                >
-                  {step.mine ? now.built : now.existing}
-                </span>
+                {step.mine ? (
+                  <span className="whitespace-nowrap rounded-md border border-mine-line/50 px-2 py-1.5 text-[0.8125rem] leading-none text-mine">
+                    {now.built}
+                  </span>
+                ) : null}
               </div>
             </li>
           ))}

@@ -312,8 +312,9 @@ describe('static export smoke', () => {
     expect(html).toContain(`<meta name="description" content="${description}"/>`);
     expect(html).toContain(`<meta property="og:description" content="${description}"/>`);
     expect(html).toContain('<meta property="og:type" content="website"/>');
-    expect(html).toContain(`<meta property="og:image" content="${site}/og.png"/>`);
-    expect(html).toContain(`<meta name="twitter:image" content="${site}/og.png"/>`);
+    expect(html).toContain(`<meta property="og:image" content="${site}/en/og.png"/>`);
+    expect(html).toContain(`<meta name="twitter:image" content="${site}/en/og.png"/>`);
+    expect(existsSync(resolve(outDir, 'en/og.png'))).toBe(true);
     expect(html).toContain('<link rel="manifest" href="/manifest.webmanifest"/>');
     expect(html).toContain('/apple-touch-icon.png');
   });
