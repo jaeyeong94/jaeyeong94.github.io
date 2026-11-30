@@ -166,6 +166,7 @@ const dict: Dictionary = {
       internal: 'Private',
     },
     sketches: {
+      legend: 'Core design',
       momentir: {
         problem: 'Problem',
         built: 'What I built',
@@ -174,7 +175,7 @@ const dict: Dictionary = {
         to: 'Scheduling · separate flow',
         pipeline: 'LLM pipeline',
         steps: ['Client notes', 'Summarize key context', "Organize the client's schedule", 'Auto-schedule'],
-        caption: 'Core design · Summarize notes → auto-schedule',
+        caption: 'Summarize notes → auto-schedule',
       },
       randibot: {
         sources: ['RCMS', 'K-Startup'],
@@ -187,7 +188,7 @@ const dict: Dictionary = {
         workspace: 'Workspace',
         // The en case study's own words: data, permissions, and operations.
         boundary: ['Data', 'Permissions', 'Operations'],
-        caption: 'Core design · Clear workspace config and data boundaries',
+        caption: 'Clear workspace config and data boundaries',
       },
     },
     items: {
@@ -195,7 +196,7 @@ const dict: Dictionary = {
         title: 'Randibot',
         desc:
           'RCMS · K-Startup research budget management SaaS. ETL pipeline and multi-tenant backend for public-funded project operations.',
-        meta: ['2024.02 – 04', '2024.09 – 12'],
+        meta: ['2024.02 – 2024.04', 'DIO', '2024.09 – 2024.12', 'DS Solve'],
       },
       momentir: {
         title: 'Momentir',
@@ -236,17 +237,17 @@ const dict: Dictionary = {
       {
         key: 'backend-ts',
         title: 'Node.js · NestJS · TypeScript',
-        note: 'Primary stack for SaaS/fintech backends — REST, event-driven, multi-tenant',
+        note: 'Primary stack for SaaS and fintech backends, from REST to event-driven and multi-tenant',
       },
       {
         key: 'ai',
         title: 'LLM · RAG',
-        note: 'OpenAI API + LangChain for RAG and agent workflows',
+        note: 'OpenAI API and LangChain for RAG and agent workflows',
       },
       {
         key: 'cloud',
         title: 'AWS',
-        note: 'Zero-downtime blue-green deploys on EC2 + ALB + Auto Scaling',
+        note: 'Zero-downtime blue-green deploys on EC2, ALB and Auto Scaling',
       },
       {
         key: 'data',
@@ -256,7 +257,7 @@ const dict: Dictionary = {
       {
         key: 'blockchain',
         title: 'web3.js · Solidity · Ethers.js',
-        note: 'DApp frontends with on-chain events; MetaMask login and tx signing',
+        note: 'DApp frontends with on-chain events, MetaMask login and tx signing',
       },
     ],
     others: {

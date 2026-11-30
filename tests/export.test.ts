@@ -190,12 +190,15 @@ describe('static export smoke', () => {
     for (const { title } of ko.approach.principles) {
       expect(markup, title).toContain(escapeHtml(title));
     }
-    // The highlighter marks only what Ted built: its legend once, and a spoken mark on each built
-    // Kalron step plus the four marked sketch labels (LLM pipeline, settings, staged jobs, tenancy).
+    // In the Kalron panel the highlighter marks what Ted built: its legend once, and a spoken mark on
+    // each built step. In the case sketches it marks the core design: its legend in each caption, and a
+    // spoken mark on the four labels (LLM pipeline, settings, staged jobs, tenancy).
     expect(markup.split(`>${ko.now.built}<`)).toHaveLength(2);
     expect(markup.split(`> · ${ko.now.built}<`)).toHaveLength(
-      ko.now.steps.filter((step) => step.mine).length + 4 + 1,
+      ko.now.steps.filter((step) => step.mine).length + 1,
     );
+    expect(markup.split(`>${ko.projects.sketches.legend}<`)).toHaveLength(2 + 1);
+    expect(markup.split(`> · ${ko.projects.sketches.legend}<`)).toHaveLength(4 + 1);
     // Every Kalron step renders (a stray `when` would drop a group), and both sketches render.
     for (const { label } of ko.now.steps) expect(markup, label).toContain(escapeHtml(label));
     for (const label of [

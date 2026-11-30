@@ -4,6 +4,7 @@ import { hasProjectCaseStudy, projectCaseStudies } from '@/content/projects';
 import { resume } from '@/content/resume';
 import type { Locale } from '@/lib/i18n';
 import { Built, Lasso } from '@/components/ui/Pencil';
+import { cn } from '@/lib/utils';
 
 interface Props {
   dict: Dictionary;
@@ -16,7 +17,6 @@ export function Projects({ dict, locale }: Props) {
     hasProjectCaseStudy(project.id) ? [{ ...project, id: project.id }] : [],
   );
   const { sketches } = dict.projects;
-  const { built } = dict.now;
 
   return (
     <section id="work" aria-labelledby="work-heading" className="resume-print-hidden scroll-mt-24">
@@ -38,11 +38,15 @@ export function Projects({ dict, locale }: Props) {
                     {dict.projects.status.live}
                   </span>
                 ) : null}
-                {item.meta.map((line) => (
-                  // Mono is for dates only.
+                {item.meta.map((line, i) => (
+                  // Mono is for dates only; a later date starts a new period, so it gets a gap above.
                   <span
                     key={line}
-                    className={/^\d{4}\./.test(line) ? 'block whitespace-nowrap font-mono tabular-nums' : 'block'}
+                    className={
+                      /^\d{4}\./.test(line)
+                        ? cn('block whitespace-nowrap font-mono tabular-nums', i > 0 && 'mt-2')
+                        : 'block'
+                    }
                   >
                     {line}
                   </span>
@@ -61,8 +65,8 @@ export function Projects({ dict, locale }: Props) {
                 <p className="mt-1 text-fg-muted">{projectCaseStudies[project.id].content[locale].summary}</p>
                 <p className="mt-2 text-[0.8125rem] leading-[1.7] text-fg-subtle">{project.stack.join(' · ')}</p>
               </div>
-              {project.id === 'momentir' ? <MomentirSketch s={sketches.momentir} built={built} /> : null}
-              {project.id === 'randibot' ? <RandibotSketch s={sketches.randibot} built={built} /> : null}
+              {project.id === 'momentir' ? <MomentirSketch s={sketches.momentir} legend={sketches.legend} /> : null}
+              {project.id === 'randibot' ? <RandibotSketch s={sketches.randibot} legend={sketches.legend} /> : null}
             </li>
           );
         })}
@@ -76,7 +80,7 @@ const sketchClass = 'paper pointer-events-none rounded-xl px-4 pb-4 pt-4 sm:px-6
 const captionClass = 'mt-4 border-t border-border pt-3 text-[0.8125rem] text-fg-subtle';
 const noteClass = 'text-sm text-fg-muted';
 
-function MomentirSketch({ s, built }: { s: Dictionary['projects']['sketches']['momentir']; built: string }) {
+function MomentirSketch({ s, legend }: { s: Dictionary['projects']['sketches']['momentir']; legend: string }) {
   return (
     <figure className={sketchClass}>
       <div className="case-grid">
@@ -99,7 +103,7 @@ function MomentirSketch({ s, built }: { s: Dictionary['projects']['sketches']['m
         <p className={`case-l-end mt-3 @min-[36rem]:mt-0 ${noteClass}`}>{s.built}</p>
         <div className="case-pipe flex flex-col">
           <p className="mb-2 ml-3 text-sm">
-            <Built label={s.pipeline} built={built} />
+            <Built label={s.pipeline} built={legend} />
           </p>
           <Lasso loop="d" className="px-7 py-5">
             <ol className="seq">
@@ -110,19 +114,21 @@ function MomentirSketch({ s, built }: { s: Dictionary['projects']['sketches']['m
           </Lasso>
         </div>
       </div>
-      <figcaption className={captionClass}>{s.caption}</figcaption>
+      <figcaption className={captionClass}>
+        <span className="hl ms-1 me-2.5">{legend}</span> · {s.caption}
+      </figcaption>
     </figure>
   );
 }
 
-function RandibotSketch({ s, built }: { s: Dictionary['projects']['sketches']['randibot']; built: string }) {
+function RandibotSketch({ s, legend }: { s: Dictionary['projects']['sketches']['randibot']; legend: string }) {
   return (
     <figure className={sketchClass}>
       {/* DOM order follows the wide layout: settings and its note sit above the sources row. */}
       <div className="rb">
         <Lasso loop="b" className="rb-set px-3 py-3 sm:px-6">
           <p>
-            <Built label={s.settings} built={built} />
+            <Built label={s.settings} built={legend} />
           </p>
           <p className="text-[0.8125rem] leading-normal text-fg-muted">{s.settingsNote}</p>
         </Lasso>
@@ -140,7 +146,7 @@ function RandibotSketch({ s, built }: { s: Dictionary['projects']['sketches']['r
         </span>
         <div className="rb-pipe flex flex-col items-center">
           <p className="mb-2 text-sm">
-            <Built label={s.jobs} built={built} />
+            <Built label={s.jobs} built={legend} />
           </p>
           <Lasso loop="a" className="px-5 pb-10 pt-4">
             {/* gap-y-8: a wrapped line clears the rerun note under the step above it. */}
@@ -168,13 +174,14 @@ function RandibotSketch({ s, built }: { s: Dictionary['projects']['sketches']['r
         </span>
         <div className="rb-ws">
           <p className="mb-2 text-sm">
-            <Built label={s.tenancy} built={built} />
+            <Built label={s.tenancy} built={legend} />
           </p>
-          <ul className="grid grid-cols-2 gap-2 @min-[40rem]:grid-cols-1">
+          {/* max-w-52: in the wide row the boxes hug their words, so the loop never crowds the label. */}
+          <ul className="grid grid-cols-2 gap-2 @min-[40rem]:max-w-52 @min-[40rem]:grid-cols-1">
             {/* The second box only shows "one per workspace", so it is read once. */}
             {(['b', 'd'] as const).map((loop) => (
               <li key={loop} aria-hidden={loop === 'd' || undefined}>
-                <Lasso loop={loop} className="h-full px-3 pb-3 pt-2">
+                <Lasso loop={loop} className="h-full px-5 pb-3 pt-3">
                   <p className="text-[0.8125rem] text-fg-subtle">{s.workspace}</p>
                   <ul className="text-sm leading-normal">
                     {s.boundary.map((b) => (
@@ -185,12 +192,14 @@ function RandibotSketch({ s, built }: { s: Dictionary['projects']['sketches']['r
               </li>
             ))}
           </ul>
-          <p aria-hidden className="pl-3 leading-none text-fg-subtle">
+          <p aria-hidden className="pl-5 leading-none text-fg-subtle">
             ⋯
           </p>
         </div>
       </div>
-      <figcaption className={captionClass}>{s.caption}</figcaption>
+      <figcaption className={captionClass}>
+        <span className="hl ms-1 me-2.5">{legend}</span> · {s.caption}
+      </figcaption>
     </figure>
   );
 }

@@ -17,7 +17,8 @@
   --color-fg: var(--text);
   --color-fg-muted: var(--text-muted);
   --color-fg-subtle: var(--text-subtle);
-  /* Green means only "live"; the highlighter (--mine, used by .hl) means only "Ted built this". */
+  /* Green means only "live"; the highlighter (--mine, used by .hl) means what its figure's legend
+     says: "직접 만듦" in the Kalron panel, "핵심 설계" in the case sketches. */
   --color-live: var(--live);
   --color-live-dot: var(--live-dot);
 
