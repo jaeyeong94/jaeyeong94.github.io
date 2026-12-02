@@ -5,6 +5,7 @@ import { hasProjectCaseStudy, projectCaseStudies } from '@/content/projects';
 import { resume } from '@/content/resume';
 import type { Locale } from '@/lib/i18n';
 import { Built, Lasso } from '@/components/ui/Pencil';
+import { StoryLine } from '@/components/ui/StoryLine';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -18,6 +19,7 @@ export function Projects({ dict, locale }: Props) {
     hasProjectCaseStudy(project.id) ? [{ ...project, id: project.id }] : [],
   );
   const { sketches } = dict.projects;
+  const labels = dict.common.story;
 
   return (
     <section id="work" aria-labelledby="work-heading" className="resume-print-hidden scroll-mt-24">
@@ -66,8 +68,8 @@ export function Projects({ dict, locale }: Props) {
                 <p className="mt-1 text-fg-muted">{projectCaseStudies[project.id].content[locale].summary}</p>
                 <p className="mt-2 text-[0.8125rem] leading-[1.7] text-fg-subtle">{project.stack.join(' · ')}</p>
               </div>
-              {project.id === 'momentir' ? <MomentirSketch sketches={sketches} /> : null}
-              {project.id === 'randibot' ? <RandibotSketch sketches={sketches} /> : null}
+              {project.id === 'momentir' ? <MomentirSketch sketches={sketches} labels={labels} /> : null}
+              {project.id === 'randibot' ? <RandibotSketch sketches={sketches} labels={labels} /> : null}
             </li>
           );
         })}
@@ -77,33 +79,25 @@ export function Projects({ dict, locale }: Props) {
 }
 
 type Sketches = Dictionary['projects']['sketches'];
+type Labels = Dictionary['common']['story'];
 
 // pointer-events-none: clicks fall through to the row link underneath.
 const sketchClass = 'paper pointer-events-none rounded-xl px-4 pb-4 pt-4 sm:px-6 sm:pt-5 md:col-span-2';
 const noteClass = 'text-sm text-fg-muted';
 
-// One label/value line, on the hero terms' 4.5rem label column so the three lines share one edge.
-function StoryLine({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3">
-      <dt className="text-sm text-fg-subtle">{label}</dt>
-      <dd className="leading-[1.65]">{children}</dd>
-    </div>
-  );
-}
-
 // The drawing shows how; the words around it say what was wrong and what changed, so a visitor gets
 // the story without decoding the drawing. The legend keys the highlighter on the drawing's labels.
 function CaseFigure({
-  sketches,
+  labels,
+  legend,
   story,
   children,
 }: {
-  sketches: Sketches;
+  labels: Labels;
+  legend: string;
   story: { problem: string; solution: string; result: string };
   children: ReactNode;
 }) {
-  const { labels, legend } = sketches;
   return (
     <figure className={sketchClass}>
       <dl className="grid gap-2">
@@ -121,10 +115,10 @@ function CaseFigure({
   );
 }
 
-function MomentirSketch({ sketches }: { sketches: Sketches }) {
+function MomentirSketch({ sketches, labels }: { sketches: Sketches; labels: Labels }) {
   const s = sketches.momentir;
   return (
-    <CaseFigure sketches={sketches} story={s}>
+    <CaseFigure labels={labels} legend={sketches.legend} story={s}>
       {/* ml-[5.25rem]: in the wide layout the drawing starts on the story's value column. */}
       <div className="case-pipe flex flex-col @min-[36rem]:ml-[5.25rem]">
         <p className="mb-2 ml-3 text-sm">
@@ -142,10 +136,10 @@ function MomentirSketch({ sketches }: { sketches: Sketches }) {
   );
 }
 
-function RandibotSketch({ sketches }: { sketches: Sketches }) {
+function RandibotSketch({ sketches, labels }: { sketches: Sketches; labels: Labels }) {
   const { randibot: s, legend } = sketches;
   return (
-    <CaseFigure sketches={sketches} story={s}>
+    <CaseFigure labels={labels} legend={legend} story={s}>
       {/* DOM order follows the wide layout: settings and its note sit above the sources row. */}
       <div className="rb">
         <Lasso loop="b" className="rb-set px-3 py-3 sm:px-6">

@@ -9,6 +9,7 @@ const dict: Dictionary = {
       'Backend engineer and tech lead at Kalron. I have built SaaS and AI orchestration backends.',
   },
   common: {
+    story: { problem: 'Problem', solution: 'Solution', result: 'Result' },
     present: 'Present',
     years: 'yr',
     months: 'mo',
@@ -60,20 +61,27 @@ const dict: Dictionary = {
   now: {
     sectionTitle: 'Current work',
     lede:
-      "I added handoff to human agents, conversation summaries and response evaluation to Kalron's LINE chatbot. I also built the agent flow for an insurance back office and automatic schedule entry for an AI CRM.",
+      "On Kalron's LINE chatbot I rebuilt the answer engine and built the tools agents use. I also built the agent flow for an insurance back office and automatic schedule entry for an AI CRM.",
     flowTitle: 'Kalron · LINE support flow',
+    flowWhat: 'A LINE chatbot for sports-uniform order inquiries in Japan',
+    story: {
+      problem:
+        'Only the baseball bot was live, and the rule for answering or handing off lived in three places that had to be kept in sync by hand',
+      solution:
+        'Rebuilt the answer engine so the bot decides with each reply whether a person is needed, and added absence cover, conversation summaries and reply checks for agents',
+      result: 'Volleyball, soccer and basketball now run on the same system, four sports in all',
+    },
     built: 'Built by me',
     steps: [
       { key: 'inquiry', label: 'LINE inquiry', mine: false },
-      { key: 'auto-reply', label: 'Automatic reply', mine: false },
+      { key: 'auto-reply', label: 'Automatic reply', mine: true },
       { key: 'send', label: 'Reply sent', mine: false },
-      { key: 'handoff', label: 'Handoff to an agent', mine: true, when: "When the bot can't answer" },
-      { key: 'absence', label: 'Absence handling', mine: true, note: 'when no agent is available' },
+      { key: 'handoff', label: 'Handoff to an agent', mine: false, when: "When the bot can't answer, or on request" },
+      { key: 'absence', label: 'Absence cover', mine: true, note: 'when an agent steps away' },
       { key: 'summary', label: 'Conversation summary', mine: true },
-      { key: 'evaluation', label: 'Response evaluation', mine: true, when: 'Runs as a separate check' },
+      { key: 'evaluation', label: 'Reply check', mine: true, when: 'Apart from live replies' },
     ],
-    flowNote: 'What I added to three bots already in production',
-    flowStack: 'NestJS · LINE API · Gemini',
+    flowStack: 'NestJS · LINE API · Claude',
   },
   approach: {
     sectionTitle: 'How I work',
@@ -167,7 +175,6 @@ const dict: Dictionary = {
     },
     sketches: {
       legend: 'Core design',
-      labels: { problem: 'Problem', solution: 'Solution', result: 'Result' },
       momentir: {
         problem: 'Notes were free-form and follow-up scheduling was a separate flow, so follow-ups were easy to miss',
         solution: "An LLM summarizes the client notes, organizes the client's schedule and registers it in the scheduler",

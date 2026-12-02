@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Dictionary } from '@/content/i18n';
 import { Built, Lasso } from '@/components/ui/Pencil';
+import { StoryLine } from '@/components/ui/StoryLine';
 
 interface Props {
   dict: Dictionary;
@@ -10,6 +11,7 @@ type Step = Dictionary['now']['steps'][number];
 
 export function Now({ dict }: Props) {
   const now = dict.now;
+  const labels = dict.common.story;
   // A step with `when` opens the next group: the bot's steps, the handoff to people, the separate check.
   const [bot, people, check] = now.steps.reduce<Step[][]>((groups, step) => {
     if (step.when || groups.length === 0) groups.push([]);
@@ -39,10 +41,13 @@ export function Now({ dict }: Props) {
         aria-labelledby="now-flow-title"
         className="paper resume-print-hidden mt-6 rounded-2xl p-5 sm:px-7 sm:py-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <p id="now-flow-title" className="font-semibold">
-            {now.flowTitle}
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+          <div>
+            <p id="now-flow-title" className="font-semibold">
+              {now.flowTitle}
+            </p>
+            <p className="mt-1 text-sm text-fg-muted">{now.flowWhat}</p>
+          </div>
           <p className="flex items-center gap-5 text-sm">
             <span className="hl">{now.built}</span>
             <span className="inline-flex items-center gap-2 text-live">
@@ -51,6 +56,12 @@ export function Now({ dict }: Props) {
             </span>
           </p>
         </div>
+
+        {/* What was wrong and what was built, in words, before the drawing shows how. */}
+        <dl className="mt-5 grid gap-2">
+          <StoryLine label={labels.problem}>{now.story.problem}</StoryLine>
+          <StoryLine label={labels.solution}>{now.story.solution}</StoryLine>
+        </dl>
 
         {/* Topology stays loose on purpose: the curve leaves the bot group as a whole, and nothing
             is drawn between the people's steps. */}
@@ -106,8 +117,10 @@ export function Now({ dict }: Props) {
           </div>
         </div>
 
-        <figcaption className="mt-7 flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border pt-4 text-sm text-fg-muted">
-          <span>{now.flowNote}</span>
+        <figcaption className="mt-7 grid items-baseline gap-x-6 gap-y-2 border-t border-border pt-4 @min-[36rem]:grid-cols-[minmax(0,1fr)_auto]">
+          <dl>
+            <StoryLine label={labels.result}>{now.story.result}</StoryLine>
+          </dl>
           <span className="text-[0.8125rem] text-fg-subtle">{now.flowStack}</span>
         </figcaption>
       </figure>
