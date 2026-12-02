@@ -33,14 +33,14 @@ export function RailNav({ items, label }: Props) {
   }, [items]);
 
   return (
-    <nav aria-label={label} className="no-print mt-8 hidden lg:block">
+    <nav aria-label={label} className="no-print mt-6 hidden lg:block">
       <ul>
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
               aria-current={item.id === active ? 'location' : undefined}
-              className="flex min-h-11 items-center gap-4 text-sm text-fg-subtle before:block before:h-px before:w-14 before:origin-left before:scale-x-[0.4286] before:bg-border-strong before:transition-[transform,background-color] before:duration-200 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-fg hover:before:scale-x-100 hover:before:bg-fg aria-[current=location]:text-fg aria-[current=location]:before:scale-x-100 aria-[current=location]:before:bg-fg motion-reduce:before:transition-none"
+              className="flex min-h-9 items-center gap-4 text-sm text-fg-subtle before:block before:h-px before:w-[4.25rem] before:origin-left before:scale-x-[0.353] before:bg-border-strong before:transition-[transform,background-color] before:duration-200 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-fg hover:before:scale-x-100 hover:before:bg-fg aria-[current=location]:text-fg aria-[current=location]:before:scale-x-100 aria-[current=location]:before:bg-fg motion-reduce:before:transition-none"
             >
               {item.label}
             </a>

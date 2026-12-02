@@ -26,7 +26,7 @@ export function Contact({ dict }: Props) {
       </h2>
       <div className="mt-4 rounded-2xl border border-border bg-surface p-5 md:grid md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-8 md:p-7">
         <div>
-          <p className="leading-[1.7] md:text-lg md:leading-[1.7]">{c.cta}</p>
+          <p className="leading-[1.7] text-pretty md:text-lg md:leading-[1.7]">{c.cta}</p>
           <div className="mt-7">
             <ObfuscatedEmail
               user={resume.profile.emailUser}

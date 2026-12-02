@@ -42,7 +42,7 @@ export function Rail({ locale, dict, showWriting }: Props) {
   return (
     // overflow-y-auto keeps a tall rail (en copy on a short screen) reachable; -mx-1/px-1 keep focus
     // rings inside that scroll box.
-    <header className="pb-2 pt-12 lg:sticky lg:top-0 lg:-mx-1 lg:max-h-dvh lg:self-start lg:overflow-y-auto lg:px-1 lg:pb-12 lg:pt-18 print:pt-0">
+    <header className="pb-2 pt-12 lg:sticky lg:top-0 lg:-mx-1 lg:max-h-dvh lg:self-start lg:overflow-y-auto lg:px-1 lg:pb-8 lg:pt-18 print:pt-0">
       {/* Below lg the top bar shows the name. */}
       <p className="hidden font-semibold lg:block print:block">
         {hero.name}

@@ -6,6 +6,7 @@ import type { Locale } from '@/lib/i18n';
 import { resume, careerMonths, type Experience as ExpType } from '@/content/resume';
 import { formatDuration, BUILD_MONTH } from '@/lib/date';
 import { cn } from '@/lib/utils';
+import { Joined } from '@/components/ui/Joined';
 
 interface Props {
   locale: Locale;
@@ -166,7 +167,7 @@ function ExperienceRow({ exp, locale, dict }: { exp: ExpType; locale: Locale; di
         <p className="text-[0.8125rem] leading-[1.7] text-fg-subtle">
           <Period exp={exp} locale={locale} dict={dict} inline />
         </p>
-        <div>
+        <div className="min-w-0">
           <h4 className="text-lg leading-[1.45] font-semibold">
             {exp.url ? (
               <a
@@ -183,10 +184,14 @@ function ExperienceRow({ exp, locale, dict }: { exp: ExpType; locale: Locale; di
               </a>
             ) : (
               item.company
-            )}
-            <span className="ml-2 text-sm font-normal text-fg-subtle">{exp.role}</span>
+            )}{' '}
+            {/* nowrap with a real space before it: on a phone the role moves down whole instead of
+                splitting "Backend / Engineer". */}
+            <span className="whitespace-nowrap text-sm font-normal text-fg-subtle">{exp.role}</span>
           </h4>
-          <p className="mt-1 text-fg-muted">{item.summary}</p>
+          <p className="mt-1 text-pretty text-fg-muted">
+            <Joined text={item.summary} />
+          </p>
           {exp.stack.length > 0 && (
             <p className="mt-2 text-[0.8125rem] leading-[1.7] text-fg-subtle">
               {exp.stack.join(' · ')}

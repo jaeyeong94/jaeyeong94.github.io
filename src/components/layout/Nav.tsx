@@ -54,7 +54,7 @@ export function Nav({ locale, dict, showWriting, home = false }: Props) {
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 md:px-8">
         <Link href={base} className="mr-auto inline-flex min-h-11 items-center font-semibold text-fg">
           {dict.hero.name}
-          <span className="ml-2 font-normal text-fg-subtle">{dict.hero.altName}</span>
+          <span className="ml-2 font-normal text-fg-subtle max-sm:hidden">{dict.hero.altName}</span>
         </Link>
         {!home && (
           <nav className="hidden xl:block" aria-label={dict.common.primaryNavigation}>
@@ -76,6 +76,12 @@ export function Nav({ locale, dict, showWriting, home = false }: Props) {
               <PrintButton label={dict.common.printPage} />
               <CommandPalette locale={locale} dict={dict} showWriting={showWriting} />
             </div>
+          )}
+          {/* Home only: past the hero the rail's CTA is gone, so the bar keeps a way to the contact card. */}
+          {home && (
+            <a href="#contact" onClick={() => setOpen(false)} className="tool font-medium text-fg">
+              {dict.common.contactShort}
+            </a>
           )}
           <LocaleSwitcher currentLocale={locale} />
           <ThemeToggle

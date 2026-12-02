@@ -6,7 +6,7 @@ export function StoryLine({ label, children }: { label: string; children: ReactN
   return (
     <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3">
       <dt className="text-sm text-fg-subtle">{label}</dt>
-      <dd className="leading-[1.65]">{children}</dd>
+      <dd className="leading-[1.65] text-pretty">{children}</dd>
     </div>
   );
 }

@@ -71,7 +71,7 @@ export const projectCaseStudies = {
       en: {
         eyebrow: 'Case Study',
         summary:
-          'For a 0→1 SaaS MVP that automates RCMS · K-Startup grant operations, I designed a multi-tenant backend and ETL pipeline so onboarding each agency became a configuration task instead of a code change.',
+          'For a 0→1 SaaS MVP that automates RCMS · K-Startup grant operations, I designed a multi-tenant backend and ETL pipeline so onboarding each institution became a configuration task instead of a code change.',
         highlights: [
           {
             label: 'Role',
@@ -93,7 +93,7 @@ export const projectCaseStudies = {
           {
             title: 'Problem',
             paragraphs: [
-              'Randibot was built to collect and normalize public grant-budget execution data from RCMS and K-Startup. Each agency had slightly different operational rules, and handling each new customer with custom code would have slowed the product down immediately.',
+              'Randibot was built to collect and normalize public grant-budget execution data from RCMS and K-Startup. Each institution had slightly different operational rules, and handling each new customer with custom code would have slowed the product down immediately.',
               'The real target was not “automate scraping,” but to create a SaaS foundation where customer-specific differences could be absorbed through configuration while data, permissions, and operations remained cleanly separated.',
             ],
           },
