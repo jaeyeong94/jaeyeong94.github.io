@@ -167,17 +167,18 @@ const dict: Dictionary = {
     },
     sketches: {
       legend: 'Core design',
+      labels: { problem: 'Problem', solution: 'Solution', result: 'Result' },
       momentir: {
-        problem: 'Problem',
-        built: 'What I built',
-        from: 'Free-form notes',
-        why: 'Key follow-ups get missed',
-        to: 'Scheduling · separate flow',
+        problem: 'Notes were free-form and follow-up scheduling was a separate flow, so follow-ups were easy to miss',
+        solution: "An LLM summarizes the client notes, organizes the client's schedule and registers it in the scheduler",
+        result: 'Next steps reach the scheduler without being typed in again',
         pipeline: 'LLM pipeline',
         steps: ['Client notes', 'Summarize key context', "Organize the client's schedule", 'Auto-schedule'],
-        caption: 'Summarize notes → auto-schedule',
       },
       randibot: {
+        problem: 'Each agency ran its own way, and custom code for every new customer would have slowed the product down',
+        solution: 'Agency differences moved into workspace settings; data, permissions and operations kept apart per workspace',
+        result: 'Operators onboard a new agency by changing settings, and adjust collection rules without a backend deploy',
         sources: ['RCMS', 'K-Startup'],
         settings: 'Workspace settings',
         settingsNote: 'Collection rules · post-processing options',
@@ -188,7 +189,6 @@ const dict: Dictionary = {
         workspace: 'Workspace',
         // The en case study's own words: data, permissions, and operations.
         boundary: ['Data', 'Permissions', 'Operations'],
-        caption: 'Clear workspace config and data boundaries',
       },
     },
     items: {

@@ -375,37 +375,6 @@
     text-align: right;
   }
 
-  /* Momentir: the broken hand-off between notes and scheduling, then the pipeline. */
-  .case-grid {
-    display: grid;
-    row-gap: 0.5rem;
-  }
-  .broken {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .cut {
-    position: relative;
-    flex: none;
-    margin: 8px 0 8px 28px;
-  }
-  .cut svg {
-    display: block;
-    overflow: visible;
-  }
-  .cut .cut-h {
-    display: none;
-  }
-  .why {
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    translate: 0 -50%;
-    margin-left: 1rem;
-    white-space: nowrap;
-  }
-
   /* Randibot: sources and settings feed the staged jobs, which fill per-workspace boundaries. */
   .rb {
     display: grid;
@@ -445,40 +414,7 @@
   }
 
   @container (min-width: 36rem) {
-    .case-grid {
-      grid-template-columns: minmax(3rem, auto) minmax(0, 1fr);
-      column-gap: 1rem;
-      row-gap: 1.25rem;
-      align-items: center;
-    }
-    .case-l-top {
-      align-self: start;
-      padding-top: 0.5rem;
-    }
-    .case-l-end {
-      align-self: end;
-      padding-bottom: 1.25rem;
-    }
-    .broken {
-      flex-direction: row;
-      align-items: center;
-      padding: 0.5rem 0 2rem;
-    }
-    .cut {
-      margin: 0 0.75rem;
-    }
-    .cut .cut-h {
-      display: block;
-    }
-    .cut .cut-v {
-      display: none;
-    }
-    .why {
-      top: 100%;
-      left: 50%;
-      translate: -50% 0;
-      margin: 0.5rem 0 0;
-    }
+    /* Momentir: the pipeline runs left to right once it has the room. */
     .case-pipe {
       align-items: flex-start;
     }

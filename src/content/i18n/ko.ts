@@ -168,17 +168,20 @@ const dict = {
       // The highlighter's legend in both case sketches: the core design, not "built by Ted" as in the
       // Kalron panel.
       legend: '핵심 설계',
+      // Each sketch reads as a story around its drawing: problem and solution above, result below.
+      // The lines restate the case study's own facts; none adds a claim it does not make.
+      labels: { problem: '문제', solution: '해결', result: '결과' },
       momentir: {
-        problem: '문제',
-        built: '구현',
-        from: '자유형 텍스트 메모',
-        why: '중요한 후속 조치가 빠짐',
-        to: '일정 등록 · 별도 흐름',
+        problem: '보험 설계사가 상담 노트와 다음 일정을 따로 입력해, 중요한 후속 조치가 자주 빠짐',
+        solution: '상담 노트를 LLM이 요약하고, 고객 일정을 정리해 스케줄러에 자동 등록',
+        result: '다음 일정을 따로 입력하지 않아도 스케줄러에 남음',
         pipeline: 'LLM 파이프라인',
         steps: ['고객 노트', '핵심 맥락 요약', '고객 일정 정리', '일정 스케줄러 자동 등록'],
-        caption: '노트 요약 → 일정 자동 등록',
       },
       randibot: {
+        problem: '기관마다 양식과 운영 방식이 달라, 새 고객마다 코드를 고치면 제품화가 느려짐',
+        solution: '기관별 차이는 워크스페이스 설정으로 옮기고, 데이터·권한·운영 화면은 워크스페이스마다 분리',
+        result: '운영자가 설정만 바꿔 새 기관을 온보딩하고, 백엔드 배포 없이 수집 규칙을 조정',
         sources: ['RCMS', 'K-Startup'],
         settings: '워크스페이스 설정',
         settingsNote: '수집 규칙 · 후처리 옵션',
@@ -189,7 +192,6 @@ const dict = {
         tenancy: 'tenancyId = workspaceId',
         workspace: '워크스페이스',
         boundary: ['데이터 적재', '권한', '운영 화면'],
-        caption: '기관별 설정 · 데이터 경계 분리',
       },
     },
     items: {

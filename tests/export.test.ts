@@ -199,11 +199,14 @@ describe('static export smoke', () => {
     );
     expect(markup.split(`>${ko.projects.sketches.legend}<`)).toHaveLength(2 + 1);
     expect(markup.split(`> · ${ko.projects.sketches.legend}<`)).toHaveLength(4 + 1);
-    // Every Kalron step renders (a stray `when` would drop a group), and both sketches render.
+    // Every Kalron step renders (a stray `when` would drop a group), and both sketches render with
+    // their problem, solution and result lines.
     for (const { label } of ko.now.steps) expect(markup, label).toContain(escapeHtml(label));
+    const { momentir, randibot } = ko.projects.sketches;
     for (const label of [
-      ...ko.projects.sketches.momentir.steps,
-      ...ko.projects.sketches.randibot.steps.map((step) => step.label),
+      ...momentir.steps,
+      ...randibot.steps.map((step) => step.label),
+      ...[momentir, randibot].flatMap(({ problem, solution, result }) => [problem, solution, result]),
     ]) {
       expect(markup, label).toContain(escapeHtml(label));
     }
