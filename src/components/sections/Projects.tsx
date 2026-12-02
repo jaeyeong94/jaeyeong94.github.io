@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import type { Dictionary } from '@/content/i18n';
 import { hasProjectCaseStudy, projectCaseStudies } from '@/content/projects';
 import { resume } from '@/content/resume';
@@ -65,8 +66,8 @@ export function Projects({ dict, locale }: Props) {
                 <p className="mt-1 text-fg-muted">{projectCaseStudies[project.id].content[locale].summary}</p>
                 <p className="mt-2 text-[0.8125rem] leading-[1.7] text-fg-subtle">{project.stack.join(' · ')}</p>
               </div>
-              {project.id === 'momentir' ? <MomentirSketch s={sketches.momentir} legend={sketches.legend} /> : null}
-              {project.id === 'randibot' ? <RandibotSketch s={sketches.randibot} legend={sketches.legend} /> : null}
+              {project.id === 'momentir' ? <MomentirSketch sketches={sketches} /> : null}
+              {project.id === 'randibot' ? <RandibotSketch sketches={sketches} /> : null}
             </li>
           );
         })}
@@ -75,55 +76,76 @@ export function Projects({ dict, locale }: Props) {
   );
 }
 
+type Sketches = Dictionary['projects']['sketches'];
+
 // pointer-events-none: clicks fall through to the row link underneath.
 const sketchClass = 'paper pointer-events-none rounded-xl px-4 pb-4 pt-4 sm:px-6 sm:pt-5 md:col-span-2';
-const captionClass = 'mt-4 border-t border-border pt-3 text-[0.8125rem] text-fg-subtle';
 const noteClass = 'text-sm text-fg-muted';
 
-function MomentirSketch({ s, legend }: { s: Dictionary['projects']['sketches']['momentir']; legend: string }) {
+// One label/value line, on the hero terms' 4.5rem label column so the three lines share one edge.
+function StoryLine({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-3">
+      <dt className="text-sm text-fg-subtle">{label}</dt>
+      <dd className="leading-[1.65]">{children}</dd>
+    </div>
+  );
+}
+
+// The drawing shows how; the words around it say what was wrong and what changed, so a visitor gets
+// the story without decoding the drawing. The legend keys the highlighter on the drawing's labels.
+function CaseFigure({
+  sketches,
+  story,
+  children,
+}: {
+  sketches: Sketches;
+  story: { problem: string; solution: string; result: string };
+  children: ReactNode;
+}) {
+  const { labels, legend } = sketches;
   return (
     <figure className={sketchClass}>
-      <div className="case-grid">
-        <p className={`case-l-top ${noteClass}`}>{s.problem}</p>
-        <p className="broken text-fg-muted">
-          <span>{s.from}</span>
-          <span className="cut">
-            <svg className="cut-h" width="88" height="16" aria-hidden focusable="false">
-              <path className="pen" d="M2 8h28M58 8h28" strokeDasharray="5 5" />
-              <path className="pen" d="M36 2.5 32 13.5M56 2.5 52 13.5" />
-            </svg>
-            <svg className="cut-v" width="16" height="64" aria-hidden focusable="false">
-              <path className="pen" d="M8 2v18M8 44v18" strokeDasharray="5 5" />
-              <path className="pen" d="M2.5 26 13.5 22M2.5 42 13.5 38" />
-            </svg>
-            <span className={`why ${noteClass}`}>{s.why}</span>
-          </span>
-          <span>{s.to}</span>
-        </p>
-        <p className={`case-l-end mt-3 @min-[36rem]:mt-0 ${noteClass}`}>{s.built}</p>
-        <div className="case-pipe flex flex-col">
-          <p className="mb-2 ml-3 text-sm">
-            <Built label={s.pipeline} built={legend} />
-          </p>
-          <Lasso loop="d" className="px-7 py-5">
-            <ol className="seq">
-              {s.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          </Lasso>
-        </div>
-      </div>
-      <figcaption className={captionClass}>
-        <span className="hl ms-1 me-2.5">{legend}</span> · {s.caption}
+      <dl className="grid gap-2">
+        <StoryLine label={labels.problem}>{story.problem}</StoryLine>
+        <StoryLine label={labels.solution}>{story.solution}</StoryLine>
+      </dl>
+      <div className="mt-6">{children}</div>
+      <figcaption className="mt-6 grid items-baseline gap-x-6 gap-y-2 border-t border-border pt-4 @min-[36rem]:grid-cols-[minmax(0,1fr)_auto]">
+        <dl>
+          <StoryLine label={labels.result}>{story.result}</StoryLine>
+        </dl>
+        <span className="hl ms-1 me-1 justify-self-start text-sm">{legend}</span>
       </figcaption>
     </figure>
   );
 }
 
-function RandibotSketch({ s, legend }: { s: Dictionary['projects']['sketches']['randibot']; legend: string }) {
+function MomentirSketch({ sketches }: { sketches: Sketches }) {
+  const s = sketches.momentir;
   return (
-    <figure className={sketchClass}>
+    <CaseFigure sketches={sketches} story={s}>
+      {/* ml-[5.25rem]: in the wide layout the drawing starts on the story's value column. */}
+      <div className="case-pipe flex flex-col @min-[36rem]:ml-[5.25rem]">
+        <p className="mb-2 ml-3 text-sm">
+          <Built label={s.pipeline} built={sketches.legend} />
+        </p>
+        <Lasso loop="d" className="px-7 py-5">
+          <ol className="seq">
+            {s.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </Lasso>
+      </div>
+    </CaseFigure>
+  );
+}
+
+function RandibotSketch({ sketches }: { sketches: Sketches }) {
+  const { randibot: s, legend } = sketches;
+  return (
+    <CaseFigure sketches={sketches} story={s}>
       {/* DOM order follows the wide layout: settings and its note sit above the sources row. */}
       <div className="rb">
         <Lasso loop="b" className="rb-set px-3 py-3 sm:px-6">
@@ -197,9 +219,6 @@ function RandibotSketch({ s, legend }: { s: Dictionary['projects']['sketches']['
           </p>
         </div>
       </div>
-      <figcaption className={captionClass}>
-        <span className="hl ms-1 me-2.5">{legend}</span> · {s.caption}
-      </figcaption>
-    </figure>
+    </CaseFigure>
   );
 }
