@@ -7,6 +7,8 @@ const dict = {
       'Kalron에서 테크리드를 맡고 있는 백엔드 개발자. SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
   },
   common: {
+    // Labels of a figure's story lines: problem and solution above the drawing, result below.
+    story: { problem: '문제', solution: '해결', result: '결과' },
     present: '현재',
     years: '년',
     months: '개월',
@@ -58,21 +60,29 @@ const dict = {
   now: {
     sectionTitle: '지금 하는 일',
     lede:
-      'Kalron의 LINE 챗봇에 상담원 인계와 상담 요약, 응답 평가를 붙였습니다. 보험 백오피스의 에이전트 흐름과 AI CRM의 일정 자동 등록도 만들었습니다.',
+      'Kalron의 LINE 챗봇에서 답변 엔진과 상담원 도구를 만들었습니다. 보험 백오피스의 에이전트 흐름과 AI CRM의 일정 자동 등록도 만들었습니다.',
     flowTitle: 'Kalron · LINE 상담 흐름',
+    flowWhat: '일본 스포츠 유니폼 주문 문의를 받는 LINE 챗봇',
+    // From the chatbot repo's own record (its design decision on the answer engine, the sport
+    // launches); no internal figures.
+    story: {
+      problem: '운영 중인 봇은 야구 하나였고, 봇이 답할지 상담원에게 넘길지 정하는 기준이 세 군데 따로 있어 손으로 맞춰야 했음',
+      solution: '답변 엔진을 새로 짜 봇이 답과 함께 사람이 필요한지도 판단하게 하고, 상담원 쪽에 부재 위임·상담 요약·답변 점검을 붙임',
+      result: '같은 시스템으로 배구·축구·농구까지 네 종목 운영',
+    },
     built: '직접 만듦',
-    // `when` is the condition line drawn above a step; `mine` marks the parts Ted built.
+    // `when` is the condition line drawn above a step. `mine` follows the repo history: the answer
+    // engine is Ted's rebuild, the handoff path was already there.
     steps: [
       { key: 'inquiry', label: 'LINE 문의', mine: false },
-      { key: 'auto-reply', label: '자동 응답', mine: false },
+      { key: 'auto-reply', label: '자동 응답', mine: true },
       { key: 'send', label: '답변 전송', mine: false },
-      { key: 'handoff', label: '상담원 인계', mine: true, when: '자동 응답이 어려울 때' },
-      { key: 'absence', label: '부재 처리', mine: true, note: '상담원 부재 시' },
+      { key: 'handoff', label: '상담원 인계', mine: false, when: '봇이 답하기 어렵거나 고객이 원할 때' },
+      { key: 'absence', label: '부재 위임', mine: true, note: '담당자가 자리를 비울 때' },
       { key: 'summary', label: '상담 요약', mine: true },
-      { key: 'evaluation', label: '응답 평가', mine: true, when: '따로 도는 점검' },
+      { key: 'evaluation', label: '답변 점검', mine: true, when: '고객 응대와 따로' },
     ],
-    flowNote: '운영 중이던 봇 3개를 이어받아 붙인 부분',
-    flowStack: 'NestJS · LINE API · Gemini',
+    flowStack: 'NestJS · LINE API · Claude',
   },
   approach: {
     sectionTitle: '일하는 방식',
@@ -170,7 +180,6 @@ const dict = {
       legend: '핵심 설계',
       // Each sketch reads as a story around its drawing: problem and solution above, result below.
       // The lines restate the case study's own facts; none adds a claim it does not make.
-      labels: { problem: '문제', solution: '해결', result: '결과' },
       momentir: {
         problem: '보험 설계사가 상담 노트와 다음 일정을 따로 입력해, 중요한 후속 조치가 자주 빠짐',
         solution: '상담 노트를 LLM이 요약하고, 고객 일정을 정리해 스케줄러에 자동 등록',

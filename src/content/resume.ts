@@ -103,11 +103,11 @@ export const resume: ResumeData = {
       stack: [
         'NestJS',
         'Next.js',
-        'PostgreSQL (pgvector)',
+        'PostgreSQL',
         'Redis',
         'Prisma',
         'LINE API',
-        'Gemini',
+        'Claude',
         'React',
         'Express',
         'AWS S3',
