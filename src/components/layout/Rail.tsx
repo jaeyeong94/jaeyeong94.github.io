@@ -77,7 +77,7 @@ export function Rail({ locale, dict, showWriting }: Props) {
         ].map(({ label, value }) => (
           <div key={label} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3">
             <dt className="text-fg-subtle">{label}</dt>
-            <dd>{value}</dd>
+            <dd className="text-pretty">{value}</dd>
           </div>
         ))}
       </dl>
