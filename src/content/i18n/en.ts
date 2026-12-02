@@ -9,6 +9,7 @@ const dict: Dictionary = {
       'Backend engineer and tech lead at Kalron. I have built SaaS and AI orchestration backends.',
   },
   common: {
+    contactShort: 'Contact',
     story: { problem: 'Problem', solution: 'Solution', result: 'Result' },
     present: 'Present',
     years: 'yr',
@@ -61,23 +62,23 @@ const dict: Dictionary = {
   now: {
     sectionTitle: 'Current work',
     lede:
-      "On Kalron's LINE chatbot I rebuilt the answer engine and built the tools agents use. I also built the agent flow for an insurance back office and automatic schedule entry for an AI CRM.",
+      "I lead development of Kalron's LINE support chatbot, and as a freelancer I'm building an AI agent flow for an insurance back office at Masblue.",
     flowTitle: 'Kalron · LINE support flow',
     flowWhat: 'A LINE chatbot for sports-uniform order inquiries in Japan',
     story: {
       problem:
         'Only the baseball bot was live, and the rule for answering or handing off lived in three places that had to be kept in sync by hand',
       solution:
-        'Rebuilt the answer engine so the bot decides with each reply whether a person is needed, and added absence cover, conversation summaries and reply checks for agents',
-      result: 'Volleyball, soccer and basketball now run on the same system, four sports in all',
+        'Rebuilt the automatic-reply engine so the bot decides with each reply whether a person is needed, and added absence cover, conversation summaries and reply checks for support staff',
+      result: 'Baseball, then volleyball, soccer and basketball: four sports on one system',
     },
     built: 'Built by me',
     steps: [
       { key: 'inquiry', label: 'LINE inquiry', mine: false },
       { key: 'auto-reply', label: 'Automatic reply', mine: true },
       { key: 'send', label: 'Reply sent', mine: false },
-      { key: 'handoff', label: 'Handoff to an agent', mine: false, when: "When the bot can't answer, or on request" },
-      { key: 'absence', label: 'Absence cover', mine: true, note: 'when an agent steps away' },
+      { key: 'handoff', label: 'Handoff to a person', mine: false, when: "When the bot can't answer, or on request" },
+      { key: 'absence', label: 'Absence cover', mine: true, note: 'when a staff member steps away' },
       { key: 'summary', label: 'Conversation summary', mine: true },
       { key: 'evaluation', label: 'Reply check', mine: true, when: 'Apart from live replies' },
     ],
@@ -115,7 +116,7 @@ const dict: Dictionary = {
       },
       masblue: {
         company: 'Masblue (masblue.studio)',
-        summary: 'Reframed insurance back-office work into an agent orchestration flow',
+        summary: 'Reframing insurance back-office work into an agent orchestration flow',
       },
       onto: {
         company: 'Ontoh Vision',
@@ -139,8 +140,8 @@ const dict: Dictionary = {
         summary: 'Built Cognito auth with legacy-user migration',
       },
       'flfi-okx': {
-        company: 'FLFI',
-        summary: 'Rejoined to build a crypto derivatives exchange',
+        company: 'FLFI · rejoined',
+        summary: 'Built a crypto derivatives exchange',
       },
       flfi: {
         company: 'FLFI',
@@ -183,9 +184,9 @@ const dict: Dictionary = {
         steps: ['Client notes', 'Summarize key context', "Organize the client's schedule", 'Auto-schedule'],
       },
       randibot: {
-        problem: 'Each agency ran its own way, and custom code for every new customer would have slowed the product down',
-        solution: 'Agency differences moved into workspace settings; data, permissions and operations kept apart per workspace',
-        result: 'Operators onboard a new agency by changing settings, and adjust collection rules without a backend deploy',
+        problem: 'Each institution ran its own way, and custom code for every new customer would have slowed the product down',
+        solution: 'Institution differences moved into workspace settings; data, permissions and operations kept apart per workspace',
+        result: 'Operators onboard a new institution by changing settings, and adjust collection rules without a backend deploy',
         sources: ['RCMS', 'K-Startup'],
         settings: 'Workspace settings',
         settingsNote: 'Collection rules · post-processing options',
@@ -249,7 +250,7 @@ const dict: Dictionary = {
       {
         key: 'ai',
         title: 'LLM · RAG',
-        note: 'OpenAI API and LangChain for RAG and agent workflows',
+        note: 'OpenAI and Claude APIs with LangChain for RAG and agent workflows',
       },
       {
         key: 'cloud',

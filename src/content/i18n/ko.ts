@@ -7,6 +7,7 @@ const dict = {
       'Kalron에서 테크리드를 맡고 있는 백엔드 개발자. SaaS와 AI 오케스트레이션 백엔드를 만들어 왔습니다.',
   },
   common: {
+    contactShort: '문의',
     // Labels of a figure's story lines: problem and solution above the drawing, result below.
     story: { problem: '문제', solution: '해결', result: '결과' },
     present: '현재',
@@ -55,20 +56,20 @@ const dict = {
     workLabel: '근무',
     workValue: '원격 위주, 필요하면 미팅 참석',
     scopeLabel: '맡는 일',
-    scopeValue: '백엔드 설계 · 구현, AWS 배포 · 운영, LLM 기능 연동',
+    scopeValue: '백엔드 설계·구현, AWS 배포·운영, LLM 기능 연동',
   },
   now: {
     sectionTitle: '지금 하는 일',
     lede:
-      'Kalron의 LINE 챗봇에서 답변 엔진과 상담원 도구를 만들었습니다. 보험 백오피스의 에이전트 흐름과 AI CRM의 일정 자동 등록도 만들었습니다.',
+      'Kalron에서 LINE 상담 챗봇 개발을 이끌고 있고, 프리랜서로는 Masblue의 보험 백오피스 에이전트 흐름을 만들고 있습니다.',
     flowTitle: 'Kalron · LINE 상담 흐름',
     flowWhat: '일본 스포츠 유니폼 주문 문의를 받는 LINE 챗봇',
     // From the chatbot repo's own record (its design decision on the answer engine, the sport
     // launches); no internal figures.
     story: {
       problem: '운영 중인 봇은 야구 하나였고, 봇이 답할지 상담원에게 넘길지 정하는 기준이 세 군데 따로 있어 손으로 맞춰야 했음',
-      solution: '답변 엔진을 새로 짜 봇이 답과 함께 사람이 필요한지도 판단하게 하고, 상담원 쪽에 부재 위임·상담 요약·답변 점검을 붙임',
-      result: '같은 시스템으로 배구·축구·농구까지 네 종목 운영',
+      solution: '자동 응답 엔진을 새로 짜 봇이 답과 함께 사람이 필요한지도 판단하게 하고, 상담원 쪽에 부재 위임·상담 요약·답변 점검을 붙임',
+      result: '야구에 이어 배구·축구·농구까지, 네 종목을 한 시스템으로 운영',
     },
     built: '직접 만듦',
     // `when` is the condition line drawn above a step. `mine` follows the repo history: the answer
@@ -139,8 +140,8 @@ const dict = {
         summary: '레거시 이전을 포함한 Cognito 인증 체계 구축',
       },
       'flfi-okx': {
-        company: '주식회사 플피 (FLFI)',
-        summary: '재입사해 크립토 파생상품 거래소 구축',
+        company: '주식회사 플피 (FLFI) · 재입사',
+        summary: '크립토 파생상품 거래소 구축',
       },
       flfi: {
         company: '주식회사 플피 (FLFI)',
@@ -253,7 +254,7 @@ const dict = {
       {
         key: 'ai',
         title: 'LLM · RAG',
-        note: 'OpenAI API와 LangChain으로 RAG·에이전트 플로우 구축',
+        note: 'OpenAI·Claude API와 LangChain으로 RAG·에이전트 플로우 구축',
       },
       {
         key: 'cloud',

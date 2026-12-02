@@ -35,11 +35,11 @@ export function Now({ dict }: Props) {
       <h2 id="now-heading" className="section-title">
         {now.sectionTitle}
       </h2>
-      <p className="mt-3 leading-[1.7] md:text-lg md:leading-[1.7]">{now.lede}</p>
+      <p className="mt-3 leading-[1.7] text-pretty md:text-lg md:leading-[1.7]">{now.lede}</p>
 
       <figure
         aria-labelledby="now-flow-title"
-        className="paper resume-print-hidden mt-6 rounded-2xl p-5 sm:px-7 sm:py-6"
+        className="paper resume-print-hidden mt-6 rounded-2xl p-5 sm:px-6 sm:py-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
           <div>

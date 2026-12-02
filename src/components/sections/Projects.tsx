@@ -26,7 +26,7 @@ export function Projects({ dict, locale }: Props) {
       <h2 id="work-heading" className="section-title">
         {dict.projects.sectionTitle}
       </h2>
-      <ul className="mt-4 grid">
+      <ul className="mt-1 grid">
         {cases.map((project) => {
           const item = dict.projects.items[project.id];
           return (
@@ -41,17 +41,16 @@ export function Projects({ dict, locale }: Props) {
                     {dict.projects.status.live}
                   </span>
                 ) : null}
-                {item.meta.map((line, i) => (
-                  // Mono is for dates only; a later date starts a new period, so it gets a gap above.
-                  <span
-                    key={line}
-                    className={
-                      /^\d{4}\./.test(line)
-                        ? cn('block whitespace-nowrap font-mono tabular-nums', i > 0 && 'mt-2')
-                        : 'block'
-                    }
-                  >
-                    {line}
+                {metaGroups(item.meta).map(([lead, source], i) => (
+                  // Mono is for dates only. A date and its source stack in the side column and share
+                  // one line on a phone, so a two-period row does not push its title far down.
+                  <span key={i} className={cn('block', i > 0 && 'mt-2')}>
+                    {isDate(lead) ? (
+                      <span className="whitespace-nowrap font-mono tabular-nums md:block">{lead}</span>
+                    ) : (
+                      lead
+                    )}
+                    {source ? <span className="max-md:ml-2 md:block">{source}</span> : null}
                   </span>
                 ))}
               </p>
@@ -63,9 +62,13 @@ export function Projects({ dict, locale }: Props) {
                     className="after:absolute after:inset-0 after:rounded-xl hover:underline hover:underline-offset-4"
                   >
                     {item.title}
+                    {/* → for a page on this site, as ↗ marks an external one in the career rows. */}
+                    <span aria-hidden className="ml-1.5 font-normal text-fg-subtle">
+                      →
+                    </span>
                   </Link>
                 </h3>
-                <p className="mt-1 text-fg-muted">{projectCaseStudies[project.id].content[locale].summary}</p>
+                <p className="mt-1 text-pretty text-fg-muted">{projectCaseStudies[project.id].content[locale].summary}</p>
                 <p className="mt-2 text-[0.8125rem] leading-[1.7] text-fg-subtle">{project.stack.join(' · ')}</p>
               </div>
               {project.id === 'momentir' ? <MomentirSketch sketches={sketches} labels={labels} /> : null}
@@ -76,6 +79,18 @@ export function Projects({ dict, locale }: Props) {
       </ul>
     </section>
   );
+}
+
+const isDate = (line: string) => /^\d{4}\./.test(line);
+
+// Pairs each date with the line after it (its source or role); any other line stands alone.
+function metaGroups(meta: readonly string[]) {
+  return meta.reduce<string[][]>((groups, line) => {
+    const last = groups[groups.length - 1];
+    if (!isDate(line) && last?.length === 1 && isDate(last[0])) last.push(line);
+    else groups.push([line]);
+    return groups;
+  }, []);
 }
 
 type Sketches = Dictionary['projects']['sketches'];
@@ -109,7 +124,7 @@ function CaseFigure({
         <dl>
           <StoryLine label={labels.result}>{story.result}</StoryLine>
         </dl>
-        <span className="hl ms-1 me-1 justify-self-start text-sm">{legend}</span>
+        <span className="hl ms-1 me-1 justify-self-end text-sm">{legend}</span>
       </figcaption>
     </figure>
   );
@@ -164,9 +179,10 @@ function RandibotSketch({ sketches, labels }: { sketches: Sketches; labels: Labe
           <p className="mb-2 text-sm">
             <Built label={s.jobs} built={legend} />
           </p>
-          <Lasso loop="a" className="px-5 pb-10 pt-4">
+          {/* Narrow: the loop spans the row so both arrows above (settings, sources) land on it. */}
+          <Lasso loop="a" className="self-stretch px-5 pb-10 pt-4 @min-[40rem]:self-auto">
             {/* gap-y-8: a wrapped line clears the rerun note under the step above it. */}
-            <ol className="seq seq-row gap-y-8">
+            <ol className="seq seq-row justify-center gap-y-8">
               {s.steps.map((step) => (
                 <li key={step.label}>
                   <span className="relative">

@@ -181,6 +181,20 @@
   background: var(--pencil);
   mask: url('/images/note-pencil.webp') center / contain no-repeat;
 }
+/* In dark the mask inverts the drawing's shading into a negative, so it is drawn fainter there. */
+:root[data-theme='dark'] .pencil-art {
+  opacity: 0.55;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .pencil-art {
+    opacity: 0.55;
+  }
+}
+
+/* Lucide's default 2px stroke reads heavier than the 1.5px pencil lines; match them. */
+svg.lucide {
+  stroke-width: 1.5;
+}
 
 @utility tag {
   border-radius: 6px;
@@ -366,6 +380,10 @@
   .handoff-narrow {
     left: 50%;
     margin-left: -15px;
+  }
+  /* Korean only: balance keeps "고객이 원할 때" together; English already breaks at its comma. */
+  .handoff p:lang(ko) {
+    text-wrap: balance;
   }
   .handoff p {
     position: absolute;
