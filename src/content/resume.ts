@@ -321,11 +321,6 @@ export const resume: ResumeData = {
   ],
 };
 
-// Headline career length shown in the hero and OG copy, kept in step with the 13-year profile used
-// on the other platforms. `careerMonths` below counts only employed months (gaps left out), so it
-// reads lower (11+ years as of 2026) and is not what the headline uses.
-export const CAREER_YEARS = 13;
-
 // Total career length: a month counts once however many roles overlap it,
 // each role's end month counts, and gaps between roles do not. 'present' runs through `now`.
 export function careerMonths(

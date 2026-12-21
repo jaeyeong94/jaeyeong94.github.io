@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getDictionary } from '@/content/i18n';
-import { CAREER_YEARS, resume } from '@/content/resume';
+import { careerMonths, resume } from '@/content/resume';
 import type { Locale } from '@/lib/i18n';
 import { siteUrl } from '@/lib/seo';
 
@@ -42,7 +42,7 @@ interface CreateOgImageParams {
 // Home card: the rail's identity and headline next to the flow panel.
 export function createHomeOgImage(locale: Locale) {
   const { hero, now, projects } = getDictionary(locale);
-  const careerYears = CAREER_YEARS;
+  const careerYears = Math.floor(careerMonths(resume.experiences) / 12);
 
   return createOgImage({
     eyebrow: `${hero.name} · ${hero.altName}`,
