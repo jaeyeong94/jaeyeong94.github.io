@@ -1,6 +1,6 @@
 import type { Dictionary } from '@/content/i18n';
 import type { Locale } from '@/lib/i18n';
-import { careerMonths, resume } from '@/content/resume';
+import { CAREER_YEARS, resume } from '@/content/resume';
 import { homeSections } from '@/lib/sections';
 import { cn } from '@/lib/utils';
 import { RailNav } from './RailNav';
@@ -19,7 +19,7 @@ interface Props {
 // is a plain block above the evidence and the top bar (Nav) takes over navigation.
 export function Rail({ locale, dict, showWriting }: Props) {
   const { hero } = dict;
-  const careerYears = Math.floor(careerMonths(resume.experiences) / 12);
+  const careerYears = CAREER_YEARS;
   const isOpen = resume.availability === 'open';
   const sections = homeSections(dict, showWriting).filter(({ id }) => id !== 'contact');
   const links = [
